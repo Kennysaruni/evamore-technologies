@@ -27,7 +27,7 @@ export default function ContactPage() {
       name: "Contact Evamore Technologies — Get a Free 3-Day Website Mockup",
       url: "https://www.evamoretechnologies.com/contact",
       description:
-        "Request a free custom website mockup or book a Google Calendar call with Kenny at Evamore Technologies on Toronto business hours (EST).",
+        "Request a free custom website mockup or book a Google Calendar call with Kenny at Evamore Technologies on North American Eastern business hours (EST).",
       mainEntity: {
         "@type": "Organization",
         name: SITE_CONFIG.name,
@@ -139,7 +139,7 @@ export default function ContactPage() {
                   className="absolute -top-[17px] right-0"
                 />
                 <span className="inline-block rounded-full border border-[var(--divider-line)] bg-[var(--bg-canvas)] px-4 py-1 text-xs font-medium text-[var(--text-primary)]">
-                  Mon–Fri · Toronto Time
+                  Mon–Fri · Eastern Time (EST)
                 </span>
               </div>
             </div>
@@ -167,7 +167,7 @@ export default function ContactPage() {
               <div className="flex items-center justify-between text-xs">
                 <span className="text-zinc-400">Hours</span>
                 <span className="font-medium text-[#00B64F]">
-                  Mon–Fri, EST (Toronto)
+                  Mon–Fri, EST (US &amp; Canada)
                 </span>
               </div>
             </div>

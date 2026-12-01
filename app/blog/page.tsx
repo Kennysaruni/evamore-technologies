@@ -12,7 +12,7 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 export const metadata: Metadata = {
   title: "Helpful Reads for Local Business Owners",
   description:
-    "Practical guides on website conversion, quote follow-up speed, and local SEO for GTA contractors and clinics.",
+    "Practical guides on website conversion, quote follow-up speed, and local SEO for US & Canadian contractors and clinics.",
   alternates: {
     canonical: "https://www.evamoretechnologies.com/blog",
   },
@@ -154,9 +154,13 @@ export default function BlogPage() {
 
                 <div className="flex items-center gap-2.5 text-xs">
                   <img
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80"
-                    alt="Kenny"
-                    className="h-6 w-6 rounded-full object-cover"
+                    src="/evamore-founder-portrait.webp"
+                    alt="Kenny, Founder of Evamore Technologies"
+                    width={24}
+                    height={24}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-6 w-6 rounded-full object-cover object-top"
                   />
                   <span className="text-[var(--text-secondary)]">Kenny</span>
                   <span className="rounded-full bg-[var(--bg-soft-btn)] px-3 py-0.5 text-[11px] font-medium text-[#FF6B00]">

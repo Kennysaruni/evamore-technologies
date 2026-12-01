@@ -10,9 +10,9 @@ import { CircledArrow } from "@/components/Navbar";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
-  title: "Website Design & Quote Follow-Up Pricing in CAD",
+  title: "Website Design & Quote Follow-Up Pricing",
   description:
-    "Transparent CAD pricing for GTA contractors and clinics: $1,500 CAD Starter sites, $2,500 CAD Growth systems with automated quote follow-up, and $150 CAD/month Care plans.",
+    "Transparent pricing for US & Canadian contractors and clinics: $1,500 Starter sites, $2,500 Growth systems with automated quote follow-up, and $150/month Care plans.",
   alternates: {
     canonical: "https://www.evamoretechnologies.com/pricing",
   },
@@ -47,9 +47,9 @@ const PAYMENT_STEPS = [
 
 const PRICING_FAQ_ITEMS = [
   {
-    question: "What is the difference between the $1,500 CAD Starter Site and the $2,500 CAD Growth System?",
+    question: "What is the difference between the $1,500 Starter Site and the $2,500 Growth System?",
     answer:
-      "The $1,500 CAD Starter Site gives you a fast, 5-page custom Next.js website (Home, Services, About, Contact, and 1 GTA Service-Area page) with done-for-you copy, Local SEO setup, and quote request forms. The $2,500 CAD Growth System includes everything in Starter plus our automated quote follow-up pipeline—instant phone/email alerts when a lead arrives, automatic Day 2 and Day 5 follow-up messages for unanswered estimates, and a single lead-status tracker.",
+      "The $1,500 Starter Site gives you a fast, 5-page custom Next.js website (Home, Services, About, Contact, and 1 Local Service-Area page) with done-for-you copy, Local SEO setup, and quote request forms. The $2,500 Growth System includes everything in Starter plus our automated quote follow-up pipeline—instant phone/email alerts when a lead arrives, automatic Day 2 and Day 5 follow-up messages for unanswered estimates, and a single lead-status tracker.",
   },
   {
     question: "Is the free 3-day website mockup really $0 with no obligation?",
@@ -59,20 +59,20 @@ const PRICING_FAQ_ITEMS = [
   {
     question: "Are there any hidden monthly fees or mandatory agency retainers?",
     answer:
-      "No. Starter ($1,500 CAD) and Growth ($2,500 CAD) are one-time build investments. Upon final payment, you own 100% of the code, copy, and domain. Our $150 CAD/month Care Plan is completely optional for business owners who want managed hosting, daily backups, same-week page edits, and monthly ROI reporting.",
+      "No. Starter ($1,500) and Growth ($2,500) are one-time build investments. Upon final payment, you own 100% of the code, copy, and domain. Our $150/month Care Plan is completely optional for business owners who want managed hosting, daily backups, same-week page edits, and monthly ROI reporting.",
   },
   {
-    question: "What if my business needs more than 5 pages or covers multiple GTA cities?",
+    question: "What if my business needs more than 5 pages or covers multiple cities?",
     answer:
-      "Additional dedicated service pages or city/neighbourhood landing pages (for example, separate pages for Mississauga, Etobicoke, North York, Scarborough, or Vaughan) can be added at a clear flat rate quoted upfront during your free mockup review.",
+      "Additional dedicated service pages or city/neighborhood landing pages (for example, separate pages for cities across Florida, the GTA, or neighboring counties) can be added at a clear flat rate quoted upfront during your free mockup review.",
   },
   {
-    question: "What payment methods do you accept from Canadian businesses?",
+    question: "What payment methods do you accept from US and Canadian businesses?",
     answer:
-      "All pricing is quoted and invoiced in Canadian Dollars (CAD). We accept major credit cards, wire transfers, and standard cross-border business payments, split 50% upon mockup approval and 50% upon final staging approval before launch.",
+      "We work seamlessly with businesses across the US and Canada and accept major credit cards, ACH / wire transfers, and standard North American business payments, split 50% upon mockup approval and 50% upon final staging approval before launch.",
   },
   {
-    question: "Can I cancel the $150 CAD/month Care Plan anytime?",
+    question: "Can I cancel the $150/month Care Plan anytime?",
     answer:
       "Yes. The Care Plan is billed month-to-month with zero long-term contracts. You can cancel at any time with a quick email, and because you own your website code and domain, your site always remains yours.",
   },
@@ -94,7 +94,7 @@ export default function PricingPage() {
           "@type": "Offer",
           name: "Starter Site Package",
           price: "1500",
-          priceCurrency: "CAD",
+          priceCurrency: "USD",
           description:
             "5-page mobile-ready Next.js website with Local SEO, tap-to-call, quote form, and 100% client ownership.",
         },
@@ -102,7 +102,7 @@ export default function PricingPage() {
           "@type": "Offer",
           name: "Growth System Package",
           price: "2500",
-          priceCurrency: "CAD",
+          priceCurrency: "USD",
           description:
             "Everything in Starter plus instant SMS/email lead alerts, automated Day 2 & Day 5 quote follow-up sequence, and lead status dashboard.",
         },
@@ -110,7 +110,7 @@ export default function PricingPage() {
           "@type": "Offer",
           name: "Managed Care Plan",
           price: "150",
-          priceCurrency: "CAD",
+          priceCurrency: "USD",
           description:
             "Optional monthly managed hosting, SSL, daily backups, same-week content updates, and one-line monthly ROI report.",
         },
@@ -150,7 +150,7 @@ export default function PricingPage() {
           <ScrollReveal variant="left">
             <OmotiveEyebrow
               first="Transparent"
-              second="CAD Pricing"
+              second="Flat-Rate Pricing"
               icon="briefcase"
             />
             <h1 className="om-h1 mt-6 text-[44px] text-[var(--text-primary)] sm:text-[54px] lg:text-[60px]">
@@ -164,9 +164,9 @@ export default function PricingPage() {
 
           <ScrollReveal variant="right" delay={120}>
             <p className="max-w-[360px] text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
-              Flat-rate Canadian Dollar pricing for Toronto and GTA service
-              businesses. Your free custom mockup comes first so you see the
-              plan before paying a cent.
+              Flat-rate pricing for US &amp; Canadian contractors and clinics.
+              Your free custom mockup comes first so you see the plan before
+              paying a cent.
             </p>
           </ScrollReveal>
         </div>
@@ -234,7 +234,8 @@ export default function PricingPage() {
                           : "text-[var(--text-secondary)]"
                       }`}
                     >
-                      {tier.currency} {tier.period}
+                      {tier.currency ? `${tier.currency} ` : ""}
+                      {tier.period}
                     </span>
                   </div>
 
@@ -372,7 +373,7 @@ export default function PricingPage() {
               Questions About Cost, Ownership &amp; Billing.
             </h2>
             <p className="text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
-              Straightforward answers on how our one-time CAD packages, 50/50
+              Straightforward answers on how our one-time packages, 50/50
               milestone schedule, and optional monthly Care Plan work.
             </p>
             <div className="pt-2">

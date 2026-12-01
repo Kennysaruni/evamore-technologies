@@ -122,9 +122,9 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <p className="mt-7 max-w-[290px] text-[12.5px] leading-[1.55] text-[var(--text-secondary)]">
-              We build fast websites for Toronto-area contractors and clinics,
-              then answer every quote.
+            <p className="mt-7 max-w-[310px] text-[12.5px] leading-[1.55] text-[var(--text-secondary)]">
+              We build fast websites for US &amp; Canadian contractors and
+              clinics, then answer every quote.
             </p>
           </ScrollReveal>
 
@@ -347,7 +347,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* 4. Bottom-Right Wide White Card with Peach Cutout Ring ("Toronto Hours") */}
+                {/* 4. Bottom-Right Wide White Card with Peach Cutout Ring ("Eastern Hours") */}
                 <div className="absolute bottom-5 right-2 z-20 rounded-[26px] bg-[var(--bg-peach)] p-2 sm:right-4">
                   <div className="om-floating-card flex items-center gap-3.5 rounded-[20px] px-5 py-4 transition-transform duration-300 hover:scale-[1.03]">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFE4DE] text-[#FF6B00]">
@@ -358,8 +358,8 @@ export default function HomePage() {
                     </span>
                     <div>
                       <p className="text-[15px] font-medium leading-tight text-[var(--text-primary)]">
-                        Toronto Hours <br />
-                        Remote Team
+                        Eastern Hours <br />
+                        US &amp; Canada
                       </p>
                     </div>
                   </div>
@@ -382,9 +382,9 @@ export default function HomePage() {
               </h2>
 
               <p className="mt-5 max-w-[390px] text-[13px] leading-[1.6] text-[var(--text-secondary)]">
-                When someone searches &ldquo;roofer in Etobicoke&rdquo; or
-                &ldquo;emergency plumber near me&rdquo;, we make sure your site
-                loads fast and puts the quote form first.
+                When someone searches &ldquo;roofer near me&rdquo; or
+                &ldquo;emergency HVAC repair&rdquo; in their city, we make sure
+                your site loads fast and puts the quote form first.
               </p>
 
               <div className="mt-8">
@@ -562,7 +562,7 @@ export default function HomePage() {
             </h2>
 
             <p className="mt-5 max-w-[360px] text-[13px] leading-[1.6] text-[var(--text-secondary)]">
-              Four things, one goal: fewer lost customers for Toronto-area
+              Four things, one goal: fewer lost customers for US &amp; Canadian
               contractors and clinics.
             </p>
 
@@ -858,13 +858,13 @@ export default function HomePage() {
 
                 <div className="flex items-center gap-2.5 text-xs">
                   <img
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=96&q=75"
-                    alt="Kenny"
+                    src="/evamore-founder-portrait.webp"
+                    alt="Kenny, Founder of Evamore Technologies"
                     width={24}
                     height={24}
                     loading="lazy"
                     decoding="async"
-                    className="h-6 w-6 rounded-full object-cover"
+                    className="h-6 w-6 rounded-full object-cover object-top"
                   />
                   <span className="text-[var(--text-secondary)]">Kenny</span>
                   <span className="rounded-full bg-[var(--bg-soft-btn)] px-3 py-0.5 text-[11px] font-medium text-[#FF6B00]">

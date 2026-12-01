@@ -355,8 +355,8 @@ export default function WorkPage() {
           <ScrollReveal variant="right" delay={120} className="lg:col-span-5">
             <p className="text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
               Whether we are building for a home-care provider, an advisory
-              collective, or a GTA contractor, every project ships on the same
-              modern engineering foundation.
+              collective, or a US or Canadian contractor, every project ships on
+              the same modern engineering foundation.
             </p>
           </ScrollReveal>
         </div>

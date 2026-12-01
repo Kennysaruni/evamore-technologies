@@ -11,9 +11,9 @@ import { CircledArrow } from "@/components/Navbar";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
-  title: "Web Design, Local SEO & Lead Capture Systems for GTA Contractors & Clinics",
+  title: "Web Design, Local SEO & Lead Capture Systems for US & Canadian Contractors",
   description:
-    "High-converting Next.js websites, local SEO and Core Web Vitals speed fixes, and automated quote follow-up systems for Toronto-area roofers, HVAC, plumbers, and clinics.",
+    "High-converting Next.js websites, local SEO and Core Web Vitals speed fixes, and automated quote follow-up systems for US & Canadian roofers, HVAC, plumbers, and clinics.",
   alternates: {
     canonical: "https://www.evamoretechnologies.com/services",
   },
@@ -36,17 +36,17 @@ const SERVICE_LONG_PROSE: Record<
 > = {
   websites: {
     problemSolved:
-      "Most contractor and clinic websites in the Greater Toronto Area are built on slow, bloated page-builder templates that take 4 to 7 seconds to load on cellular data. When a homeowner in Etobicoke has an urgent roof leak or a patient in Mississauga is looking for a physiotherapy assessment on their phone, they don't read long company manifestos—they scan for your service area, trust signals, and a tap-to-call or quote request action within three seconds.",
+      "Most contractor and clinic websites across the US and Canada are built on slow, bloated page-builder templates that take 4 to 7 seconds to load on cellular data. When a homeowner in Florida or the GTA has an urgent roof leak or a patient is looking for a clinic appointment on their phone, they don't read long company manifestos—they scan for your service area, trust signals, and a tap-to-call or quote request action within three seconds.",
     howWeBuildIt:
       "We engineer every website from scratch using React 19 and Next.js App Router rather than heavy WordPress themes. Every service you offer gets its own dedicated, plain-language page with a sticky mobile call bar, an above-the-fold 30-second quote request form, and clear proof of your work. Before we write a single line of production code, we deliver a custom homepage mockup within 3 business days so you can review the exact layout first.",
     businessOutcome:
-      "Your pages render in under one second on mobile networks, visitors immediately understand what you fix and which GTA neighbourhoods you cover, and significantly more mobile searchers turn into submitted quote requests and phone calls.",
+      "Your pages render in under one second on mobile networks, visitors immediately understand what you fix and which cities or neighborhoods you cover, and significantly more mobile searchers turn into submitted quote requests and phone calls.",
   },
   "local-seo": {
     problemSolved:
-      "A great-looking website doesn't generate revenue if local customers only find you when they type your exact company name. Many trades and clinics cram all of their offerings onto a single generic 'Services' bullet list, leaving Google with no clear signal to rank them when someone searches 'emergency furnace repair North York' or 'family dental clinic Scarborough'.",
+      "A great-looking website doesn't generate revenue if local customers only find you when they type your exact company name. Many trades and clinics cram all of their offerings onto a single generic 'Services' bullet list, leaving Google with no clear signal to rank them when someone searches 'emergency AC repair Tampa' or 'roof repair Toronto'.",
     howWeBuildIt:
-      "We structure your site's information architecture around real high-intent Greater Toronto Area search queries. That includes dedicated service-area headings, clean canonical URL structures, Core Web Vitals speed optimization (LCP, INP, and CLS), and complete JSON-LD structured data (LocalBusiness, Service, and FAQPage schema). We also align your website metadata directly with your Google Business Profile categories and service areas.",
+      "We structure your site's information architecture around real high-intent local search queries across your service cities. That includes dedicated service-area headings, clean canonical URL structures, Core Web Vitals speed optimization (LCP, INP, and CLS), and complete JSON-LD structured data (LocalBusiness, Service, and FAQPage schema). We also align your website metadata directly with your Google Business Profile categories and service areas.",
     businessOutcome:
       "Search engines and AI answer engines can crawl, index, and rank your individual service pages accurately—helping you capture both Google Map Pack calls and organic local searches without paying for every click.",
   },
@@ -62,9 +62,9 @@ const SERVICE_LONG_PROSE: Record<
     problemSolved:
       "Many traditional agencies either lock you into an expensive retainer where you don't even own your domain, or hand you a fragile website and disappear the day it launches. Business owners shouldn't have to wrestle with SSL certificates, broken form deliveries, or 25-page SEO PDFs full of vanity impressions.",
     howWeBuildIt:
-      "Even though you own 100% of your code, content, and domain upon final payment, our optional $150 CAD/month Care Plan gives you hands-off technical management. We handle edge cloud hosting, daily backups, security updates, uptime and form-delivery checks, and same-week text or pricing edits whenever your seasonal offers change.",
+      "Even though you own 100% of your code, content, and domain upon final payment, our optional $150/month Care Plan gives you hands-off technical management. We handle edge cloud hosting, daily backups, security updates, uptime and form-delivery checks, and same-week text or pricing edits whenever your seasonal offers change.",
     businessOutcome:
-      "Your website stays fast and secure year-round, you have direct access to Kenny on Monday–Friday Toronto business hours, and you receive a single, honest one-line monthly report: Leads in · Quotes sent · Jobs booked.",
+      "Your website stays fast and secure year-round, you have direct access to Kenny on Monday–Friday Eastern business hours (EST), and you receive a single, honest one-line monthly report: Leads in · Quotes sent · Jobs booked.",
   },
 };
 
@@ -72,7 +72,7 @@ const SERVICES_FAQ_ITEMS = [
   {
     question: "What is included in a standard high-converting website build?",
     answer:
-      "Every Starter ($1,500 CAD) and Growth ($2,500 CAD) build includes 5 custom-engineered pages (Home, Services, About, Contact, and 1 dedicated GTA Service-Area page), done-for-you plain-language copywriting, mobile-first tap-to-call and quote capture forms, technical Local SEO and JSON-LD schema markup, and a free custom mockup before you commit.",
+      "Every Starter ($1,500) and Growth ($2,500) build includes 5 custom-engineered pages (Home, Services, About, Contact, and 1 dedicated Local Service-Area page), done-for-you plain-language copywriting, mobile-first tap-to-call and quote capture forms, technical Local SEO and JSON-LD schema markup, and a free custom mockup before you commit.",
   },
   {
     question: "How does your automated quote follow-up and lead capture system work?",
@@ -82,7 +82,7 @@ const SERVICES_FAQ_ITEMS = [
   {
     question: "Can you fix the page speed and local SEO on our existing domain?",
     answer:
-      "Yes. If you already have an established domain name (such as a .ca or .com), we keep your domain authority intact while replacing slow, outdated templates with a sub-second Next.js architecture, clean 301 redirects, proper canonical tags, and dedicated service pages optimized for Toronto and GTA searches.",
+      "Yes. If you already have an established domain name (such as a .com or .ca), we keep your domain authority intact while replacing slow, outdated templates with a sub-second Next.js architecture, clean 301 redirects, proper canonical tags, and dedicated service pages optimized for your local US or Canadian service area.",
   },
   {
     question: "Do I have to write the service descriptions and city pages myself?",
@@ -97,7 +97,7 @@ const SERVICES_FAQ_ITEMS = [
   {
     question: "Do I own 100% of the website code and domain after launch?",
     answer:
-      "Yes. Upon final payment, you own 100% of the repository, custom copy, design assets, and domain configuration. Our $150 CAD/month Care Plan is completely optional and billed month-to-month with zero lock-in.",
+      "Yes. Upon final payment, you own 100% of the repository, custom copy, design assets, and domain configuration. Our $150/month Care Plan is completely optional and billed month-to-month with zero lock-in.",
   },
 ];
 
@@ -112,10 +112,16 @@ export default function ServicesPage() {
         name: SITE_CONFIG.name,
         url: "https://www.evamoretechnologies.com",
       },
-      areaServed: {
-        "@type": "AdministrativeArea",
-        name: "Greater Toronto Area, Ontario, Canada",
-      },
+      areaServed: [
+        {
+          "@type": "Country",
+          name: "United States",
+        },
+        {
+          "@type": "Country",
+          name: "Canada",
+        },
+      ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Evamore Technologies Web & Conversion Services",
@@ -183,7 +189,7 @@ export default function ServicesPage() {
           <ScrollReveal variant="right" delay={120} className="lg:col-span-5 lg:pl-6">
             <p className="text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
               Most local businesses don&apos;t need a bigger website—they need
-              high-intent GTA customers to find them on Google, trust them on
+              high-intent local customers to find them on Google, trust them on
               mobile within seconds, and get a fast reply when they request a
               quote.
             </p>
@@ -194,7 +200,7 @@ export default function ServicesPage() {
                 <CircledArrow className="h-4 w-4" />
               </Link>
               <Link href="/pricing" className="om-btn-soft">
-                <span>See CAD Pricing</span>
+                <span>See Pricing</span>
                 <CircledArrow className="h-4 w-4" />
               </Link>
             </div>
@@ -282,8 +288,8 @@ export default function ServicesPage() {
               </h2>
               <p className="mt-4 max-w-[370px] text-[13px] leading-[1.6] text-[var(--text-secondary)]">
                 Four integrated systems engineered for roofers, HVAC technicians,
-                plumbers, renovators, and healthcare clinics across Toronto and
-                the GTA.
+                plumbers, renovators, and healthcare clinics across the US and
+                Canada.
               </p>
               <div className="mt-8">
                 <Link href="/contact" className="om-btn-primary">
@@ -473,7 +479,7 @@ export default function ServicesPage() {
       </section>
 
       {/* =====================================================================
-          4. INDUSTRIES & TRADES WE SERVE IN TORONTO & THE GTA
+          4. INDUSTRIES & TRADES WE SERVE ACROSS NORTH AMERICA
          ===================================================================== */}
       <section className="bg-[#121214] py-20 text-white sm:py-24">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
@@ -481,20 +487,20 @@ export default function ServicesPage() {
             <ScrollReveal variant="left" className="lg:col-span-7">
               <OmotiveEyebrow
                 first="Built For"
-                second="GTA Service Businesses"
+                second="US & Canadian Businesses"
                 icon="key"
                 dark
               />
               <h2 className="om-h2 mt-5 text-[34px] text-white sm:text-[44px]">
                 Tailored For High-Trust <br />
-                Local Trades &amp; Clinics.
+                North American Trades &amp; Clinics.
               </h2>
             </ScrollReveal>
             <ScrollReveal variant="right" delay={120} className="lg:col-span-5">
               <p className="text-[13.5px] leading-[1.65] text-zinc-300">
-                Whether you run a three-truck plumbing crew in Mississauga or a
-                growing health clinic in North York, our systems are tailored to
-                how your customers search, compare, and book.
+                Whether you run a three-truck HVAC or roofing crew in Florida or
+                a growing plumbing team or clinic in the GTA, our systems are
+                tailored to how your customers search, compare, and book.
               </p>
             </ScrollReveal>
           </div>
@@ -504,7 +510,7 @@ export default function ServicesPage() {
               {
                 title: "Home-Service Contractors",
                 tag: "Roofing · HVAC · Plumbing · Electrical",
-                body: "Emergency and replacement searches happen almost entirely on mobile phones. We highlight your service areas across Toronto, Etobicoke, Mississauga, Brampton, Markham, and Scarborough, put tap-to-call actions on every screen, and automate estimate follow-ups.",
+                body: "Emergency and replacement searches happen almost entirely on mobile phones. We highlight your local service areas—from Tampa, Orlando, and Miami to Toronto and the GTA—put tap-to-call actions on every screen, and automate estimate follow-ups.",
               },
               {
                 title: "Renovation & Exterior Specialists",

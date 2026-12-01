@@ -12,7 +12,7 @@ import { SITE_CONFIG } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "About Evamore Technologies | Mission, Process & Founder Credentials",
   description:
-    "Meet Kenny, founder and full-stack developer at Evamore Technologies. Learn about our mission, engineering credentials, and 4-phase delivery process for Toronto and GTA contractors and clinics.",
+    "Meet Kenny, founder and full-stack developer at Evamore Technologies. Learn about our mission, engineering credentials, and 4-phase delivery process for US & Canadian contractors and clinics.",
   alternates: {
     canonical: "https://www.evamoretechnologies.com/about",
   },
@@ -51,7 +51,7 @@ const DELIVERY_PROCESS_PHASES = [
     timeline: "Day 1",
     title: "Conversion & Local Search Audit",
     description:
-      "Before proposing a redesign, we inspect your existing website or local Google presence from a mobile customer's perspective. We check cellular load speed, tap-to-call visibility, service-area keyword gaps across the Greater Toronto Area, and where quote requests currently get delayed or lost.",
+      "Before proposing a redesign, we inspect your existing website or local Google presence from a mobile customer's perspective. We check cellular load speed, tap-to-call visibility, service-area keyword gaps in your local market, and where quote requests currently get delayed or lost.",
     deliverable: "Plain-language breakdown of what is costing you leads",
   },
   {
@@ -75,7 +75,7 @@ const DELIVERY_PROCESS_PHASES = [
     timeline: "Launch & Ongoing",
     title: "Live Launch, 100% Ownership Handover & Care Plan",
     description:
-      "After you test and approve the staging build, the final 50% balance is settled and we launch on your custom domain with SSL and Google Search Console indexing. You own 100% of the code, copy, and domain. If you want ongoing hosting, same-week edits, and a one-line monthly ROI report, you can add our optional $150 CAD/month Care Plan.",
+      "After you test and approve the staging build, the final 50% balance is settled and we launch on your custom domain with SSL and Google Search Console indexing. You own 100% of the code, copy, and domain. If you want ongoing hosting, same-week edits, and a one-line monthly ROI report, you can add our optional $150/month Care Plan.",
     deliverable: "100% client-owned live platform + optional monthly Care Plan",
   },
 ];
@@ -141,8 +141,8 @@ export default function AboutPage() {
               <p className="text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
                 Evamore Technologies is a specialized web engineering studio led
                 by Kenny, a full-stack software developer. We work remotely from
-                Kenya with home-service contractors and clinics across Toronto
-                and the Greater Toronto Area on standard EST business hours.
+                Kenya with US &amp; Canadian contractors and clinics across
+                North America on standard Eastern business hours (EST).
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link href="/contact" className="om-btn-primary">
@@ -166,7 +166,7 @@ export default function AboutPage() {
               <div className="h-full w-full overflow-hidden rounded-[28px]">
                 <img
                   src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=760&q=75"
-                  alt="Remote collaboration with Canadian business owners"
+                  alt="Remote collaboration with US and Canadian business owners"
                   width={680}
                   height={350}
                   fetchPriority="high"
@@ -225,7 +225,7 @@ export default function AboutPage() {
                       EST
                     </p>
                     <p className="mt-1 text-xs text-zinc-400">
-                      Mon–Fri Toronto Hours
+                      Mon–Fri Eastern Hours
                     </p>
                   </div>
                 </div>
@@ -402,11 +402,11 @@ export default function AboutPage() {
                 Although I work remotely from Kenya, my studio operates on
                 standard{" "}
                 <strong className="font-medium text-[var(--text-primary)]">
-                  Monday–Friday Toronto business hours (EST)
+                  Monday–Friday North American Eastern hours (EST)
                 </strong>
                 . That means you get senior custom Next.js engineering and
-                same-day direct communication at transparent flat-rate CAD
-                pricing—without paying for downtown agency overhead.
+                same-day direct communication at transparent flat-rate
+                pricing—without paying for big-agency overhead.
               </p>
 
               <div className="grid grid-cols-1 gap-3 border-t border-[var(--divider-line)] pt-5 sm:grid-cols-3">
@@ -420,7 +420,7 @@ export default function AboutPage() {
                 </div>
                 <div className="rounded-2xl bg-[var(--bg-peach)] px-4 py-3">
                   <p className="text-xs font-semibold text-[#00B64F]">
-                    Toronto Hours
+                    Eastern Hours
                   </p>
                   <p className="mt-0.5 text-[11.5px] text-[var(--text-secondary)]">
                     Mon–Fri EST calls &amp; same-day replies
@@ -474,8 +474,8 @@ export default function AboutPage() {
           </ScrollReveal>
           <ScrollReveal variant="right" delay={120} className="lg:col-span-6">
             <p className="text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
-              Our mission is simple: help skilled local contractors and clinics
-              in the Greater Toronto Area stop losing high-value jobs to
+              Our mission is simple: help skilled US &amp; Canadian contractors
+              and clinics across North America stop losing high-value jobs to
               competitors who merely have faster websites or quicker quote
               follow-up. You shouldn&apos;t need to become a marketer to keep
               your crew or clinic schedule full.
@@ -547,7 +547,7 @@ export default function AboutPage() {
             />
             <h2 className="om-h2 mt-5 text-[36px] text-white sm:text-[44px]">
               How We Work With <br />
-              Canadian Owners
+              US &amp; Canadian Owners
             </h2>
           </ScrollReveal>
 
@@ -566,10 +566,10 @@ export default function AboutPage() {
                 body: "You review and approve a custom homepage mockup for your business before we write final production code or ask for a deposit.",
               },
               {
-                title: "Toronto Timezone",
+                title: "Eastern Timezone",
                 category: "Mon–Fri Support",
                 pill: "EST Hours",
-                body: "All calls, project reviews, and same-day support happen on standard Greater Toronto Area business hours (9 AM – 5 PM EST).",
+                body: "All calls, project reviews, and same-day support happen on standard North American Eastern business hours (9 AM – 5 PM EST).",
               },
             ].map((card, idx) => (
               <ScrollReveal

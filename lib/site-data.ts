@@ -68,15 +68,15 @@ export const SITE_CONFIG = {
   name: "Evamore Technologies",
   founder: "Kenny",
   oneLiner:
-    "Evamore Technologies builds fast, search-friendly websites for home-service businesses and clinics in the Greater Toronto Area, and sets up the follow-up that turns quote requests into booked jobs.",
+    "Evamore Technologies builds fast, search-friendly websites for US & Canadian contractors, home-service businesses, and clinics across North America, and sets up the follow-up that turns quote requests into booked jobs.",
   footerOneLiner:
-    "Websites and quote follow-up for home-service businesses and clinics in the Greater Toronto Area.",
+    "Websites and quote follow-up for US & Canadian contractors, home-service businesses, and clinics across North America.",
   email: "kenny@evamoretechnologies.com",
   phone: "+254 703 546 026",
   bookingUrl: "https://calendar.app.google/EJ7qkMBJ6T8XGxJB6",
-  hours: "Mon–Fri, 9:00 AM – 5:00 PM EST (Toronto Time)",
+  hours: "Mon–Fri, 9:00 AM – 5:00 PM EST (North America)",
   copyright:
-    "© 2026 Evamore Technologies. Working remotely from Kenya with clients in Canada.",
+    "© 2026 Evamore Technologies. Working remotely from Kenya with clients across the US and Canada.",
   industries: [
     { name: "Roofing", icon: "roof" },
     { name: "HVAC", icon: "hvac" },
@@ -112,12 +112,12 @@ export const SERVICES: ServiceItem[] = [
     summary:
       "Page titles, service-area pages and Google Business Profile setup so you show up for the searches that matter.",
     deliverables: [
-      "City & neighbourhood headings written for how GTA customers search",
+      "City & neighborhood headings written for how local US & Canadian customers search",
       "Complete Google Business Profile setup & category optimization",
       "LocalBusiness, Service & FAQPage structured schema markup",
     ],
     metricLabel: "Target Searches",
-    metricValue: "High-Intent GTA Queries",
+    metricValue: "High-Intent Local Queries",
     previewType: "seo",
   },
   {
@@ -147,7 +147,7 @@ export const SERVICES: ServiceItem[] = [
       "Plain one-line monthly report: Leads in · Quotes sent · Jobs booked",
     ],
     metricLabel: "Monthly Investment",
-    metricValue: "$150 CAD / mo",
+    metricValue: "$150 / mo",
     previewType: "care",
   },
 ];
@@ -342,7 +342,7 @@ export const CLIENT_QUESTIONS: ClientQuestionItem[] = [
       "Many agencies hold your domain and website hostage if you ever cancel their monthly plan.",
     solutionTitle: "100% Ownership of Code, Content & Domain",
     solutionBody:
-      "Once paid, the site is yours completely. Our $150 CAD/month Care Plan is optional for hosting, updates, and lead reports—never a lock-in trap.",
+      "Once paid, the site is yours completely. Our $150/month Care Plan is optional for hosting, updates, and lead reports—never a lock-in trap.",
     proofTag: "100% Client Owned",
   },
   {
@@ -367,10 +367,10 @@ export const CLIENT_QUESTIONS: ClientQuestionItem[] = [
     question: "You work remotely—who answers if something breaks during my workday?",
     clientConcern:
       "Getting passed between account managers or waiting across timezones slows your business down.",
-    solutionTitle: "One Developer Answers on Toronto Hours",
+    solutionTitle: "One Developer Answers on Eastern Time (EST)",
     solutionBody:
-      "Kenny builds your site and answers directly on Mon–Fri Toronto time. You always reach the exact person who built your system.",
-    proofTag: "Toronto Hours (EST)",
+      "Kenny builds your site and answers directly on Mon–Fri North American Eastern Time (EST). You always reach the exact person who built your system.",
+    proofTag: "Eastern Time (EST)",
   },
 ];
 
@@ -378,17 +378,17 @@ export const FAQ_ITEMS = [
   {
     question: "What is Evamore Technologies (evamoretechnologies.com) and what do you do?",
     answer:
-      "Evamore Technologies (spelled E-V-A-M-O-R-E, online at www.evamoretechnologies.com) is a custom web engineering and conversion studio founded by full-stack developer Kenny. We build fast React & Next.js websites and automated quote follow-up systems for home-service contractors and healthcare clinics in Toronto and the Greater Toronto Area (GTA).",
+      "Evamore Technologies (spelled E-V-A-M-O-R-E, online at www.evamoretechnologies.com) is a custom web engineering and conversion studio founded by full-stack developer Kenny. We build fast React & Next.js websites and automated quote follow-up systems for US & Canadian contractors, home-service businesses, and healthcare clinics across North America.",
   },
   {
     question: "Who do you work with?",
     answer:
-      "Contractors, roofers, HVAC and plumbing companies, renovators, and dental or physiotherapy clinics in Toronto and the Greater Toronto Area.",
+      "Contractors, roofers, HVAC and plumbing companies, renovators, and dental or physiotherapy clinics across the United States (including Florida) and Canada (including Toronto and the GTA).",
   },
   {
     question: "Where are you based?",
     answer:
-      "We work remotely from Kenya with clients in Canada, and we schedule all calls and support in Toronto time (EST).",
+      "We work remotely from Kenya with clients across the US and Canada, and we schedule all calls and support on Eastern Time (EST).",
   },
   {
     question: "How long does it take?",
@@ -398,7 +398,7 @@ export const FAQ_ITEMS = [
   {
     question: "How much does it cost?",
     answer:
-      "Starter sites begin at $1,500 CAD, Growth packages (with automated quote follow-up) begin at $2,500 CAD, and optional Care Plans are $150 CAD/month.",
+      "Starter sites begin at $1,500, Growth packages (with automated quote follow-up) begin at $2,500, and optional Care Plans are $150/month.",
   },
   {
     question: "Do I own the site?",
@@ -423,12 +423,12 @@ export const ARTICLES: ArticleItem[] = [
     keyTakeaways: [
       "Phone numbers that aren't tap-to-call on mobile lose emergency leads immediately.",
       "Slow 5+ second load times on cellular connections cause over half of visitors to bounce.",
-      "Hiding your service areas makes GTA customers wonder if you cover their neighbourhood.",
+      "Hiding your service areas makes local customers wonder if you cover their city or neighborhood.",
     ],
     sections: [
       {
         heading: "1. Your phone number is trapped inside an image or footer",
-        body: "Over 70% of local service searches happen on a phone. If a homeowner in Etobicoke has to pinch-and-zoom or copy-paste your number, they will tap the back button and call the next contractor on Google.",
+        body: "Over 70% of local service searches happen on a phone. If a homeowner in Tampa or Toronto has to pinch-and-zoom or copy-paste your number, they will tap the back button and call the next contractor on Google.",
       },
       {
         heading: "2. The site takes more than 3 seconds to load on cellular data",
@@ -436,11 +436,11 @@ export const ARTICLES: ArticleItem[] = [
       },
       {
         heading: "3. Unclear service areas and generic stock headlines",
-        body: "Customers want to know two things in three seconds: what you fix and whether you serve their city. Plain headings like 'Roofing & Leak Repair in Mississauga & Etobicoke' beat vague slogans every time.",
+        body: "Customers want to know two things in three seconds: what you fix and whether you serve their city. Plain headings like 'Roofing & Leak Repair in Orlando & Central Florida' or 'Roofing in Mississauga & Etobicoke' beat vague slogans every time.",
       },
       {
         heading: "4. A 12-field contact form that feels like tax paperwork",
-        body: "Keep quote forms to the essentials: Name, Phone/Email, Service Needed, and Postal Code. The easier it is to send, the more requests you capture.",
+        body: "Keep quote forms to the essentials: Name, Phone/Email, Service Needed, and Zip / Postal Code. The easier it is to send, the more requests you capture.",
       },
       {
         heading: "5. No confirmation that anyone received their request",
@@ -481,7 +481,7 @@ export const ARTICLES: ArticleItem[] = [
     category: "Local SEO & Google Maps",
     readTime: "4 min read",
     excerpt:
-      "You don't need 50 blog posts to rank in the GTA. You need clean service pages, matching Google Business Profile signals, and fast mobile performance.",
+      "You don't need 50 blog posts to rank locally across North America. You need clean service pages, matching Google Business Profile signals, and fast mobile performance.",
     keyTakeaways: [
       "One dedicated page per core service beats cramming everything onto a single bullet list.",
       "Your business name, address, and phone number must match identically across your site and Google profile.",
@@ -490,7 +490,7 @@ export const ARTICLES: ArticleItem[] = [
     sections: [
       {
         heading: "Separate Pages for Separate Searches",
-        body: "Someone searching 'flat roof repair North York' has a different need than someone searching 'eavestrough replacement'. Dedicated service pages let Google match the exact page to the customer's search.",
+        body: "Someone searching 'flat roof repair Miami' or 'roof leak repair North York' has a different need than someone searching 'gutter replacement'. Dedicated service pages let Google match the exact page to the customer's search.",
       },
       {
         heading: "Connecting Your Website to Your Google Business Profile",
@@ -498,7 +498,7 @@ export const ARTICLES: ArticleItem[] = [
       },
       {
         heading: "Structured Data for Search & AI Readability",
-        body: "Every Evamore site includes LocalBusiness, Service, and FAQPage schema out of the box so search engines immediately index your services, pricing clarity, and GTA service areas.",
+        body: "Every Evamore site includes LocalBusiness, Service, and FAQPage schema out of the box so search engines immediately index your services, pricing clarity, and local service areas.",
       },
     ],
   },
@@ -508,7 +508,7 @@ export const PRICING_TIERS = [
   {
     name: "Starter Site",
     price: "$1,500",
-    currency: "CAD",
+    currency: "",
     period: "one-time",
     badge: "5-Day Typical Build",
     description:
@@ -526,7 +526,7 @@ export const PRICING_TIERS = [
   {
     name: "Growth System",
     price: "$2,500",
-    currency: "CAD",
+    currency: "",
     period: "one-time",
     badge: "Most Popular · Website + Follow-Up",
     description:
@@ -544,7 +544,7 @@ export const PRICING_TIERS = [
   {
     name: "Care Plan",
     price: "$150",
-    currency: "CAD",
+    currency: "",
     period: "/ month",
     badge: "Optional · Cancel Anytime",
     description:
@@ -554,7 +554,7 @@ export const PRICING_TIERS = [
       "Same-week text, photo, or pricing updates whenever you need",
       "Uptime monitoring & quote-form delivery checks",
       "One-line monthly report: Leads in · Quotes sent · Jobs booked",
-      "Direct support from Kenny on Toronto business hours",
+      "Direct support from Kenny on North American Eastern hours (EST)",
     ],
     cta: "Add Care Plan to project",
     highlighted: false,

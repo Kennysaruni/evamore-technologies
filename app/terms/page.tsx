@@ -55,7 +55,7 @@ export default function TermsPage() {
           </h2>
           <p className="text-[13px] leading-[1.6] text-[var(--text-secondary)]">
             Two full rounds of revisions are included during the mockup and
-            staging phases. Optional monthly Care Plans ($150 CAD/month) are
+            staging phases. Optional monthly Care Plans ($150/month) are
             billed month-to-month and may be cancelled at any time by emailing{" "}
             <a
               href={`mailto:${SITE_CONFIG.email}`}

@@ -17,18 +17,18 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.evamoretechnologies.com"),
   title: {
-    default: "Websites for Toronto Contractors and Clinics | Evamore Technologies",
+    default: "Websites for US & Canadian Contractors and Clinics | Evamore Technologies",
     template: "%s | Evamore Technologies",
   },
   description:
-    "Fast, local-SEO websites and quote follow-up for Toronto-area contractors and clinics. Get a free mockup.",
+    "Fast, local-SEO websites and automated quote follow-up for US & Canadian contractors and clinics across North America. Get a free mockup.",
   openGraph: {
     type: "website",
     url: "https://www.evamoretechnologies.com",
     siteName: "Evamore Technologies",
-    title: "Evamore Technologies — Websites for Toronto Contractors and Clinics",
+    title: "Evamore Technologies — Websites for US & Canadian Contractors and Clinics",
     description:
-      "Fast, local-SEO websites and quote follow-up for Toronto-area contractors and clinics. Get a free mockup.",
+      "Fast, local-SEO websites and automated quote follow-up for US & Canadian contractors and clinics across North America. Get a free mockup.",
     images: [
       {
         url: "/evamore-logo-banner.png",
@@ -88,7 +88,7 @@ export default function RootLayout({
         },
         {
           "@type": "WebPage",
-          name: "Website Design & Quote Follow-Up Pricing in CAD",
+          name: "Website Design & Quote Follow-Up Pricing",
           url: "https://www.evamoretechnologies.com/pricing",
         },
         {
@@ -110,7 +110,7 @@ export default function RootLayout({
       name: SITE_CONFIG.name,
       legalName: "Evamore Technologies",
       disambiguatingDescription:
-        "Evamore Technologies (spelled E-V-A-M-O-R-E, domain evamoretechnologies.com) is a custom Next.js web design, local SEO, and automated quote follow-up software studio founded by Kenny, serving home-service contractors and healthcare clinics in Toronto and the Greater Toronto Area (GTA), Canada. Distinct from Evermore Technologies.",
+        "Evamore Technologies (spelled E-V-A-M-O-R-E, domain evamoretechnologies.com) is a custom Next.js web design, local SEO, and automated quote follow-up software studio founded by Kenny, serving US & Canadian home-service contractors and healthcare clinics across North America (including Florida and Toronto / GTA). Distinct from Evermore Technologies.",
       url: "https://www.evamoretechnologies.com",
       logo: {
         "@type": "ImageObject",
@@ -122,12 +122,20 @@ export default function RootLayout({
       description: SITE_CONFIG.oneLiner,
       email: SITE_CONFIG.email,
       telephone: SITE_CONFIG.phone,
-      priceRange: "$1,500 - $2,500 CAD",
-      currenciesAccepted: "CAD",
+      priceRange: "$1,500 - $2,500",
+      currenciesAccepted: "USD, CAD",
       areaServed: [
         {
-          "@type": "City",
-          name: "Toronto",
+          "@type": "Country",
+          name: "United States",
+        },
+        {
+          "@type": "State",
+          name: "Florida",
+        },
+        {
+          "@type": "Country",
+          name: "Canada",
         },
         {
           "@type": "AdministrativeArea",
@@ -146,7 +154,7 @@ export default function RootLayout({
       knowsAbout: [
         "Web Design for Contractors",
         "Clinic Website Development",
-        "Local SEO Greater Toronto Area",
+        "Local SEO North America",
         "Automated Quote Follow-Up Systems",
         "Next.js & React Web Engineering",
       ],
@@ -183,7 +191,7 @@ export default function RootLayout({
         {
           "@type": "SiteNavigationElement",
           position: 5,
-          name: "Pricing (CAD)",
+          name: "Pricing",
           url: "https://www.evamoretechnologies.com/pricing",
         },
         {

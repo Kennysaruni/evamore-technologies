@@ -120,7 +120,7 @@ export function Footer() {
               </div>
 
               <div className="col-span-2 min-w-0 sm:col-span-1">
-                <p className="text-xs font-medium text-white">Toronto Hours</p>
+                <p className="text-xs font-medium text-white">Eastern Hours (EST)</p>
                 <div className="mt-3.5 space-y-2 text-xs text-zinc-400">
                   <p className="break-words">
                     <a
@@ -139,7 +139,7 @@ export function Footer() {
                     </a>
                   </p>
                   <p className="text-[11px] leading-relaxed text-zinc-500">
-                    Mon–Fri · EST (Toronto)
+                    Mon–Fri · EST (US &amp; Canada)
                   </p>
                 </div>
               </div>

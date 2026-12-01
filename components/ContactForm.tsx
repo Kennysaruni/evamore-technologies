@@ -158,7 +158,7 @@ export function ContactForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@company.ca"
+            placeholder="you@company.com"
             className="mt-2 w-full rounded-2xl border border-[var(--divider-line)] bg-[var(--bg-canvas)] px-4 py-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[#FF6B00] focus:outline-none"
           />
         </div>
@@ -175,7 +175,7 @@ export function ContactForm() {
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="(416) 555-0199"
+            placeholder="(555) 555-0199"
             className="mt-2 w-full rounded-2xl border border-[var(--divider-line)] bg-[var(--bg-canvas)] px-4 py-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[#FF6B00] focus:outline-none"
           />
         </div>
@@ -192,7 +192,7 @@ export function ContactForm() {
             type="text"
             value={website}
             onChange={(e) => setWebsite(e.target.value)}
-            placeholder="https://yoursite.ca"
+            placeholder="https://yoursite.com"
             className="mt-2 w-full rounded-2xl border border-[var(--divider-line)] bg-[var(--bg-canvas)] px-4 py-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[#FF6B00] focus:outline-none"
           />
         </div>
