@@ -10,9 +10,9 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { SITE_CONFIG } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "About Evamore Technologies | Mission, Process & Founder Credentials",
+  title: "About Evamore Technologies | Founder Kenny Latimore & Preview-First Process",
   description:
-    "Meet Kenny, founder and full-stack developer at Evamore Technologies. Learn about our mission, engineering credentials, and 4-phase delivery process for US & Canadian contractors and clinics.",
+    "Work directly with founder Kenny Latimore—no middlemen, flat-rate USD pricing, and a live working site preview before you pay a dime for US & Canadian service contractors.",
   alternates: {
     canonical: "https://www.evamoretechnologies.com/about",
   },
@@ -56,26 +56,26 @@ const DELIVERY_PROCESS_PHASES = [
   },
   {
     phase: "Phase 02",
-    timeline: "Within 3 Business Days",
-    title: "Free Custom Homepage Mockup ($0 Upfront)",
+    timeline: "Preview-First Guarantee",
+    title: "Live Working Site Preview ($0 Upfront)",
     description:
-      "You should never have to pay thousands of dollars upfront and hope you like what an agency builds. Within 3 business days, Kenny designs and shares a tailored homepage mockup built around your real services, brand identity, and target cities. You review the layout and request adjustments before committing.",
-    deliverable: "Interactive homepage design direction before any deposit",
+      "You should never have to pay thousands of dollars upfront and hope you like what an agency builds. Founder Kenny Latimore designs and ships a live, custom working preview tailored to your trade, services, and local market before any payment is due.",
+    deliverable: "Live working demo built for your business before any deposit",
   },
   {
     phase: "Phase 03",
     timeline: "5–10 Business Days",
-    title: "Full-Stack Next.js Build & Follow-Up Automation",
+    title: "Full-Stack Next.js Build & ZIP-Code Quote Engine",
     description:
-      "Once you approve the mockup and pay the 50% starting deposit, we write the production code in React and Next.js, craft done-for-you service pages, implement LocalBusiness and FAQPage JSON-LD schema, and wire your quote forms into our PostgreSQL lead database with instant phone alerts and Day 2 / Day 5 automatic follow-ups.",
+      "Once you approve the live preview and settle the 50% starting deposit, we complete your production pages in React and Next.js for under-1.5s mobile load speeds, write revenue-focused service copy, and wire your ZIP-code estimator into instant phone alerts and Day 2 / Day 5 automatic follow-ups.",
     deliverable: "Staging website + live automated quote follow-up pipeline",
   },
   {
     phase: "Phase 04",
     timeline: "Launch & Ongoing",
-    title: "Live Launch, 100% Ownership Handover & Care Plan",
+    title: "Live Launch, 100% Ownership Handover & Optional Care Plan",
     description:
-      "After you test and approve the staging build, the final 50% balance is settled and we launch on your custom domain with SSL and Google Search Console indexing. You own 100% of the code, copy, and domain. If you want ongoing hosting, same-week edits, and a one-line monthly ROI report, you can add our optional $150/month Care Plan.",
+      "After you test and approve the finished site, the final 50% balance is settled and we launch on your custom domain with HTTPS SSL and search indexing. You own 100% of the code, copy, and domain with zero mandatory monthly retainers. Add our optional $150 USD/month Care Plan only if you want hands-off hosting and updates.",
     deliverable: "100% client-owned live platform + optional monthly Care Plan",
   },
 ];
@@ -93,7 +93,7 @@ export default function AboutPage() {
       description: SITE_CONFIG.oneLiner,
       founder: {
         "@type": "Person",
-        name: "Kenny",
+        name: "Kenny Latimore",
         jobTitle: "Founder & Full-Stack Lead Developer",
         knowsAbout: [
           "Next.js App Router",
@@ -139,14 +139,15 @@ export default function AboutPage() {
 
             <ScrollReveal variant="right" delay={120} className="lg:col-span-5 lg:pl-6">
               <p className="text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
-                Evamore Technologies is a specialized web engineering studio led
-                by Kenny, a full-stack software developer. We work remotely from
-                Kenya with US &amp; Canadian contractors and clinics across
-                North America on standard Eastern business hours (EST).
+                Evamore Technologies is a founder-led North American web &amp;
+                lead-generation studio run directly by Kenny Latimore. We build
+                fast, mobile-first sites and instant quote flows for roofers and
+                local service contractors across the US &amp; Canada—with zero
+                middlemen and Mon–Fri EST support.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link href="/contact" className="om-btn-primary">
-                  <span>Talk to us</span>
+                  <span>Get a Free Site Preview</span>
                   <CircledArrow className="h-4 w-4" />
                 </Link>
                 <Link
@@ -306,7 +307,7 @@ export default function AboutPage() {
                     className="absolute -top-[17px] right-0"
                   />
                   <span className="inline-block rounded-full border border-[var(--divider-line)] bg-[var(--bg-canvas)] px-4 py-1.5 text-xs font-medium text-[var(--text-primary)]">
-                    Kenny · Founder &amp; Developer
+                    Kenny Latimore · Founder
                   </span>
                 </div>
               </div>
@@ -369,61 +370,62 @@ export default function AboutPage() {
               </h2>
 
               <p className="text-[13.5px] leading-[1.68] text-[var(--text-secondary)]">
-                When you hire a large marketing agency, your project is often
-                sold by a senior salesperson and quietly handed off to a
-                rotating queue of junior account managers or outsourced template
-                installers. At Evamore Technologies, there is zero hand-off. I
-                personally audit your current site, design your free 3-day
-                mockup, write the production code, and configure your automated
-                quote follow-up system from start to finish.
+                When you hire a traditional agency, your project is sold by a
+                salesperson and handed off to junior account managers or bloated
+                monthly retainers. At Evamore Technologies, you work directly
+                with founder{" "}
+                <strong className="font-medium text-[var(--text-primary)]">
+                  Kenny Latimore
+                </strong>
+                —no middlemen, no agency fluff. I personally audit your current
+                site, build a live working preview for your business before any
+                payment is due, write the production code, and wire your quote
+                capture system from start to finish.
               </p>
 
               <p className="text-[13.5px] leading-[1.68] text-[var(--text-secondary)]">
-                Over the past several years, I&apos;ve partnered with
-                service-driven organizations across multiple industries—from
-                home-care directors like{" "}
+                Across real production builds—from home-care providers like{" "}
                 <strong className="font-medium text-[var(--text-primary)]">
-                  Shavonnah at Glamour Home Care (glamourhomecare.org)
+                  Glamour Home Care (glamourhomecare.org)
                 </strong>{" "}
-                and financial advisory leaders like{" "}
+                and advisory teams like{" "}
                 <strong className="font-medium text-[var(--text-primary)]">
-                  Lavie Pittmann at The Wealth Code Collective
+                  The Wealth Code Collective
                 </strong>{" "}
-                to specialized clinical platforms like{" "}
+                to clinical platforms like{" "}
                 <strong className="font-medium text-[var(--text-primary)]">
                   NeuroSense Africa (neurosenseafrica.com)
                 </strong>
-                . Every one of those builds solved the same core business
-                problem: making sure busy customers on mobile phones understand
-                your value immediately and can request help without friction.
+                —every project solves the same core revenue problem: making sure
+                busy customers on mobile phones trust you in seconds and book
+                without friction.
               </p>
 
               <p className="text-[13.5px] leading-[1.68] text-[var(--text-secondary)]">
-                Although I work remotely from Kenya, my studio operates on
-                standard{" "}
+                We operate on standard{" "}
                 <strong className="font-medium text-[var(--text-primary)]">
-                  Monday–Friday North American Eastern hours (EST)
-                </strong>
-                . That means you get senior custom Next.js engineering and
-                same-day direct communication at transparent flat-rate
-                pricing—without paying for big-agency overhead.
+                  Monday–Friday Eastern business hours (9:00 AM – 5:00 PM EST)
+                </strong>{" "}
+                for contractors and local service businesses across the US &amp;
+                Canada—delivering senior custom Next.js engineering and clear
+                flat-rate USD pricing without bloated agency retainers.
               </p>
 
               <div className="grid grid-cols-1 gap-3 border-t border-[var(--divider-line)] pt-5 sm:grid-cols-3">
                 <div className="rounded-2xl bg-[var(--bg-peach)] px-4 py-3">
                   <p className="text-xs font-semibold text-[#FF6B00]">
-                    Mockup First
+                    Preview First
                   </p>
                   <p className="mt-0.5 text-[11.5px] text-[var(--text-secondary)]">
-                    Approve the design before final build
+                    Live working demo before paying a dime
                   </p>
                 </div>
                 <div className="rounded-2xl bg-[var(--bg-peach)] px-4 py-3">
                   <p className="text-xs font-semibold text-[#00B64F]">
-                    Eastern Hours
+                    Mon–Fri · EST
                   </p>
                   <p className="mt-0.5 text-[11.5px] text-[var(--text-secondary)]">
-                    Mon–Fri EST calls &amp; same-day replies
+                    9:00 AM – 5:00 PM direct founder support
                   </p>
                 </div>
                 <div className="rounded-2xl bg-[var(--bg-peach)] px-4 py-3">
@@ -431,7 +433,7 @@ export default function AboutPage() {
                     100% Yours
                   </p>
                   <p className="mt-0.5 text-[11.5px] text-[var(--text-secondary)]">
-                    Full ownership of code &amp; domain
+                    Zero mandatory monthly retainers
                   </p>
                 </div>
               </div>
@@ -443,11 +445,11 @@ export default function AboutPage() {
                   rel="noopener noreferrer"
                   className="om-btn-primary"
                 >
-                  <span>Book a Call with Kenny</span>
+                  <span>Book a 15-Min Strategy Call</span>
                   <CircledArrow className="h-4 w-4" />
                 </a>
                 <Link href="/contact" className="om-btn-soft">
-                  <span>Get a free mockup</span>
+                  <span>Get a Free Site Preview</span>
                   <CircledArrow className="h-4 w-4" />
                 </Link>
               </div>
@@ -546,30 +548,30 @@ export default function AboutPage() {
               centered
             />
             <h2 className="om-h2 mt-5 text-[36px] text-white sm:text-[44px]">
-              How We Work With <br />
-              US &amp; Canadian Owners
+              How We Build Sites <br />
+              That Win More Jobs
             </h2>
           </ScrollReveal>
 
           <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
             {[
               {
-                title: "One Person Answers",
-                category: "No Account Managers",
+                title: "Founder-Led Execution",
+                category: "No Middlemen",
                 pill: "Direct Access",
-                body: "You speak directly with Kenny—the developer writing your code, structuring your service pages, and setting up your lead alerts.",
+                body: "You work directly with founder Kenny Latimore—the developer writing your code, structuring your service pages, and setting up your lead alerts.",
               },
               {
-                title: "Mockup Comes First",
+                title: "Preview-First Guarantee",
                 category: "Zero Upfront Risk",
-                pill: "3 Business Days",
-                body: "You review and approve a custom homepage mockup for your business before we write final production code or ask for a deposit.",
+                pill: "Live Demo First",
+                body: "See a live, custom working preview built for your business before paying anything or signing onto a build.",
               },
               {
-                title: "Eastern Timezone",
-                category: "Mon–Fri Support",
-                pill: "EST Hours",
-                body: "All calls, project reviews, and same-day support happen on standard North American Eastern business hours (9 AM – 5 PM EST).",
+                title: "Clear Flat-Rate Pricing",
+                category: "Zero Agency Retainers",
+                pill: "Mon–Fri · EST",
+                body: "Straightforward USD flat-rate packages, 100% site ownership, and direct support Monday–Friday, 9:00 AM – 5:00 PM EST.",
               },
             ].map((card, idx) => (
               <ScrollReveal
@@ -685,7 +687,7 @@ export default function AboutPage() {
 
           <ScrollReveal variant="zoom" delay={200} className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link href="/contact" className="om-btn-primary">
-              <span>Start Phase 1: Request Your Free Mockup</span>
+              <span>Start Phase 1: Get a Free Site Preview</span>
               <CircledArrow className="h-4 w-4" />
             </Link>
             <Link href="/services" className="om-btn-soft">

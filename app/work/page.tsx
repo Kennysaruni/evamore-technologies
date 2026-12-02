@@ -10,15 +10,17 @@ import { CircledArrow } from "@/components/Navbar";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
-  title: "Recent Website Builds & Case Studies | Client Portfolio",
+  title: "Contractor Website Builds, Case Studies & Live Roofing Preview",
   description:
-    "Explore concrete website case studies, technical architecture, and conversion outcomes built by Evamore Technologies for Glamour Home Care, The Wealth Code Collective, NeuroSense Africa, and service businesses.",
+    "Explore real production builds and live roofing demos engineered by Evamore Technologies—featuring fast mobile load speeds, HIPAA-conscious reliability, and automated lead capture for US & Canadian businesses.",
   alternates: {
     canonical: "https://www.evamoretechnologies.com/work",
   },
 };
 
 const PROJECT_PHOTOS: Record<string, string> = {
+  "armor-all-roofing":
+    "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=680&q=75",
   "glamour-home-care":
     "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=680&q=75",
   "wealth-code-collective":
@@ -38,68 +40,84 @@ const CASE_STUDY_DEEP_DIVES: Record<
     outcomeNarrative: string;
   }
 > = {
-  "glamour-home-care": {
+  "armor-all-roofing": {
     problemNarrative:
-      "Families searching for in-home patient care and senior support are often browsing on mobile phones under high stress. Glamour Home Care needed a digital presence at glamourhomecare.org that immediately established caregiver trust, clearly separated specialized home-care programs, and eliminated multi-step form friction when families wanted to request an assessment.",
+      "Homeowners across Tampa Bay searching for emergency storm repair or full roof replacement on mobile abandon slow contractor sites with buried phone numbers and generic contact forms.",
     solutionNarrative:
-      "Working directly with Shavonnah after delivering an initial homepage mockup, we architected a warm, accessible, mobile-first care portal. We organized every care offering into scannable service sections, placed one-tap phone and consultation request actions above the fold on mobile screens, and implemented structured health-service metadata for local search discovery.",
+      "Mobile-first contractor landing page featuring tap-to-call emergency dispatch, hurricane-rated shingle & metal service breakdowns, and an instant Florida ZIP-code roof estimator.",
     techStack: [
       "Next.js App Router",
       "React 19",
       "TypeScript",
       "Tailwind CSS",
-      "Mobile Tap-to-Call UX",
-      "LocalBusiness & Care Schema",
+      "Florida ZIP-Code Estimator",
+      "Tap-to-Call Dispatch",
     ],
     outcomeNarrative:
-      "Launched live at glamourhomecare.org with sub-second mobile page transitions, clear program descriptions that answer family questions upfront, and a streamlined consultation request pathway that routes inquiries directly to the care team.",
+      "Interactive live preview demonstrating under-1.5s mobile load speed, storm-restoration trust signals, and 24/7 automated quote capture at preview.evamoretechnologies.com/demo/armor-all-roofing.",
+  },
+  "glamour-home-care": {
+    problemNarrative:
+      "Families searching for in-home patient care on mobile needed immediate clarity on care programs, dependable HTTPS reliability, and a frictionless way to request a consultation.",
+    solutionNarrative:
+      "Working directly with Shavonnah from a live preview, we built an accessible, mobile-first care portal with scannable service pages, one-tap call actions, and HIPAA-conscious automated consultation lead capture.",
+    techStack: [
+      "Next.js App Router",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "HIPAA-Conscious Intake",
+      "Automated Lead Capture",
+    ],
+    outcomeNarrative:
+      "Live at glamourhomecare.org with fast mobile load speeds, HIPAA-conscious reliability, and streamlined automated consultation capture routed directly to the care team.",
   },
   "wealth-code-collective": {
     problemNarrative:
-      "Financial advisory and consulting collectives rely heavily on immediate authority and clarity. Prospective clients visiting The Wealth Code Collective needed to understand Lavie Pittmann's advisory programs within seconds—without getting lost in dense walls of jargon or generic corporate templates.",
+      "Prospective financial advisory clients needed to understand Lavie Pittmann's programs within seconds and book consultations without wading through slow corporate templates.",
     solutionNarrative:
-      "We engineered a high-trust editorial layout featuring clean typography, structured program tiers, and a guided client onboarding funnel. Every page was designed to walk visitors from initial value proposition to proof and direct consultation booking, backed by automated inquiry capture and confirmation.",
+      "We engineered a fast, conversion-focused editorial platform with clear program tiers and an automated onboarding and consultation lead-capture funnel.",
     techStack: [
       "Next.js",
       "React",
       "TypeScript",
       "Tailwind CSS",
-      "Conversion Funnel Architecture",
-      "Automated Lead Intake",
+      "Automated Lead Capture",
+      "Sub-Second Navigation",
     ],
     outcomeNarrative:
-      "Delivered an authoritative digital flagship for Lavie Pittmann that communicates the collective's value proposition in seconds and converts visitors into qualified advisory consultations without friction.",
+      "Launched an authoritative digital flagship for Lavie Pittmann with fast load speeds and automated lead capture that converts visitors into booked advisory consultations.",
   },
   "neurosense-africa": {
     problemNarrative:
-      "Communicating specialized neurological health programs and clinical technology requires both clinical credibility and plain-language accessibility. NeuroSense Africa needed a fast, resilient web platform at neurosenseafrica.com that patients, clinicians, and institutional partners could navigate reliably—even on variable mobile network connections.",
+      "Communicating specialized clinical and neurological health technology required HIPAA-grade reliability, plain-language clarity, and fast mobile loading across variable cellular connections.",
     solutionNarrative:
-      "We built a lightweight, high-contrast clinical platform engineered around Core Web Vitals and clean information hierarchy. Specialist neurological initiatives, research pathways, and partner/patient contact routes were separated into intuitive pathways with optimized SVG assets and zero unnecessary client-side script bloat.",
+      "We built a lightweight, high-contrast clinical web platform optimized around Core Web Vitals, clean specialist program pathways, and automated patient and partner inquiry routing.",
     techStack: [
       "React & Next.js",
       "TypeScript",
       "Tailwind CSS",
-      "Core Web Vitals Optimization",
-      "Technical SEO & JSON-LD",
-      "Accessible Clinical UI",
+      "Core Web Vitals Speed",
+      "Clinical Reliability",
+      "Technical SEO Schema",
     ],
     outcomeNarrative:
-      "Live at neurosenseafrica.com with fast load performance across desktop and mobile devices, enabling patients, medical partners, and stakeholders to connect with the NeuroSense team seamlessly.",
+      "Live at neurosenseafrica.com with fast load speeds across every device, clinical-grade reliability, and frictionless inquiry capture for patients and medical partners.",
   },
   "moonika-fashion-house": {
     problemNarrative:
-      "Visual-heavy retail and custom fitting businesses often suffer from 6+ second mobile load times because high-resolution lookbook photography blocks page rendering. Mobile visitors needed to browse custom pieces smoothly and request a fitting or custom quote in two taps.",
+      "Visual-heavy service and retail showcases often suffer from 6+ second mobile load times that kill inquiries before visitors even reach the booking button.",
     solutionNarrative:
-      "We created a speed-focused showcase architecture using responsive image sizing, lazy-loaded visual galleries, and a persistent booking trigger. Visitors can move from browsing custom collections to submitting a fitting inquiry with their preferred dates in under 30 seconds.",
+      "We engineered a fast responsive image pipeline paired with a persistent two-tap booking trigger and automated fitting/quote lead capture.",
     techStack: [
       "Next.js App Router",
       "React 19",
       "Responsive Image Pipeline",
       "Tailwind CSS",
-      "Direct Booking & Quote Flow",
+      "Automated Booking Funnel",
     ],
     outcomeNarrative:
-      "Demonstrates how visual-first local businesses can display rich project or product photography while maintaining sub-second navigation and frictionless inquiry capture.",
+      "Delivers sub-second visual browsing and automated two-tap inquiry capture—proving heavy galleries never need to slow down mobile conversions.",
   },
 };
 
@@ -153,13 +171,13 @@ export default function WorkPage() {
 
           <ScrollReveal variant="right" delay={120} className="max-w-[390px]">
             <p className="text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
-              Every project below was custom-engineered from a free 3-day
-              mockup into a fast production platform focused on mobile load
-              speed, plain-language clarity, and direct inquiry capture.
+              Real production builds and interactive contractor previews—every
+              site engineered for under-1.5s mobile load speeds, reliable lead
+              capture, and booked estimate calls.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link href="/contact" className="om-btn-primary">
-                <span>Get a free mockup</span>
+                <span>Get a Free Site Preview</span>
                 <CircledArrow className="h-4 w-4" />
               </Link>
               <Link href="/services" className="om-btn-soft">
@@ -324,10 +342,28 @@ export default function WorkPage() {
                       </div>
 
                       <div className="pt-2 flex flex-wrap items-center gap-3">
-                        <Link href="/contact" className="om-btn-primary">
-                          <span>Request a similar build</span>
-                          <CircledArrow className="h-4 w-4" />
-                        </Link>
+                        {project.liveUrl ? (
+                          <>
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="om-btn-primary"
+                            >
+                              <span>Open Live Preview</span>
+                              <CircledArrow className="h-4 w-4" />
+                            </a>
+                            <Link href="/contact" className="om-btn-soft">
+                              <span>Request a similar build</span>
+                              <CircledArrow className="h-4 w-4" />
+                            </Link>
+                          </>
+                        ) : (
+                          <Link href="/contact" className="om-btn-primary">
+                            <span>Request a similar build</span>
+                            <CircledArrow className="h-4 w-4" />
+                          </Link>
+                        )}
                       </div>
                     </div>
                   </div>

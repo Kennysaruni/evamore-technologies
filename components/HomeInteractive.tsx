@@ -202,23 +202,23 @@ const SERVICE_PREVIEWS: Record<
 > = {
   websites: {
     url: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=480&q=75",
-    alt: "Open laptop on a minimalist studio pedestal displaying a clean responsive website",
-    badge: "Responsive",
+    alt: "Open laptop displaying a fast, mobile-first contractor website",
+    badge: "<1.5s Mobile",
   },
   "local-seo": {
     url: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=480&q=75",
-    alt: "Laptop displaying local Google search and map visibility",
-    badge: "Local Rank",
+    alt: "Laptop displaying an instant ZIP-code quote estimator and local search capture",
+    badge: "24/7 Quotes",
   },
   "quote-followup": {
     url: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=480&q=75",
-    alt: "Smartphone showing instant quote alert notification",
-    badge: "Same-Day",
+    alt: "Smartphone showing a modern HTTPS contractor site overhaul",
+    badge: "Site Overhaul",
   },
   "care-plan": {
     url: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=480&q=75",
-    alt: "Clean monthly report view on laptop",
-    badge: "Managed",
+    alt: "Custom full-stack client portal and monthly ROI report view",
+    badge: "Full-Stack",
   },
 };
 
@@ -321,14 +321,14 @@ export function HeroWalkthroughTrigger() {
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
           <p className="text-xs text-zinc-400">
-            Approve your free mockup before we write a line of final code.
+            See a live, custom working preview for your business before paying a dime.
           </p>
           <Link
             href="/contact"
             onClick={() => setOpen(false)}
             className="om-btn-primary"
           >
-            <span>Get a free mockup</span>
+            <span>Get a Free Site Preview</span>
             <CircledArrow className="h-4 w-4" />
           </Link>
         </div>
@@ -755,7 +755,7 @@ export function ClientQuestionsAndFaqSection() {
               Plain answers on timeline, pricing, and site ownership.
             </p>
             <Link href="/contact" className="om-btn-primary mt-5">
-              <span>Get a free mockup</span>
+              <span>Get a Free Site Preview</span>
               <CircledArrow className="h-4 w-4" />
             </Link>
           </div>

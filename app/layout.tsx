@@ -17,18 +17,18 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.evamoretechnologies.com"),
   title: {
-    default: "Websites for US & Canadian Contractors and Clinics | Evamore Technologies",
+    default: "High-Converting Websites for US & Canadian Contractors | Evamore Technologies",
     template: "%s | Evamore Technologies",
   },
   description:
-    "Fast, local-SEO websites and automated quote follow-up for US & Canadian contractors and clinics across North America. Get a free mockup.",
+    "Fast, mobile-first websites, tap-to-call dispatch, and instant ZIP-code quote flows for roofers and local service contractors across the US & Canada. Get a free working site preview.",
   openGraph: {
     type: "website",
     url: "https://www.evamoretechnologies.com",
     siteName: "Evamore Technologies",
-    title: "Evamore Technologies — Websites for US & Canadian Contractors and Clinics",
+    title: "Evamore Technologies — High-Converting Websites for US & Canadian Contractors",
     description:
-      "Fast, local-SEO websites and automated quote follow-up for US & Canadian contractors and clinics across North America. Get a free mockup.",
+      "Fast, mobile-first websites, tap-to-call dispatch, and instant ZIP-code quote flows for roofers and local service contractors across the US & Canada. Get a free working site preview.",
     images: [
       {
         url: "/evamore-logo-banner.png",
@@ -73,32 +73,32 @@ export default function RootLayout({
       hasPart: [
         {
           "@type": "WebPage",
-          name: "About Evamore Technologies — Founder & Process",
+          name: "About Evamore Technologies — Founder Kenny Latimore & Process",
           url: "https://www.evamoretechnologies.com/about",
         },
         {
           "@type": "WebPage",
-          name: "Services — Websites, Local SEO & Automated Quote Follow-Up",
+          name: "Services — Mobile-First Contractor Websites & ZIP-Code Quote Estimators",
           url: "https://www.evamoretechnologies.com/services",
         },
         {
           "@type": "WebPage",
-          name: "Recent Work & Client Case Studies",
+          name: "Recent Work, Case Studies & Live Roofing Preview",
           url: "https://www.evamoretechnologies.com/work",
         },
         {
           "@type": "WebPage",
-          name: "Website Design & Quote Follow-Up Pricing",
+          name: "Contractor Website & Quote System Pricing (USD)",
           url: "https://www.evamoretechnologies.com/pricing",
         },
         {
           "@type": "WebPage",
-          name: "Local Business Guides & Blog",
+          name: "Local Contractor Web & Lead-Gen Guides",
           url: "https://www.evamoretechnologies.com/blog",
         },
         {
           "@type": "WebPage",
-          name: "Contact & Free 3-Day Website Mockup Request",
+          name: "Contact & Free Working Site Preview Request",
           url: "https://www.evamoretechnologies.com/contact",
         },
       ],
@@ -110,7 +110,7 @@ export default function RootLayout({
       name: SITE_CONFIG.name,
       legalName: "Evamore Technologies",
       disambiguatingDescription:
-        "Evamore Technologies (spelled E-V-A-M-O-R-E, domain evamoretechnologies.com) is a custom Next.js web design, local SEO, and automated quote follow-up software studio founded by Kenny, serving US & Canadian home-service contractors and healthcare clinics across North America (including Florida and Toronto / GTA). Distinct from Evermore Technologies.",
+        "Evamore Technologies (spelled E-V-A-M-O-R-E, domain evamoretechnologies.com) is a North American web & lead-generation studio founded by Kenny Latimore, building fast, mobile-first Next.js websites and instant ZIP-code quote flows for roofers and local service contractors across the US & Canada. Distinct from Evermore Technologies.",
       url: "https://www.evamoretechnologies.com",
       logo: {
         "@type": "ImageObject",
@@ -121,25 +121,16 @@ export default function RootLayout({
       image: "https://www.evamoretechnologies.com/evamore-logo-banner.png",
       description: SITE_CONFIG.oneLiner,
       email: SITE_CONFIG.email,
-      telephone: SITE_CONFIG.phone,
-      priceRange: "$1,500 - $2,500",
-      currenciesAccepted: "USD, CAD",
+      priceRange: "$1,500 - $2,500 USD",
+      currenciesAccepted: "USD",
       areaServed: [
         {
           "@type": "Country",
           name: "United States",
         },
         {
-          "@type": "State",
-          name: "Florida",
-        },
-        {
           "@type": "Country",
           name: "Canada",
-        },
-        {
-          "@type": "AdministrativeArea",
-          name: "Greater Toronto Area, Ontario, Canada",
         },
       ],
       founder: {
@@ -152,11 +143,11 @@ export default function RootLayout({
         url: "https://www.evamoretechnologies.com/about",
       },
       knowsAbout: [
-        "Web Design for Contractors",
-        "Clinic Website Development",
-        "Local SEO North America",
-        "Automated Quote Follow-Up Systems",
-        "Next.js & React Web Engineering",
+        "Mobile-First Contractor Websites",
+        "Roofing & Storm Restoration Lead Generation",
+        "Instant ZIP-Code Quote Estimators",
+        "High-Intent Local Search & Lead Capture",
+        "Next.js & React Full-Stack Web Engineering",
       ],
     },
     {

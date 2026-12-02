@@ -11,9 +11,9 @@ import { CircledArrow } from "@/components/Navbar";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
-  title: "Web Design, Local SEO & Lead Capture Systems for US & Canadian Contractors",
+  title: "Contractor Websites, ZIP-Code Estimators & Site Overhauls",
   description:
-    "High-converting Next.js websites, local SEO and Core Web Vitals speed fixes, and automated quote follow-up systems for US & Canadian roofers, HVAC, plumbers, and clinics.",
+    "Mobile-first contractor websites, instant ZIP-code quote estimators, outdated site overhauls, and full-stack custom web portals for US & Canadian roofers and local service businesses.",
   alternates: {
     canonical: "https://www.evamoretechnologies.com/services",
   },
@@ -36,68 +36,68 @@ const SERVICE_LONG_PROSE: Record<
 > = {
   websites: {
     problemSolved:
-      "Most contractor and clinic websites across the US and Canada are built on slow, bloated page-builder templates that take 4 to 7 seconds to load on cellular data. When a homeowner in Florida or the GTA has an urgent roof leak or a patient is looking for a clinic appointment on their phone, they don't read long company manifestos—they scan for your service area, trust signals, and a tap-to-call or quote request action within three seconds.",
+      "Most contractor websites across the US and Canada are built on slow, bloated page-builder templates that take 4 to 7 seconds to load on cellular data. When a homeowner has an urgent roof leak, storm damage, or broken HVAC unit, they don't read long company manifestos—if your site stalls or hides your phone number, they hit Back and call the next contractor on Google.",
     howWeBuildIt:
-      "We engineer every website from scratch using React 19 and Next.js App Router rather than heavy WordPress themes. Every service you offer gets its own dedicated, plain-language page with a sticky mobile call bar, an above-the-fold 30-second quote request form, and clear proof of your work. Before we write a single line of production code, we deliver a custom homepage mockup within 3 business days so you can review the exact layout first.",
+      "We engineer mobile-first contractor websites on React and Next.js so pages open in under 1.5 seconds on mobile networks. Every core service gets its own clear, plain-language page with a sticky tap-to-call button, an above-the-fold estimate form, and real proof of your work. Under our Preview-First Guarantee, we build a live working preview for your business before you pay a dime.",
     businessOutcome:
-      "Your pages render in under one second on mobile networks, visitors immediately understand what you fix and which cities or neighborhoods you cover, and significantly more mobile searchers turn into submitted quote requests and phone calls.",
+      "Homeowners with urgent repairs stay on your site, immediately see that you cover their area, and tap to call or request an estimate instead of bouncing to a competitor.",
   },
   "local-seo": {
     problemSolved:
-      "A great-looking website doesn't generate revenue if local customers only find you when they type your exact company name. Many trades and clinics cram all of their offerings onto a single generic 'Services' bullet list, leaving Google with no clear signal to rank them when someone searches 'emergency AC repair Tampa' or 'roof repair Toronto'.",
+      "Winning the click doesn't pay your crew if estimates stall in a neglected inbox or homeowners don't know whether you service their ZIP code. In roofing and home services, 78% of homeowners book the first contractor who responds—waiting until evening or forgetting to follow up after 48 hours quietly costs you thousands in booked jobs.",
     howWeBuildIt:
-      "We structure your site's information architecture around real high-intent local search queries across your service cities. That includes dedicated service-area headings, clean canonical URL structures, Core Web Vitals speed optimization (LCP, INP, and CLS), and complete JSON-LD structured data (LocalBusiness, Service, and FAQPage schema). We also align your website metadata directly with your Google Business Profile categories and service areas.",
+      "We build instant ZIP-code quote estimators and high-intent local search pages structured around how homeowners actually search. Every estimate submission captures job type, address/ZIP code, and contact details 24/7, fires an instant alert to your phone, and triggers polite Day 2 and Day 5 follow-up messages automatically for quiet quotes.",
     businessOutcome:
-      "Search engines and AI answer engines can crawl, index, and rank your individual service pages accurately—helping you capture both Google Map Pack calls and organic local searches without paying for every click.",
+      "You capture qualified homeowner job details around the clock, show up for high-intent local searches, and turn missed after-hours inquiries into booked estimate appointments.",
   },
   "quote-followup": {
     problemSolved:
-      "Winning the click is only half the battle. In home services and private healthcare, 78% of customers book with the first business that responds to their inquiry. When you are up on a roof, under a sink, or with a patient, form submissions sitting silently in an email inbox until 7:00 PM mean lost jobs—and estimates that don't get followed up after 48 hours quietly go cold.",
+      "Many established roofing, plumbing, and home-service operators lose leads every day because their old website throws 'Not Secure' non-HTTPS warnings, has dead links, breaks on smartphones, or drops contact form submissions silently.",
     howWeBuildIt:
-      "We wire your website quote forms directly into a dedicated PostgreSQL lead database and automated notification pipeline. The moment a homeowner or patient submits an inquiry, you receive an instant phone alert with their details and service need. If an estimate is sent and the lead hasn't replied, our system automatically sends a polite, plain-language check-in on Day 2 and Day 5.",
+      "We replace slow, outdated, or broken websites with a modern conversion engine—keeping your existing domain authority intact through clean 301 redirects, valid HTTPS security, canonical tags, and Core Web Vitals speed optimization so every existing Google ranking carries straight into a faster, higher-converting site.",
     businessOutcome:
-      "Zero leads slip through the cracks during busy workdays, you reach prospects while they still have their calendar open, and you recover quiet estimates automatically without spending your evenings chasing emails.",
+      "Dead links, security warnings, and mobile layout bugs disappear overnight—turning your existing search traffic and word-of-mouth referrals into dramatically more estimate calls.",
   },
   "care-plan": {
     problemSolved:
-      "Many traditional agencies either lock you into an expensive retainer where you don't even own your domain, or hand you a fragile website and disappear the day it launches. Business owners shouldn't have to wrestle with SSL certificates, broken form deliveries, or 25-page SEO PDFs full of vanity impressions.",
+      "Growing service operators, care providers, and advisory practices often outgrow brochure websites and need custom intake portals, automated lead funnels, or reliable long-term engineering support—without paying $15,000+ agency retainers.",
     howWeBuildIt:
-      "Even though you own 100% of your code, content, and domain upon final payment, our optional $150/month Care Plan gives you hands-off technical management. We handle edge cloud hosting, daily backups, security updates, uptime and form-delivery checks, and same-week text or pricing edits whenever your seasonal offers change.",
+      "Backed by real production builds like Glamour Home Care, The Wealth Code Collective, and NeuroSense Africa, we engineer full-stack custom web portals and conversion funnels with PostgreSQL lead storage and fast React/Next.js frontends. Upon final payment you own 100% of your site, with an optional $150 USD/month Care Plan if you want managed hosting, same-week edits, and one-line monthly ROI reporting.",
     businessOutcome:
-      "Your website stays fast and secure year-round, you have direct access to Kenny on Monday–Friday Eastern business hours (EST), and you receive a single, honest one-line monthly report: Leads in · Quotes sent · Jobs booked.",
+      "You get senior full-stack execution directly from founder Kenny Latimore—zero middlemen, zero mandatory monthly lock-in, and a measurable monthly summary of leads in, quotes sent, and jobs booked.",
   },
 };
 
 const SERVICES_FAQ_ITEMS = [
   {
-    question: "What is included in a standard high-converting website build?",
+    question: "What is included in a Mobile-First Contractor Website build?",
     answer:
-      "Every Starter ($1,500) and Growth ($2,500) build includes 5 custom-engineered pages (Home, Services, About, Contact, and 1 dedicated Local Service-Area page), done-for-you plain-language copywriting, mobile-first tap-to-call and quote capture forms, technical Local SEO and JSON-LD schema markup, and a free custom mockup before you commit.",
+      "Every Starter ($1,500 USD) and Growth ($2,500 USD) build includes 5 conversion-engineered pages (Home, Services, About, Contact, and 1 Local Service-Area page), done-for-you plain-language copywriting, under-1.5s mobile speed, sticky tap-to-call buttons, instant quote capture, high-intent local SEO schema, and a live working preview before you pay a dime.",
   },
   {
-    question: "How does your automated quote follow-up and lead capture system work?",
+    question: "How do the Instant Quote & ZIP-Code Estimators work?",
     answer:
-      "When a visitor submits a quote form on your website, their request is stored in a secure database and triggers an immediate alert to your phone and email. If a sent quote hasn't been answered, the system sends a polite, non-pushy follow-up message on Day 2 and Day 5 to ask if the customer has any questions—helping you close estimates that would otherwise go cold.",
+      "Homeowners enter their ZIP code, service need, and contact info in under 30 seconds—24/7. The inquiry is saved in a secure database and fires an instant alert to your phone and email. If a sent estimate goes quiet, polite Day 2 and Day 5 follow-up messages go out automatically so you close more jobs.",
   },
   {
-    question: "Can you fix the page speed and local SEO on our existing domain?",
+    question: "Can you overhaul our slow, non-HTTPS, or broken site on our existing domain?",
     answer:
-      "Yes. If you already have an established domain name (such as a .com or .ca), we keep your domain authority intact while replacing slow, outdated templates with a sub-second Next.js architecture, clean 301 redirects, proper canonical tags, and dedicated service pages optimized for your local US or Canadian service area.",
+      "Yes. If you already own a domain name, we keep your domain authority intact while replacing slow templates, dead links, and non-HTTPS security warnings with a fast Next.js conversion engine, clean 301 redirects, and proper canonical tags.",
   },
   {
     question: "Do I have to write the service descriptions and city pages myself?",
     answer:
-      "No. Most contractors and clinic directors don't have spare evenings to write marketing copy. After a short 15-minute intake call or email summary of the services you perform and the neighbourhoods you serve, we write all service pages and FAQ sections in clear, helpful language.",
+      "No. Busy contractors and operators don't have spare evenings to write marketing copy. Share your core services and target cities/ZIP codes, and we write every service page and FAQ in clear, revenue-focused plain English.",
   },
   {
-    question: "How does the free 3-day website mockup process work?",
+    question: "How does your Preview-First Guarantee work?",
     answer:
-      "Before you sign a contract or pay a deposit, we audit your current online presence and design a custom mockup of your new homepage within 3 business days. If you love the direction, payment is split 50% to begin development and 50% only after you review and approve the finished site.",
+      "Before you pay anything, we audit your current online presence and build a live, custom working preview tailored to your business. Only after you approve the working preview do we split the flat-rate build 50% to complete and 50% before launch.",
   },
   {
     question: "Do I own 100% of the website code and domain after launch?",
     answer:
-      "Yes. Upon final payment, you own 100% of the repository, custom copy, design assets, and domain configuration. Our $150/month Care Plan is completely optional and billed month-to-month with zero lock-in.",
+      "Yes. Upon final payment, you own 100% of the repository, custom copy, design assets, and domain configuration with zero mandatory monthly retainers. Our $150 USD/month Care Plan is completely optional and cancelable anytime.",
   },
 ];
 
@@ -188,19 +188,18 @@ export default function ServicesPage() {
 
           <ScrollReveal variant="right" delay={120} className="lg:col-span-5 lg:pl-6">
             <p className="text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
-              Most local businesses don&apos;t need a bigger website—they need
-              high-intent local customers to find them on Google, trust them on
-              mobile within seconds, and get a fast reply when they request a
-              quote.
+              Most contractors don&apos;t need a bloated agency site—they need a
+              fast mobile website that makes urgent homeowners call immediately
+              and captures qualified estimate details 24/7.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <Link href="/contact" className="om-btn-primary">
-                <span>Get a free mockup</span>
+                <span>Get a Free Site Preview</span>
                 <CircledArrow className="h-4 w-4" />
               </Link>
               <Link href="/pricing" className="om-btn-soft">
-                <span>See Pricing</span>
+                <span>See USD Pricing</span>
                 <CircledArrow className="h-4 w-4" />
               </Link>
             </div>
@@ -293,7 +292,7 @@ export default function ServicesPage() {
               </p>
               <div className="mt-8">
                 <Link href="/contact" className="om-btn-primary">
-                  <span>Get a free mockup</span>
+                  <span>Get a Free Site Preview</span>
                   <CircledArrow className="h-4 w-4" />
                 </Link>
               </div>
@@ -463,7 +462,7 @@ export default function ServicesPage() {
 
                   <div className="pt-2 flex flex-wrap items-center gap-3">
                     <Link href="/contact" className="om-btn-primary">
-                      <span>Get a free mockup</span>
+                      <span>Get a Free Site Preview</span>
                       <CircledArrow className="h-4 w-4" />
                     </Link>
                     <Link href="/work" className="om-btn-soft">
@@ -498,9 +497,10 @@ export default function ServicesPage() {
             </ScrollReveal>
             <ScrollReveal variant="right" delay={120} className="lg:col-span-5">
               <p className="text-[13.5px] leading-[1.65] text-zinc-300">
-                Whether you run a three-truck HVAC or roofing crew in Florida or
-                a growing plumbing team or clinic in the GTA, our systems are
-                tailored to how your customers search, compare, and book.
+                Whether you run a roofing and storm restoration crew in Florida
+                or a multi-truck HVAC, plumbing, or home-service operation
+                anywhere across the US &amp; Canada, our sites are built to turn
+                mobile searches into booked estimates.
               </p>
             </ScrollReveal>
           </div>
@@ -508,19 +508,19 @@ export default function ServicesPage() {
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
             {[
               {
-                title: "Home-Service Contractors",
-                tag: "Roofing · HVAC · Plumbing · Electrical",
-                body: "Emergency and replacement searches happen almost entirely on mobile phones. We highlight your local service areas—from Tampa, Orlando, and Miami to Toronto and the GTA—put tap-to-call actions on every screen, and automate estimate follow-ups.",
+                title: "Roofing & Storm Restoration",
+                tag: "Shingle · Metal · Storm Damage · Emergency Leaks",
+                body: "Emergency roof searches happen almost entirely on mobile phones. We build dedicated shingle, metal, and storm-repair pages, sticky tap-to-call dispatch buttons, and instant ZIP-code roof estimators that capture jobs 24/7.",
               },
               {
-                title: "Renovation & Exterior Specialists",
-                tag: "Remodeling · Landscaping · Interlock",
-                body: "High-ticket residential projects require visual proof and fast trust. We optimize high-resolution project galleries for sub-second loading with Next.js and capture project scope, neighbourhood, and timeline cleanly in a 30-second quote request.",
+                title: "HVAC, Plumbing & Home Services",
+                tag: "HVAC · Plumbing · Electrical · Remodeling",
+                body: "High-ticket residential repairs and installations require instant speed and clear proof. We load pages in under 1.5 seconds on cellular networks and capture homeowner job details, ZIP codes, and timelines in a 30-second quote flow.",
               },
               {
-                title: "Healthcare, Dental & Care Clinics",
-                tag: "Home Care · Dental · Physio · Clinical",
-                body: "Patients and families looking for care need plain-language clarity on treatments, accessibility, and insurance or consultation steps. We build high-contrast, accessible pages that turn anxious visitors into booked assessments.",
+                title: "Local Service Operators & Clinics",
+                tag: "Home Care · Health Clinics · Advisory Portals",
+                body: "Families and local clients need reliable, HTTPS-secured pages with zero friction. Backed by real production portals, we build clean mobile-first interfaces that turn local searches into booked consultations.",
               },
             ].map((sector, idx) => (
               <ScrollReveal
@@ -566,7 +566,7 @@ export default function ServicesPage() {
             </p>
             <div className="pt-2">
               <Link href="/contact" className="om-btn-primary">
-                <span>Ask Kenny a question</span>
+                <span>Ask Kenny Latimore a question</span>
                 <CircledArrow className="h-4 w-4" />
               </Link>
             </div>

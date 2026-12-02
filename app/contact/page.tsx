@@ -10,9 +10,9 @@ import { CircledArrow } from "@/components/Navbar";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
-  title: "Get a Free Website Mockup",
+  title: "Get a Free Working Site Preview | Contact Evamore Technologies",
   description:
-    "Tell us what's not working and get a free mockup plan within one business day.",
+    "Request a free live working website preview or book a 15-minute strategy call with Kenny Latimore for your US or Canadian contracting business.",
   alternates: {
     canonical: "https://www.evamoretechnologies.com/contact",
   },
@@ -24,22 +24,20 @@ export default function ContactPage() {
       "@context": "https://schema.org",
       "@type": "ContactPage",
       "@id": "https://www.evamoretechnologies.com/contact#contact",
-      name: "Contact Evamore Technologies — Get a Free 3-Day Website Mockup",
+      name: "Contact Evamore Technologies — Get a Free Working Site Preview",
       url: "https://www.evamoretechnologies.com/contact",
       description:
-        "Request a free custom website mockup or book a Google Calendar call with Kenny at Evamore Technologies on North American Eastern business hours (EST).",
+        "Request a free custom working website preview or book a 15-minute strategy call with founder Kenny Latimore (Mon–Fri, 9:00 AM – 5:00 PM EST).",
       mainEntity: {
         "@type": "Organization",
         name: SITE_CONFIG.name,
         url: "https://www.evamoretechnologies.com",
         email: SITE_CONFIG.email,
-        telephone: SITE_CONFIG.phone,
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "sales and customer support",
           email: SITE_CONFIG.email,
-          telephone: SITE_CONFIG.phone,
-          areaServed: ["CA", "US"],
+          areaServed: ["US", "CA"],
           availableLanguage: ["English"],
         },
       },
@@ -82,7 +80,7 @@ export default function ContactPage() {
           {/* Left Column: Heading + Studio Cutout Photo Card + Direct Details */}
           <ScrollReveal variant="left" className="lg:col-span-5 space-y-6">
             <OmotiveEyebrow
-              first="Free Mockup"
+              first="Free Site Preview"
               second="1-Day Reply"
               icon="monitor"
             />
@@ -96,9 +94,9 @@ export default function ContactPage() {
             </h1>
 
             <p className="max-w-[380px] text-[13px] leading-[1.6] text-[var(--text-secondary)]">
-              Send a few details and we&apos;ll reply within one business day
-              with a free mockup plan, or book a quick call directly on our
-              calendar.
+              Send a few details about your trade and service area and we&apos;ll
+              reply within one business day with your free working site preview
+              plan—or book a 15-minute strategy call directly.
             </p>
 
             <div>
@@ -108,7 +106,7 @@ export default function ContactPage() {
                 rel="noopener noreferrer"
                 className="om-btn-primary"
               >
-                <span>Book a Call on Google Calendar</span>
+                <span>Book a 15-Min Strategy Call</span>
                 <CircledArrow className="h-4 w-4" />
               </a>
             </div>
@@ -118,7 +116,7 @@ export default function ContactPage() {
               <div className="h-full w-full overflow-hidden rounded-[26px]">
                 <img
                   src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=560&q=75"
-                  alt="Planning your free website mockup"
+                  alt="Planning your free contractor website preview"
                   width={460}
                   height={225}
                   loading="lazy"
@@ -139,7 +137,7 @@ export default function ContactPage() {
                   className="absolute -top-[17px] right-0"
                 />
                 <span className="inline-block rounded-full border border-[var(--divider-line)] bg-[var(--bg-canvas)] px-4 py-1 text-xs font-medium text-[var(--text-primary)]">
-                  Mon–Fri · Eastern Time (EST)
+                  Mon–Fri · 9:00 AM – 5:00 PM EST
                 </span>
               </div>
             </div>
@@ -156,18 +154,15 @@ export default function ContactPage() {
                 </a>
               </div>
               <div className="flex items-center justify-between text-xs">
-                <span className="text-zinc-400">Phone</span>
-                <a
-                  href={`tel:${SITE_CONFIG.phone}`}
-                  className="font-medium text-white hover:text-[#FF6B00] transition-colors"
-                >
-                  {SITE_CONFIG.phone}
-                </a>
-              </div>
-              <div className="flex items-center justify-between text-xs">
                 <span className="text-zinc-400">Hours</span>
                 <span className="font-medium text-[#00B64F]">
-                  Mon–Fri, EST (US &amp; Canada)
+                  Mon–Fri · 9:00 AM – 5:00 PM EST
+                </span>
+              </div>
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-zinc-400">Coverage</span>
+                <span className="font-medium text-white">
+                  US &amp; Canada (North America)
                 </span>
               </div>
             </div>

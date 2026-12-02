@@ -95,36 +95,41 @@ export default function HomePage() {
           {/* Left Column */}
           <ScrollReveal variant="left" className="lg:col-span-6">
             <OmotiveEyebrow
-              first="On demand"
-              second="quote follow-up"
+              first="Mobile-first"
+              second="contractor websites"
               icon="monitor"
             />
 
             <h1 className="om-h1 mt-6 text-[44px] text-[var(--text-primary)] sm:text-[56px] lg:text-[62px]">
-              More Customers <br />
+              Websites Built to Turn Local Searches Into{" "}
               <span className="relative inline-block">
-                Find You.
+                Booked Estimate Calls.
                 <AnimatedUnderline className="-bottom-2 left-1 w-[92%]" />
-              </span>{" "}
-              More <br />
-              Of Them Book.
+              </span>
             </h1>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link href="/contact" className="om-btn-primary">
-                <span>Get a free mockup</span>
+                <span>Get a Free Site Preview</span>
                 <CircledArrow className="h-4 w-4" />
               </Link>
 
-              <Link href="/services" className="om-btn-soft">
-                <span>Learn More</span>
+              <a
+                href={SITE_CONFIG.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="om-btn-soft"
+              >
+                <span>Book a 15-Min Strategy Call</span>
                 <CircledArrow className="h-4 w-4" />
-              </Link>
+              </a>
             </div>
 
-            <p className="mt-7 max-w-[310px] text-[12.5px] leading-[1.55] text-[var(--text-secondary)]">
-              We build fast websites for US &amp; Canadian contractors and
-              clinics, then answer every quote.
+            <p className="mt-7 max-w-[440px] text-[12.5px] leading-[1.55] text-[var(--text-secondary)]">
+              We build fast, mobile-first websites and instant quote flows for
+              roofers and local service contractors across the US &amp;
+              Canada—launched in days, with a working preview before you pay a
+              dime.
             </p>
           </ScrollReveal>
 
@@ -171,10 +176,10 @@ export default function HomePage() {
                 </div>
 
                 <p className="mt-2 text-[28px] font-normal leading-none tracking-tight text-white sm:mt-3 sm:text-[34px]">
-                  <span className="text-base sm:text-lg">Alerts</span>
+                  <span className="text-base sm:text-lg">&lt;1.5s</span>
                 </p>
                 <p className="mt-1.5 max-w-[125px] text-[10px] leading-[1.35] text-zinc-400 sm:mt-2 sm:text-[10.5px]">
-                  Same-day alert when a quote request arrives.
+                  Mobile load speed &amp; instant ZIP-code quote alerts.
                 </p>
 
                 <div className="mt-3.5 flex h-12 items-end justify-between gap-1.5 sm:mt-4 sm:h-14 sm:gap-2">
@@ -335,19 +340,19 @@ export default function HomePage() {
                   />
                 </div>
 
-                {/* 3. Center Solid Emerald Green Stat Card with Peach Cutout Ring ("5+ Days") */}
+                {/* 3. Center Solid Emerald Green Stat Card with Peach Cutout Ring ("<1.5s Speed") */}
                 <div className="absolute left-[34%] top-12 z-20 rounded-[26px] bg-[var(--bg-peach)] p-2">
                   <div className="flex h-[125px] w-[132px] flex-col justify-center rounded-[20px] bg-[#00B64F] p-5 text-white shadow-lg shadow-[#00B64F]/25 transition-transform duration-300 hover:scale-105 sm:h-[135px] sm:w-[140px]">
                     <p className="text-3xl font-medium tracking-tight text-white sm:text-[34px]">
-                      5+
+                      &lt;1.5s
                     </p>
                     <p className="mt-1 text-xs font-normal text-white/90">
-                      Days Build
+                      Mobile Speed
                     </p>
                   </div>
                 </div>
 
-                {/* 4. Bottom-Right Wide White Card with Peach Cutout Ring ("Eastern Hours") */}
+                {/* 4. Bottom-Right Wide White Card with Peach Cutout Ring ("Direct Execution") */}
                 <div className="absolute bottom-5 right-2 z-20 rounded-[26px] bg-[var(--bg-peach)] p-2 sm:right-4">
                   <div className="om-floating-card flex items-center gap-3.5 rounded-[20px] px-5 py-4 transition-transform duration-300 hover:scale-[1.03]">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFE4DE] text-[#FF6B00]">
@@ -358,7 +363,7 @@ export default function HomePage() {
                     </span>
                     <div>
                       <p className="text-[15px] font-medium leading-tight text-[var(--text-primary)]">
-                        Eastern Hours <br />
+                        Direct Execution <br />
                         US &amp; Canada
                       </p>
                     </div>
@@ -376,15 +381,16 @@ export default function HomePage() {
               />
 
               <h2 className="om-h2 mt-5 text-[36px] text-[var(--text-primary)] sm:text-[44px]">
-                Built For Businesses <br />
-                That Win Jobs From <br />
+                Built For Contractors <br />
+                That Win Calls From <br />
                 Google.
               </h2>
 
               <p className="mt-5 max-w-[390px] text-[13px] leading-[1.6] text-[var(--text-secondary)]">
-                When someone searches &ldquo;roofer near me&rdquo; or
-                &ldquo;emergency HVAC repair&rdquo; in their city, we make sure
-                your site loads fast and puts the quote form first.
+                When a homeowner searches &ldquo;roofer near me&rdquo; or
+                &ldquo;emergency HVAC repair&rdquo;, we make sure your site
+                loads under 1.5 seconds on mobile with prominent tap-to-call
+                buttons and an instant ZIP-code estimator.
               </p>
 
               <div className="mt-8">
@@ -562,8 +568,8 @@ export default function HomePage() {
             </h2>
 
             <p className="mt-5 max-w-[360px] text-[13px] leading-[1.6] text-[var(--text-secondary)]">
-              Four things, one goal: fewer lost customers for US &amp; Canadian
-              contractors and clinics.
+              Four revenue-focused systems built for roofers and local service
+              contractors across the US &amp; Canada—with zero agency fluff.
             </p>
 
             <div className="mt-9">
@@ -596,8 +602,9 @@ export default function HomePage() {
 
             <ScrollReveal variant="right" delay={120} className="lg:col-span-5 lg:pl-8">
               <p className="max-w-[330px] text-[12.5px] leading-[1.58] text-[var(--text-secondary)]">
-                We show you what&apos;s costing you customers, build a mockup
-                first, and set up automated quote follow-up.
+                We pinpoint what&apos;s costing you calls, build a live working
+                preview before you pay a dime, and launch your quote engine in
+                days.
               </p>
               <div className="mt-5">
                 <Link href="/work" className="om-btn-primary">

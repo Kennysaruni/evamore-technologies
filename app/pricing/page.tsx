@@ -10,9 +10,9 @@ import { CircledArrow } from "@/components/Navbar";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
-  title: "Website Design & Quote Follow-Up Pricing",
+  title: "Contractor Website & Quote System Pricing (USD)",
   description:
-    "Transparent pricing for US & Canadian contractors and clinics: $1,500 Starter sites, $2,500 Growth systems with automated quote follow-up, and $150/month Care plans.",
+    "Flat-rate USD pricing for US & Canadian service contractors: $1,500 USD Starter sites, $2,500 USD Growth systems with ZIP-code estimators, and optional $150 USD/month Care plans.",
   alternates: {
     canonical: "https://www.evamoretechnologies.com/pricing",
   },
@@ -21,8 +21,8 @@ export const metadata: Metadata = {
 const PAYMENT_STEPS = [
   {
     step: "01",
-    title: "$0 Free Mockup First",
-    body: "We design and send your custom homepage mockup within 3 business days before you pay a cent.",
+    title: "$0 Live Working Preview",
+    body: "Preview-First Guarantee: see a live, custom working demo built for your business before paying anything.",
     badge: "$0 Upfront",
     photo:
       "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=560&q=75",
@@ -30,7 +30,7 @@ const PAYMENT_STEPS = [
   {
     step: "02",
     title: "50% To Begin Build",
-    body: "Once you approve the mockup direction, 50% starts development of your pages, local SEO, and quote forms.",
+    body: "Once you approve your live working preview, 50% kicks off development of your full pages, local SEO, and quote flow.",
     badge: "50% Deposit",
     photo:
       "https://images.unsplash.com/photo-1519389950473-47ba027781c?auto=format&fit=crop&w=560&q=75",
@@ -38,7 +38,7 @@ const PAYMENT_STEPS = [
   {
     step: "03",
     title: "50% Before Launch",
-    body: "The remaining 50% is paid only when you approve the finished site. You own 100% of the code and domain.",
+    body: "The remaining 50% is paid only when you approve the finished site. You own 100% of the code and domain with zero mandatory retainers.",
     badge: "100% Owned",
     photo:
       "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=560&q=75",
@@ -47,34 +47,34 @@ const PAYMENT_STEPS = [
 
 const PRICING_FAQ_ITEMS = [
   {
-    question: "What is the difference between the $1,500 Starter Site and the $2,500 Growth System?",
+    question: "What is the difference between the $1,500 USD Starter Site and the $2,500 USD Growth System?",
     answer:
-      "The $1,500 Starter Site gives you a fast, 5-page custom Next.js website (Home, Services, About, Contact, and 1 Local Service-Area page) with done-for-you copy, Local SEO setup, and quote request forms. The $2,500 Growth System includes everything in Starter plus our automated quote follow-up pipeline—instant phone/email alerts when a lead arrives, automatic Day 2 and Day 5 follow-up messages for unanswered estimates, and a single lead-status tracker.",
+      "The $1,500 USD Starter Site gives you a fast, 5-page mobile-first Next.js website (Home, Services, About, Contact, and 1 Local Service-Area page) with done-for-you copy, tap-to-call buttons, local SEO setup, and a quote form. The $2,500 USD Growth System adds an instant ZIP-code estimator, real-time phone/email lead alerts, automated Day 2 and Day 5 estimate follow-ups, and a lead-status tracker.",
   },
   {
-    question: "Is the free 3-day website mockup really $0 with no obligation?",
+    question: "How does the Preview-First Guarantee work?",
     answer:
-      "Yes. We build a tailored homepage mockup for your contracting business or clinic first so you can see the exact visual quality and layout before paying a deposit. If you decide not to move forward, you owe nothing.",
+      "Before paying anything, we build a live, custom working demo tailored to your trade and service area so you can click through the mobile speed, layout, and quote flow firsthand. If you decide not to proceed, you owe $0.",
   },
   {
     question: "Are there any hidden monthly fees or mandatory agency retainers?",
     answer:
-      "No. Starter ($1,500) and Growth ($2,500) are one-time build investments. Upon final payment, you own 100% of the code, copy, and domain. Our $150/month Care Plan is completely optional for business owners who want managed hosting, daily backups, same-week page edits, and monthly ROI reporting.",
+      "No. One booked roof replacement or service job pays for the entire site—and you own it 100% with zero mandatory monthly retainers. Starter ($1,500 USD) and Growth ($2,500 USD) are one-time flat-rate builds. Our $150 USD/month Care Plan is completely optional.",
   },
   {
-    question: "What if my business needs more than 5 pages or covers multiple cities?",
+    question: "What if my business needs more than 5 pages or covers multiple service cities?",
     answer:
-      "Additional dedicated service pages or city/neighborhood landing pages (for example, separate pages for cities across Florida, the GTA, or neighboring counties) can be added at a clear flat rate quoted upfront during your free mockup review.",
+      "Additional dedicated service pages or city/ZIP-code landing pages across your US or Canadian territory can be added at a clear flat USD rate quoted upfront during your preview review.",
   },
   {
     question: "What payment methods do you accept from US and Canadian businesses?",
     answer:
-      "We work seamlessly with businesses across the US and Canada and accept major credit cards, ACH / wire transfers, and standard North American business payments, split 50% upon mockup approval and 50% upon final staging approval before launch.",
+      "All packages are billed in USD via major credit cards, ACH / wire transfer, or standard North American business payment rails—split 50% after you approve your live preview and 50% only after approving the finished site before launch.",
   },
   {
-    question: "Can I cancel the $150/month Care Plan anytime?",
+    question: "Can I cancel the $150 USD/month Care Plan anytime?",
     answer:
-      "Yes. The Care Plan is billed month-to-month with zero long-term contracts. You can cancel at any time with a quick email, and because you own your website code and domain, your site always remains yours.",
+      "Yes. The optional Care Plan is billed month-to-month with zero long-term contracts. You can cancel anytime with a quick email, and your website and domain always stay 100% yours.",
   },
 ];
 
@@ -150,23 +150,27 @@ export default function PricingPage() {
           <ScrollReveal variant="left">
             <OmotiveEyebrow
               first="Transparent"
-              second="Flat-Rate Pricing"
+              second="USD Flat-Rate Pricing"
               icon="briefcase"
             />
             <h1 className="om-h1 mt-6 text-[44px] text-[var(--text-primary)] sm:text-[54px] lg:text-[60px]">
               Simple Pricing, <br />
               <span className="relative inline-block">
-                No Surprises.
+                Built for ROI.
                 <AnimatedUnderline />
               </span>
             </h1>
           </ScrollReveal>
 
           <ScrollReveal variant="right" delay={120}>
-            <p className="max-w-[360px] text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
-              Flat-rate pricing for US &amp; Canadian contractors and clinics.
-              Your free custom mockup comes first so you see the plan before
-              paying a cent.
+            <p className="max-w-[380px] text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
+              One booked roof replacement or service job pays for the entire
+              site—and you own it 100% with zero mandatory monthly retainers.{" "}
+              <strong className="font-medium text-[var(--text-primary)]">
+                Preview-First Guarantee:
+              </strong>{" "}
+              See a live, custom working demo for your business before paying
+              anything.
             </p>
           </ScrollReveal>
         </div>
@@ -304,10 +308,10 @@ export default function PricingPage() {
               </h2>
             </ScrollReveal>
             <ScrollReveal variant="right" delay={120}>
-              <p className="max-w-[350px] text-[13px] leading-[1.6] text-[var(--text-secondary)]">
-                Zero risk upfront: review your free mockup first, then split
-                the project 50% to begin and 50% only after you approve the
-                finished build.
+              <p className="max-w-[380px] text-[13px] leading-[1.6] text-[var(--text-secondary)]">
+                Preview-First Guarantee: See a live, custom working demo for
+                your business before paying anything—then split 50% to begin and
+                50% only before launch.
               </p>
             </ScrollReveal>
           </div>
@@ -378,7 +382,7 @@ export default function PricingPage() {
             </p>
             <div className="pt-2">
               <Link href="/contact" className="om-btn-primary">
-                <span>Request your free mockup</span>
+                <span>Get a Free Site Preview</span>
                 <CircledArrow className="h-4 w-4" />
               </Link>
             </div>

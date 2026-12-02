@@ -218,7 +218,7 @@ export function ContactForm() {
 
       <div className="flex flex-col items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
         <p className="text-xs text-[var(--text-muted)]">
-          Free custom mockup within 3 business days · Zero obligation.
+          Preview-First Guarantee · Live working preview before you pay a dime.
         </p>
         <button
           type="submit"

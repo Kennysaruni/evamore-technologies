@@ -10,9 +10,9 @@ import { CircledArrow } from "@/components/Navbar";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
-  title: "Helpful Reads for Local Business Owners",
+  title: "Contractor Web & Lead-Gen Guides | Evamore Technologies Blog",
   description:
-    "Practical guides on website conversion, quote follow-up speed, and local SEO for US & Canadian contractors and clinics.",
+    "Practical guides on mobile website speed, instant quote follow-up, and local search conversion for roofers and local service contractors across the US & Canada.",
   alternates: {
     canonical: "https://www.evamoretechnologies.com/blog",
   },
@@ -264,7 +264,7 @@ export default function BlogPage() {
 
                     <div className="pt-2">
                       <Link href="/contact" className="om-btn-primary">
-                        <span>Get a free mockup for your site</span>
+                        <span>Get a Free Site Preview</span>
                         <CircledArrow className="h-4 w-4" />
                       </Link>
                     </div>

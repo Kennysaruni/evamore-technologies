@@ -26,11 +26,11 @@ export function Footer() {
             <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
               <div>
                 <p className="text-sm font-medium text-white">
-                  Request your free website mockup
+                  Request your free live site preview
                 </p>
                 <p className="mt-1.5 max-w-md text-xs leading-relaxed text-zinc-400">
-                  Tell us about your business and we&apos;ll send a free mockup
-                  within 3 business days.
+                  Tell us about your trade and service area—we&apos;ll build a
+                  working preview for your business before you pay a dime.
                 </p>
 
                 <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -40,14 +40,14 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="om-btn-primary"
                   >
-                    <span>Book a Call</span>
+                    <span>Book a 15-Min Strategy Call</span>
                     <CircledArrow className="h-4 w-4" />
                   </a>
                   <Link
                     href="/contact"
                     className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-xs font-medium text-zinc-200 transition-colors hover:border-[#FF6B00] hover:text-white"
                   >
-                    <span>Get a free mockup</span>
+                    <span>Get a Free Site Preview</span>
                   </Link>
                 </div>
               </div>
@@ -120,7 +120,7 @@ export function Footer() {
               </div>
 
               <div className="col-span-2 min-w-0 sm:col-span-1">
-                <p className="text-xs font-medium text-white">Eastern Hours (EST)</p>
+                <p className="text-xs font-medium text-white">Business Hours</p>
                 <div className="mt-3.5 space-y-2 text-xs text-zinc-400">
                   <p className="break-words">
                     <a
@@ -130,16 +130,11 @@ export function Footer() {
                       {SITE_CONFIG.email}
                     </a>
                   </p>
-                  <p>
-                    <a
-                      href={`tel:${SITE_CONFIG.phone}`}
-                      className="text-zinc-200 hover:text-[#FF6B00] transition-colors"
-                    >
-                      {SITE_CONFIG.phone}
-                    </a>
+                  <p className="text-[11px] leading-relaxed text-zinc-400">
+                    Mon–Fri · 9:00 AM – 5:00 PM EST
                   </p>
                   <p className="text-[11px] leading-relaxed text-zinc-500">
-                    Mon–Fri · EST (US &amp; Canada)
+                    Serving US &amp; Canadian contractors
                   </p>
                 </div>
               </div>
