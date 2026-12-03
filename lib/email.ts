@@ -9,11 +9,13 @@ export interface ContactEmailPayload {
 }
 
 const DESTINATION_EMAIL = "kenny@evamoretechnologies.com";
-const DEFAULT_FROM_EMAIL =
-  process.env.RESEND_FROM_EMAIL ||
+const DEFAULT_APEX_FROM =
   "Evamore Technologies <noreply@evamoretechnologies.com>";
-const RESEND_FALLBACK_FROM =
-  "Evamore Technologies <onboarding@resend.dev>";
+
+interface ResendDomainRecord {
+  name?: string;
+  status?: string;
+}
 
 function escapeHtml(value: string): string {
   return value
@@ -96,18 +98,59 @@ export async function sendContactEmail(
     throw new Error("RESEND_API_KEY environment variable is not configured.");
   }
 
-  let response = await postToResend(apiKey, DEFAULT_FROM_EMAIL, payload);
+  const configuredFrom = process.env.RESEND_FROM_EMAIL?.trim();
+  const initialFrom = configuredFrom || DEFAULT_APEX_FROM;
 
-  if (
-    (response.status === 403 || response.status === 422) &&
-    DEFAULT_FROM_EMAIL !== RESEND_FALLBACK_FROM
-  ) {
-    response = await postToResend(apiKey, RESEND_FALLBACK_FROM, payload);
-  }
+  const response = await postToResend(apiKey, initialFrom, payload);
 
   if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Resend API error (${response.status}): ${errorText}`);
+    const firstStatus = response.status;
+    const firstError = await response.text();
+
+    if (!configuredFrom && (firstStatus === 403 || firstStatus === 422)) {
+      try {
+        const domainsResponse = await fetch("https://api.resend.com/domains", {
+          headers: { Authorization: `Bearer ${apiKey}` },
+        });
+        if (domainsResponse.ok) {
+          const domainsJson = (await domainsResponse.json()) as {
+            data?: ResendDomainRecord[];
+          };
+          const verifiedDomains = (domainsJson.data ?? []).filter(
+            (d): d is { name: string; status: string } =>
+              Boolean(d.name) && d.status === "verified"
+          );
+          const verifiedSubdomain =
+            verifiedDomains.find(
+              (d) =>
+                d.name.endsWith("evamoretechnologies.com") &&
+                d.name !== "evamoretechnologies.com"
+            ) ??
+            verifiedDomains.find(
+              (d) => d.name !== "evamoretechnologies.com"
+            );
+
+          if (verifiedSubdomain) {
+            const retryFrom = `Evamore Technologies <noreply@${verifiedSubdomain.name}>`;
+            const retryResponse = await postToResend(
+              apiKey,
+              retryFrom,
+              payload
+            );
+            if (retryResponse.ok) {
+              const retryData = (await retryResponse.json()) as { id?: string };
+              return { id: retryData.id };
+            }
+          }
+        }
+      } catch {
+        // Fall through to surface the real initial error below.
+      }
+    }
+
+    throw new Error(
+      `Resend API error (${firstStatus}) using from="${initialFrom}": ${firstError}`
+    );
   }
 
   const data = (await response.json()) as { id?: string };
