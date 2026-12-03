@@ -101,9 +101,9 @@ export default function HomePage() {
             />
 
             <h1 className="om-h1 mt-6 text-[44px] text-[var(--text-primary)] sm:text-[56px] lg:text-[62px]">
-              Websites Built to Turn Local Searches Into{" "}
+              Websites That Win{" "}
               <span className="relative inline-block">
-                Booked Estimate Calls.
+                More Jobs.
                 <AnimatedUnderline className="-bottom-2 left-1 w-[92%]" />
               </span>
             </h1>
