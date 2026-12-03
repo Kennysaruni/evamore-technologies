@@ -12,7 +12,7 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 export const metadata: Metadata = {
   title: "Contractor Website Builds, Case Studies & Live Roofing Preview",
   description:
-    "Explore real production builds and live roofing demos engineered by Evamore Technologies—featuring fast mobile load speeds, HIPAA-conscious reliability, and automated lead capture for US & Canadian businesses.",
+    "Explore real production builds and live roofing demos engineered by Evamore Technologies, featuring fast mobile load speeds, HIPAA-conscious reliability, and automated lead capture for US & Canadian businesses.",
   alternates: {
     canonical: "https://www.evamoretechnologies.com/work",
   },
@@ -117,7 +117,7 @@ const CASE_STUDY_DEEP_DIVES: Record<
       "Automated Booking Funnel",
     ],
     outcomeNarrative:
-      "Delivers sub-second visual browsing and automated two-tap inquiry capture—proving heavy galleries never need to slow down mobile conversions.",
+      "Delivers sub-second visual browsing and automated two-tap inquiry capture, proving heavy galleries never need to slow down mobile conversions.",
   },
 };
 
@@ -171,9 +171,9 @@ export default function WorkPage() {
 
           <ScrollReveal variant="right" delay={120} className="max-w-[390px]">
             <p className="text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
-              Real production builds and interactive contractor previews—every
-              site engineered for under-1.5s mobile load speeds, reliable lead
-              capture, and booked estimate calls.
+              Real production builds and interactive contractor previews. Every
+              site is engineered for under-1.5s mobile load speeds, reliable
+              lead capture, and booked estimate calls.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link href="/contact" className="om-btn-primary">
@@ -211,9 +211,8 @@ export default function WorkPage() {
                   <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
                     {/* Visual & Tech Stack Column */}
                     <div
-                      className={`lg:col-span-5 ${
-                        isEven ? "lg:order-1" : "lg:order-2"
-                      } space-y-5`}
+                      className={`lg:col-span-5 ${isEven ? "lg:order-1" : "lg:order-2"
+                        } space-y-5`}
                     >
                       <div className="relative h-[265px] sm:h-[310px] w-full">
                         <div className="h-full w-full overflow-hidden rounded-[24px]">
@@ -279,20 +278,18 @@ export default function WorkPage() {
 
                     {/* Problem, Solution & Deliverables Column */}
                     <div
-                      className={`lg:col-span-7 space-y-5 ${
-                        isEven ? "lg:order-2 lg:pl-4" : "lg:order-1 lg:pr-4"
-                      }`}
+                      className={`lg:col-span-7 space-y-5 ${isEven ? "lg:order-2 lg:pl-4" : "lg:order-1 lg:pr-4"
+                        }`}
                     >
                       <div className="flex flex-wrap items-center gap-2.5">
                         {project.logoUrl && (
                           <img
                             src={project.logoUrl}
                             alt={`${project.name} logo`}
-                            className={`h-8 w-8 shrink-0 ${
-                              project.slug === "wealth-code-collective"
+                            className={`h-8 w-8 shrink-0 ${project.slug === "wealth-code-collective"
                                 ? "rounded-full object-cover border border-[var(--divider-line)]"
                                 : "rounded-lg bg-white p-1 object-contain border border-[var(--divider-line)]"
-                            }`}
+                              }`}
                           />
                         )}
                         <span className="rounded-full bg-[#00B64F] px-3.5 py-1 text-xs font-medium text-white">
@@ -466,19 +463,18 @@ export default function WorkPage() {
                       <img
                         src={item.logoUrl}
                         alt={item.company}
-                        className={`h-9 w-9 shrink-0 ${
-                          idx === 0
+                        className={`h-9 w-9 shrink-0 ${idx === 0
                             ? "rounded-full object-cover border border-white/20"
                             : "rounded-lg bg-white/95 p-1 object-contain"
-                        }`}
+                          }`}
                       />
                     )}
                     <span className="text-xl font-semibold tracking-tight text-[#FFE4DE]">
                       {idx === 0
                         ? "Wealth Code"
                         : idx === 1
-                        ? "Glamour Care"
-                        : "NeuroSense"}
+                          ? "Glamour Care"
+                          : "NeuroSense"}
                     </span>
                   </div>
                   <span className="text-xs text-zinc-400">
@@ -524,9 +520,8 @@ export default function WorkPage() {
                     <img
                       src={item.avatarUrl}
                       alt={item.leader}
-                      className={`h-9 w-9 rounded-full ${
-                        idx > 0 ? "bg-white/95 p-1 object-contain" : "object-cover"
-                      }`}
+                      className={`h-9 w-9 rounded-full ${idx > 0 ? "bg-white/95 p-1 object-contain" : "object-cover"
+                        }`}
                     />
                     <span className="text-[13.5px] font-medium text-white">
                       {item.leader}
@@ -539,8 +534,8 @@ export default function WorkPage() {
                       {idx === 0
                         ? "Wealth Code"
                         : idx === 1
-                        ? "Glamour Care"
-                        : "NeuroSense"}
+                          ? "Glamour Care"
+                          : "NeuroSense"}
                     </span>
                   </div>
                 </div>

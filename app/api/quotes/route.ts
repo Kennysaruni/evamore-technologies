@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPrisma } from "@/lib/db";
+import { sendContactEmail } from "@/lib/email";
 
 interface QuoteRequestBody {
   name?: string;
@@ -7,6 +8,7 @@ interface QuoteRequestBody {
   email?: string;
   phone?: string;
   website?: string;
+  plan?: string;
   message?: string;
 }
 
@@ -38,6 +40,7 @@ export async function POST(request: Request) {
     const email = body.email?.trim() ?? "";
     const phone = body.phone?.trim() || null;
     const website = body.website?.trim() || null;
+    const plan = body.plan?.trim() || null;
     const message = body.message?.trim() ?? "";
 
     if (!name || !businessName || !email || !message) {
@@ -58,13 +61,27 @@ export async function POST(request: Request) {
         email,
         phone,
         website,
-        message,
+        message: plan ? `[Plan/Service: ${plan}]\n${message}` : message,
       },
       select: {
         id: true,
         createdAt: true,
       },
     });
+
+    try {
+      await sendContactEmail({
+        name,
+        business: businessName,
+        email,
+        phone,
+        website,
+        plan,
+        message,
+      });
+    } catch (emailError) {
+      console.error("Email notification in POST /api/quotes failed:", emailError);
+    }
 
     return NextResponse.json(
       {

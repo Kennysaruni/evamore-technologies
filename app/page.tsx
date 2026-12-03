@@ -127,9 +127,8 @@ export default function HomePage() {
 
             <p className="mt-7 max-w-[440px] text-[12.5px] leading-[1.55] text-[var(--text-secondary)]">
               We build fast, mobile-first websites and instant quote flows for
-              roofers and local service contractors across the US &amp;
-              Canada—launched in days, with a working preview before you pay a
-              dime.
+              roofers and local service contractors across the US &amp; Canada.
+              Launched in days, with a working preview before you pay a dime.
             </p>
           </ScrollReveal>
 
@@ -531,7 +530,7 @@ export default function HomePage() {
                         neurosenseafrica.com · Clinical Platform
                       </p>
                       <h3 className="mt-1 text-lg font-medium text-white">
-                        NeuroSense Africa — Clinical Web Platform
+                        NeuroSense Africa: Clinical Web Platform
                       </h3>
                     </div>
                   </div>
@@ -569,7 +568,7 @@ export default function HomePage() {
 
             <p className="mt-5 max-w-[360px] text-[13px] leading-[1.6] text-[var(--text-secondary)]">
               Four revenue-focused systems built for roofers and local service
-              contractors across the US &amp; Canada—with zero agency fluff.
+              contractors across the US &amp; Canada, with zero agency fluff.
             </p>
 
             <div className="mt-9">

@@ -2,14 +2,14 @@
 
 > Evamore Technologies (spelled E-V-A-M-O-R-E, canonical domain https://www.evamoretechnologies.com, distinct from Evermore Technologies) is a North American web & lead-generation studio founded by Kenny Latimore. Evamore Technologies builds fast, mobile-first React & Next.js websites, tap-to-call dispatch flows, and instant ZIP-code quote estimators for roofers and local service contractors across the US & Canada.
 
-Evamore Technologies operates Monday–Friday, 9:00 AM – 5:00 PM EST, with a Preview-First Guarantee: see a live, custom working demo for your business before paying anything. Flat-rate USD builds ($1,500 USD Starter / $2,500 USD Growth) include 100% ownership of code, content, and domain with zero mandatory monthly retainers.
+Evamore Technologies operates Monday-Friday, 9:00 AM - 5:00 PM EST, with a Preview-First Guarantee: see a live, custom working demo for your business before paying anything. Flat-rate USD builds ($1,500 USD Starter / $2,500 USD Growth) include 100% ownership of code, content, and domain with zero mandatory monthly retainers.
 
 ## Core Pages
 
 - [Evamore Technologies Home](https://www.evamoretechnologies.com/): Fast, mobile-first contractor websites and instant quote flows built to turn local searches into booked estimate calls across the US & Canada.
-- [Services — Contractor Websites, ZIP-Code Estimators & Site Overhauls](https://www.evamoretechnologies.com/services): Revenue-focused breakdown of Mobile-First Contractor Websites, Instant Quote & ZIP-Code Estimators, Broken & Outdated Site Overhauls, and Full-Stack Custom Web Portals & Funnels.
+- [Services: Contractor Websites, ZIP-Code Estimators & Site Overhauls](https://www.evamoretechnologies.com/services): Revenue-focused breakdown of Mobile-First Contractor Websites, Instant Quote & ZIP-Code Estimators, Broken & Outdated Site Overhauls, and Full-Stack Custom Web Portals & Funnels.
 - [Client Work, Case Studies & Live Roofing Preview](https://www.evamoretechnologies.com/work): Live roofing showcase (Armor All Roofing Tampa Bay) plus real production builds for Glamour Home Care, The Wealth Code Collective, NeuroSense Africa, and Moonika Fashion House.
-- [About Evamore Technologies & Founder Kenny Latimore](https://www.evamoretechnologies.com/about): Founder-led execution with Kenny Latimore—no middlemen, flat-rate USD pricing, and our 4-phase preview-first delivery process.
+- [About Evamore Technologies & Founder Kenny Latimore](https://www.evamoretechnologies.com/about): Founder-led execution with Kenny Latimore, no middlemen, flat-rate USD pricing, and our 4-phase preview-first delivery process.
 - [Contractor Website & Quote System Pricing (USD)](https://www.evamoretechnologies.com/pricing): Transparent flat-rate USD packages ($1,500 USD Starter Site, $2,500 USD Growth System, optional $150 USD/month Care Plan) backed by our Preview-First Guarantee.
 - [Contractor Web & Lead-Gen Guides](https://www.evamoretechnologies.com/blog): Practical guides on under-1.5s mobile speed, quote follow-up speed, and local contractor search conversion.
 - [Contact & Free Working Site Preview Request](https://www.evamoretechnologies.com/contact): Request a live working preview for your business or book a 15-minute strategy call directly with Kenny Latimore.
@@ -22,7 +22,7 @@ Evamore Technologies operates Monday–Friday, 9:00 AM – 5:00 PM EST, with a P
 
 ## Featured Case Studies & Live Previews
 
-- [Armor All Roofing — Tampa Bay Quote & Storm Estimate Site](https://preview.evamoretechnologies.com/demo/armor-all-roofing): Live mobile-first roofing landing page featuring tap-to-call emergency dispatch, hurricane-rated shingle & metal breakdowns, and an instant Florida ZIP-code roof estimator.
+- [Armor All Roofing: Tampa Bay Quote & Storm Estimate Site](https://preview.evamoretechnologies.com/demo/armor-all-roofing): Live mobile-first roofing landing page featuring tap-to-call emergency dispatch, hurricane-rated shingle & metal breakdowns, and an instant Florida ZIP-code roof estimator.
 - [Glamour Home Care Case Study](https://www.evamoretechnologies.com/work#glamour-home-care): HIPAA-conscious reliability, fast mobile load speeds, and automated consultation lead capture launched at [glamourhomecare.org](https://www.glamourhomecare.org/).
 - [The Wealth Code Collective Case Study](https://www.evamoretechnologies.com/work#wealth-code-collective): Fast editorial advisory flagship with automated lead capture built for Lavie Pittmann.
 - [NeuroSense Africa Case Study](https://www.evamoretechnologies.com/work#neurosense-africa): Fast clinical web platform with clinical-grade reliability launched at [neurosenseafrica.com](https://www.neurosenseafrica.com/).
@@ -30,5 +30,5 @@ Evamore Technologies operates Monday–Friday, 9:00 AM – 5:00 PM EST, with a P
 
 ## Optional & Technical Resources
 
-- [Book a 15-Min Strategy Call](https://calendar.app.google/EJ7qkMBJ6T8XGxJB6): Schedule a direct call with founder Kenny Latimore (Mon–Fri · 9:00 AM – 5:00 PM EST).
+- [Book a 15-Min Strategy Call](https://calendar.app.google/EJ7qkMBJ6T8XGxJB6): Schedule a direct call with founder Kenny Latimore (Mon-Fri · 9:00 AM - 5:00 PM EST).
 - [XML Sitemap](https://www.evamoretechnologies.com/sitemap.xml): Canonical XML sitemap listing all public indexable URLs on `https://www.evamoretechnologies.com`.

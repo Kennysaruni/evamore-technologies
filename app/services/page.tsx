@@ -36,7 +36,7 @@ const SERVICE_LONG_PROSE: Record<
 > = {
   websites: {
     problemSolved:
-      "Most contractor websites across the US and Canada are built on slow, bloated page-builder templates that take 4 to 7 seconds to load on cellular data. When a homeowner has an urgent roof leak, storm damage, or broken HVAC unit, they don't read long company manifestos—if your site stalls or hides your phone number, they hit Back and call the next contractor on Google.",
+      "Most contractor websites across the US and Canada are built on slow, bloated page-builder templates that take 4 to 7 seconds to load on cellular data. When a homeowner has an urgent roof leak, storm damage, or broken HVAC unit, they don't read long company manifestos. If your site stalls or hides your phone number, they hit Back and call the next contractor on Google.",
     howWeBuildIt:
       "We engineer mobile-first contractor websites on React and Next.js so pages open in under 1.5 seconds on mobile networks. Every core service gets its own clear, plain-language page with a sticky tap-to-call button, an above-the-fold estimate form, and real proof of your work. Under our Preview-First Guarantee, we build a live working preview for your business before you pay a dime.",
     businessOutcome:
@@ -44,7 +44,7 @@ const SERVICE_LONG_PROSE: Record<
   },
   "local-seo": {
     problemSolved:
-      "Winning the click doesn't pay your crew if estimates stall in a neglected inbox or homeowners don't know whether you service their ZIP code. In roofing and home services, 78% of homeowners book the first contractor who responds—waiting until evening or forgetting to follow up after 48 hours quietly costs you thousands in booked jobs.",
+      "Winning the click doesn't pay your crew if estimates stall in a neglected inbox or homeowners don't know whether you service their ZIP code. In roofing and home services, 78% of homeowners book the first contractor who responds. Waiting until evening or forgetting to follow up after 48 hours quietly costs you thousands in booked jobs.",
     howWeBuildIt:
       "We build instant ZIP-code quote estimators and high-intent local search pages structured around how homeowners actually search. Every estimate submission captures job type, address/ZIP code, and contact details 24/7, fires an instant alert to your phone, and triggers polite Day 2 and Day 5 follow-up messages automatically for quiet quotes.",
     businessOutcome:
@@ -54,17 +54,17 @@ const SERVICE_LONG_PROSE: Record<
     problemSolved:
       "Many established roofing, plumbing, and home-service operators lose leads every day because their old website throws 'Not Secure' non-HTTPS warnings, has dead links, breaks on smartphones, or drops contact form submissions silently.",
     howWeBuildIt:
-      "We replace slow, outdated, or broken websites with a modern conversion engine—keeping your existing domain authority intact through clean 301 redirects, valid HTTPS security, canonical tags, and Core Web Vitals speed optimization so every existing Google ranking carries straight into a faster, higher-converting site.",
+      "We replace slow, outdated, or broken websites with a modern conversion engine, keeping your existing domain authority intact through clean 301 redirects, valid HTTPS security, canonical tags, and Core Web Vitals speed optimization so every existing Google ranking carries straight into a faster, higher-converting site.",
     businessOutcome:
-      "Dead links, security warnings, and mobile layout bugs disappear overnight—turning your existing search traffic and word-of-mouth referrals into dramatically more estimate calls.",
+      "Dead links, security warnings, and mobile layout bugs disappear overnight, turning your existing search traffic and word-of-mouth referrals into dramatically more estimate calls.",
   },
   "care-plan": {
     problemSolved:
-      "Growing service operators, care providers, and advisory practices often outgrow brochure websites and need custom intake portals, automated lead funnels, or reliable long-term engineering support—without paying $15,000+ agency retainers.",
+      "Growing service operators, care providers, and advisory practices often outgrow brochure websites and need custom intake portals, automated lead funnels, or reliable long-term engineering support without paying $15,000+ agency retainers.",
     howWeBuildIt:
       "Backed by real production builds like Glamour Home Care, The Wealth Code Collective, and NeuroSense Africa, we engineer full-stack custom web portals and conversion funnels with PostgreSQL lead storage and fast React/Next.js frontends. Upon final payment you own 100% of your site, with an optional $150 USD/month Care Plan if you want managed hosting, same-week edits, and one-line monthly ROI reporting.",
     businessOutcome:
-      "You get senior full-stack execution directly from founder Kenny Latimore—zero middlemen, zero mandatory monthly lock-in, and a measurable monthly summary of leads in, quotes sent, and jobs booked.",
+      "You get senior full-stack execution directly from founder Kenny Latimore with zero middlemen, zero mandatory monthly lock-in, and a measurable monthly summary of leads in, quotes sent, and jobs booked.",
   },
 };
 
@@ -77,7 +77,7 @@ const SERVICES_FAQ_ITEMS = [
   {
     question: "How do the Instant Quote & ZIP-Code Estimators work?",
     answer:
-      "Homeowners enter their ZIP code, service need, and contact info in under 30 seconds—24/7. The inquiry is saved in a secure database and fires an instant alert to your phone and email. If a sent estimate goes quiet, polite Day 2 and Day 5 follow-up messages go out automatically so you close more jobs.",
+      "Homeowners enter their ZIP code, service need, and contact info in under 30 seconds, 24/7. The inquiry is saved in a secure database and fires an instant alert to your phone and email. If a sent estimate goes quiet, polite Day 2 and Day 5 follow-up messages go out automatically so you close more jobs.",
   },
   {
     question: "Can you overhaul our slow, non-HTTPS, or broken site on our existing domain?",
@@ -188,7 +188,7 @@ export default function ServicesPage() {
 
           <ScrollReveal variant="right" delay={120} className="lg:col-span-5 lg:pl-6">
             <p className="text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
-              Most contractors don&apos;t need a bloated agency site—they need a
+              Most contractors don&apos;t need a bloated agency site. They need a
               fast mobile website that makes urgent homeowners call immediately
               and captures qualified estimate details 24/7.
             </p>
@@ -318,7 +318,7 @@ export default function ServicesPage() {
             What We Build &amp; Why It Converts.
           </h2>
           <p className="mt-3 text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
-            Every engagement addresses the full customer journey—from the moment
+            Every engagement addresses the full customer journey, from the moment
             a homeowner searches on Google to the automated follow-up that turns
             your estimate into a booked job.
           </p>
@@ -331,15 +331,13 @@ export default function ServicesPage() {
             <ScrollReveal
               key={service.id}
               variant={isEven ? "left" : "right"}
-              className={`group rounded-[30px] p-6 sm:p-10 ${
-                isEven ? "om-floating-card" : "bg-[var(--bg-peach)]"
-              }`}
+              className={`group rounded-[30px] p-6 sm:p-10 ${isEven ? "om-floating-card" : "bg-[var(--bg-peach)]"
+                }`}
             >
               <div id={service.id} className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
                 <div
-                  className={`lg:col-span-5 ${
-                    isEven ? "lg:order-1" : "lg:order-2"
-                  } space-y-5`}
+                  className={`lg:col-span-5 ${isEven ? "lg:order-1" : "lg:order-2"
+                    } space-y-5`}
                 >
                   <div className="relative h-[260px] sm:h-[310px] w-full">
                     <div className="h-full w-full overflow-hidden rounded-[24px]">
@@ -355,11 +353,10 @@ export default function ServicesPage() {
                     </div>
 
                     <div
-                      className={`absolute -bottom-[1px] -right-[1px] z-10 rounded-tl-[20px] pl-3.5 pt-2.5 pb-0.5 pr-0.5 ${
-                        isEven
+                      className={`absolute -bottom-[1px] -right-[1px] z-10 rounded-tl-[20px] pl-3.5 pt-2.5 pb-0.5 pr-0.5 ${isEven
                           ? "bg-[var(--glass-surface)]"
                           : "bg-[var(--bg-peach)]"
-                      }`}
+                        }`}
                     >
                       <InvertedFillet
                         fillClass={
@@ -390,9 +387,8 @@ export default function ServicesPage() {
                   {/* Business Outcome Summary Box */}
                   {prose && (
                     <div
-                      className={`rounded-[22px] p-5 border border-[var(--divider-line)] ${
-                        isEven ? "bg-[var(--bg-peach)]" : "bg-[var(--bg-canvas)]"
-                      }`}
+                      className={`rounded-[22px] p-5 border border-[var(--divider-line)] ${isEven ? "bg-[var(--bg-peach)]" : "bg-[var(--bg-canvas)]"
+                        }`}
                     >
                       <p className="text-xs font-semibold text-[#00B64F]">
                         Measurable Business Outcome
@@ -405,9 +401,8 @@ export default function ServicesPage() {
                 </div>
 
                 <div
-                  className={`lg:col-span-7 space-y-5 ${
-                    isEven ? "lg:order-2 lg:pl-4" : "lg:order-1 lg:pr-4"
-                  }`}
+                  className={`lg:col-span-7 space-y-5 ${isEven ? "lg:order-2 lg:pl-4" : "lg:order-1 lg:pr-4"
+                    }`}
                 >
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="rounded-full bg-[#00B64F] px-3.5 py-1 text-xs font-medium text-white">

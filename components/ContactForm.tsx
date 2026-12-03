@@ -1,11 +1,24 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { SITE_CONFIG } from "@/lib/site-data";
 import { CircledArrow } from "./Navbar";
 
+const PLAN_OPTIONS = [
+  "Free Live Site Preview (Not sure yet)",
+  "Starter Site ($1,500 USD)",
+  "Growth System ($2,500 USD)",
+  "Care Plan ($150 USD / mo)",
+  "Broken or Outdated Site Overhaul",
+  "Custom Web Portal or Funnel",
+];
+
+const DEFAULT_PLAN = PLAN_OPTIONS[0];
+
 export function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [submittedName, setSubmittedName] = useState("");
+  const [submittedBusiness, setSubmittedBusiness] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [name, setName] = useState("");
@@ -13,7 +26,18 @@ export function ContactForm() {
   const [website, setWebsite] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [plan, setPlan] = useState(DEFAULT_PLAN);
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    const requestedPlan = new URLSearchParams(window.location.search).get("plan");
+    if (requestedPlan && PLAN_OPTIONS.includes(requestedPlan)) {
+      const frameId = requestAnimationFrame(() => {
+        setPlan(requestedPlan);
+      });
+      return () => cancelAnimationFrame(frameId);
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -21,7 +45,7 @@ export function ContactForm() {
     setErrorMessage(null);
 
     try {
-      const response = await fetch("/api/quotes", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -30,21 +54,31 @@ export function ContactForm() {
           email,
           phone,
           website,
+          plan,
           message,
         }),
       });
 
       const data = (await response.json()) as { ok?: boolean; error?: string };
       if (!response.ok || !data.ok) {
-        throw new Error(data.error || "Failed to submit quote request.");
+        throw new Error(data.error || "Failed to submit site preview request.");
       }
 
+      setSubmittedName(name.trim());
+      setSubmittedBusiness(business.trim());
       setSubmitted(true);
+      setName("");
+      setBusiness("");
+      setWebsite("");
+      setEmail("");
+      setPhone("");
+      setPlan(DEFAULT_PLAN);
+      setMessage("");
     } catch (err) {
       setErrorMessage(
         err instanceof Error
           ? err.message
-          : "Something went wrong. Please email us directly."
+          : "Something went wrong sending your request."
       );
     } finally {
       setSubmitting(false);
@@ -60,15 +94,17 @@ export function ContactForm() {
           </svg>
         </span>
         <h2 className="om-h2 mt-5 text-2xl text-white sm:text-3xl">
-          Thanks, {name || "there"}. We&apos;ll reply within one business day.
+          Thanks, {submittedName || "there"}. Your request has been sent.
         </h2>
         <p className="mt-3 text-xs sm:text-sm leading-relaxed text-zinc-300">
-          We&apos;ve logged your request for{" "}
+          We&apos;ve sent your details for{" "}
           <span className="font-medium text-white">
-            {business || "your business"}
+            {submittedBusiness || "your business"}
           </span>{" "}
-          and will send your free mockup plan by the next business day. If
-          it&apos;s urgent, email{" "}
+          directly to{" "}
+          <span className="font-medium text-white">{SITE_CONFIG.email}</span>{" "}
+          and will reply within one business day with your free working site
+          preview plan. Need a faster answer? Email{" "}
           <a
             href={`mailto:${SITE_CONFIG.email}`}
             className="font-medium text-[#FF6B00] underline"
@@ -81,7 +117,7 @@ export function ContactForm() {
           type="button"
           onClick={() => {
             setSubmitted(false);
-            setMessage("");
+            setErrorMessage(null);
           }}
           className="om-btn-primary mt-7 cursor-pointer"
         >
@@ -102,7 +138,13 @@ export function ContactForm() {
           role="alert"
           className="rounded-2xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs font-medium text-red-600 dark:text-red-400"
         >
-          {errorMessage}
+          {errorMessage}{" "}
+          <a
+            href={`mailto:${SITE_CONFIG.email}`}
+            className="underline font-semibold"
+          >
+            {SITE_CONFIG.email}
+          </a>
         </div>
       )}
 
@@ -196,6 +238,27 @@ export function ContactForm() {
             className="mt-2 w-full rounded-2xl border border-[var(--divider-line)] bg-[var(--bg-canvas)] px-4 py-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[#FF6B00] focus:outline-none"
           />
         </div>
+      </div>
+
+      <div>
+        <label
+          htmlFor="plan"
+          className="block text-xs font-medium text-[var(--text-secondary)]"
+        >
+          Selected Plan / Service
+        </label>
+        <select
+          id="plan"
+          value={plan}
+          onChange={(e) => setPlan(e.target.value)}
+          className="mt-2 w-full rounded-2xl border border-[var(--divider-line)] bg-[var(--bg-canvas)] px-4 py-3.5 text-sm text-[var(--text-primary)] focus:border-[#FF6B00] focus:outline-none"
+        >
+          {PLAN_OPTIONS.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div>

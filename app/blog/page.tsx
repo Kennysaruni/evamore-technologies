@@ -30,7 +30,7 @@ export default function BlogPage() {
       "@context": "https://schema.org",
       "@type": "Blog",
       "@id": "https://www.evamoretechnologies.com/blog#blog",
-      name: "Evamore Technologies — Practical Local Business & Contractor Web Guides",
+      name: "Evamore Technologies: Practical Local Business & Contractor Web Guides",
       url: "https://www.evamoretechnologies.com/blog",
       publisher: {
         "@type": "Organization",

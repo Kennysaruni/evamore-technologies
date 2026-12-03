@@ -12,7 +12,7 @@ import { SITE_CONFIG } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "About Evamore Technologies | Founder Kenny Latimore & Preview-First Process",
   description:
-    "Work directly with founder Kenny Latimore—no middlemen, flat-rate USD pricing, and a live working site preview before you pay a dime for US & Canadian service contractors.",
+    "Work directly with founder Kenny Latimore. Zero middlemen, flat-rate USD pricing, and a live working site preview before you pay a dime for US & Canadian service contractors.",
   alternates: {
     canonical: "https://www.evamoretechnologies.com/about",
   },
@@ -38,7 +38,7 @@ const VALUES = [
   {
     step: "03",
     title: "Honest numbers",
-    body: "We measure success in leads in, quotes sent, and jobs booked—never vanity impressions or incomprehensible marketing charts.",
+    body: "We measure success in leads in, quotes sent, and jobs booked, never vanity impressions or incomprehensible marketing charts.",
     photo:
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=560&q=75",
     badge: "1-Line Report",
@@ -64,7 +64,7 @@ const DELIVERY_PROCESS_PHASES = [
   },
   {
     phase: "Phase 03",
-    timeline: "5–10 Business Days",
+    timeline: "5-10 Business Days",
     title: "Full-Stack Next.js Build & ZIP-Code Quote Engine",
     description:
       "Once you approve the live preview and settle the 50% starting deposit, we complete your production pages in React and Next.js for under-1.5s mobile load speeds, write revenue-focused service copy, and wire your ZIP-code estimator into instant phone alerts and Day 2 / Day 5 automatic follow-ups.",
@@ -142,8 +142,8 @@ export default function AboutPage() {
                 Evamore Technologies is a founder-led North American web &amp;
                 lead-generation studio run directly by Kenny Latimore. We build
                 fast, mobile-first sites and instant quote flows for roofers and
-                local service contractors across the US &amp; Canada—with zero
-                middlemen and Mon–Fri EST support.
+                local service contractors across the US &amp; Canada, with zero
+                middlemen and Mon-Fri EST support.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link href="/contact" className="om-btn-primary">
@@ -209,7 +209,7 @@ export default function AboutPage() {
                   </span>
                   <div className="mt-4">
                     <p className="text-3xl font-medium tracking-tight text-white">
-                      5–10
+                      5-10
                     </p>
                     <p className="mt-1 text-xs text-white/90">
                       Business Days Build
@@ -226,7 +226,7 @@ export default function AboutPage() {
                       EST
                     </p>
                     <p className="mt-1 text-xs text-zinc-400">
-                      Mon–Fri Eastern Hours
+                      Mon-Fri Eastern Hours
                     </p>
                   </div>
                 </div>
@@ -377,14 +377,14 @@ export default function AboutPage() {
                 <strong className="font-medium text-[var(--text-primary)]">
                   Kenny Latimore
                 </strong>
-                —no middlemen, no agency fluff. I personally audit your current
-                site, build a live working preview for your business before any
-                payment is due, write the production code, and wire your quote
-                capture system from start to finish.
+                , with no middlemen and zero agency fluff. I personally audit
+                your current site, build a live working preview for your
+                business before any payment is due, write the production code,
+                and wire your quote capture system from start to finish.
               </p>
 
               <p className="text-[13.5px] leading-[1.68] text-[var(--text-secondary)]">
-                Across real production builds—from home-care providers like{" "}
+                Across real production builds, from home-care providers like{" "}
                 <strong className="font-medium text-[var(--text-primary)]">
                   Glamour Home Care (glamourhomecare.org)
                 </strong>{" "}
@@ -396,7 +396,7 @@ export default function AboutPage() {
                 <strong className="font-medium text-[var(--text-primary)]">
                   NeuroSense Africa (neurosenseafrica.com)
                 </strong>
-                —every project solves the same core revenue problem: making sure
+                , every project solves the same core revenue problem: making sure
                 busy customers on mobile phones trust you in seconds and book
                 without friction.
               </p>
@@ -404,10 +404,10 @@ export default function AboutPage() {
               <p className="text-[13.5px] leading-[1.68] text-[var(--text-secondary)]">
                 We operate on standard{" "}
                 <strong className="font-medium text-[var(--text-primary)]">
-                  Monday–Friday Eastern business hours (9:00 AM – 5:00 PM EST)
+                  Monday-Friday Eastern business hours (9:00 AM - 5:00 PM EST)
                 </strong>{" "}
                 for contractors and local service businesses across the US &amp;
-                Canada—delivering senior custom Next.js engineering and clear
+                Canada, delivering senior custom Next.js engineering and clear
                 flat-rate USD pricing without bloated agency retainers.
               </p>
 
@@ -422,10 +422,10 @@ export default function AboutPage() {
                 </div>
                 <div className="rounded-2xl bg-[var(--bg-peach)] px-4 py-3">
                   <p className="text-xs font-semibold text-[#00B64F]">
-                    Mon–Fri · EST
+                    Mon-Fri · EST
                   </p>
                   <p className="mt-0.5 text-[11.5px] text-[var(--text-secondary)]">
-                    9:00 AM – 5:00 PM direct founder support
+                    9:00 AM - 5:00 PM direct founder support
                   </p>
                 </div>
                 <div className="rounded-2xl bg-[var(--bg-peach)] px-4 py-3">
@@ -559,7 +559,7 @@ export default function AboutPage() {
                 title: "Founder-Led Execution",
                 category: "No Middlemen",
                 pill: "Direct Access",
-                body: "You work directly with founder Kenny Latimore—the developer writing your code, structuring your service pages, and setting up your lead alerts.",
+                body: "You work directly with founder Kenny Latimore: the developer writing your code, structuring your service pages, and setting up your lead alerts.",
               },
               {
                 title: "Preview-First Guarantee",
@@ -570,8 +570,8 @@ export default function AboutPage() {
               {
                 title: "Clear Flat-Rate Pricing",
                 category: "Zero Agency Retainers",
-                pill: "Mon–Fri · EST",
-                body: "Straightforward USD flat-rate packages, 100% site ownership, and direct support Monday–Friday, 9:00 AM – 5:00 PM EST.",
+                pill: "Mon-Fri · EST",
+                body: "Straightforward USD flat-rate packages, 100% site ownership, and direct support Monday-Friday, 9:00 AM - 5:00 PM EST.",
               },
             ].map((card, idx) => (
               <ScrollReveal

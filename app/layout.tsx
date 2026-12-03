@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://www.evamoretechnologies.com",
     siteName: "Evamore Technologies",
-    title: "Evamore Technologies — High-Converting Websites for US & Canadian Contractors",
+    title: "Evamore Technologies: High-Converting Websites for US & Canadian Contractors",
     description:
       "Fast, mobile-first websites, tap-to-call dispatch, and instant ZIP-code quote flows for roofers and local service contractors across the US & Canada. Get a free working site preview.",
     images: [
@@ -73,12 +73,12 @@ export default function RootLayout({
       hasPart: [
         {
           "@type": "WebPage",
-          name: "About Evamore Technologies — Founder Kenny Latimore & Process",
+          name: "About Evamore Technologies: Founder Kenny Latimore & Process",
           url: "https://www.evamoretechnologies.com/about",
         },
         {
           "@type": "WebPage",
-          name: "Services — Mobile-First Contractor Websites & ZIP-Code Quote Estimators",
+          name: "Services: Mobile-First Contractor Websites & ZIP-Code Quote Estimators",
           url: "https://www.evamoretechnologies.com/services",
         },
         {

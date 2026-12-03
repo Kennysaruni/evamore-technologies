@@ -29,8 +29,8 @@ export function Footer() {
                   Request your free live site preview
                 </p>
                 <p className="mt-1.5 max-w-md text-xs leading-relaxed text-zinc-400">
-                  Tell us about your trade and service area—we&apos;ll build a
-                  working preview for your business before you pay a dime.
+                  Tell us about your trade and service area, and we&apos;ll build
+                  a working preview for your business before you pay a dime.
                 </p>
 
                 <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -131,7 +131,7 @@ export function Footer() {
                     </a>
                   </p>
                   <p className="text-[11px] leading-relaxed text-zinc-400">
-                    Mon–Fri · 9:00 AM – 5:00 PM EST
+                    Mon-Fri · 9:00 AM - 5:00 PM EST
                   </p>
                   <p className="text-[11px] leading-relaxed text-zinc-500">
                     Serving US &amp; Canadian contractors

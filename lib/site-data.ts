@@ -69,12 +69,12 @@ export const SITE_CONFIG = {
   name: "Evamore Technologies",
   founder: "Kenny Latimore",
   oneLiner:
-    "Evamore Technologies builds fast, mobile-first websites and instant quote flows for roofers and local service contractors across the US & Canada—launched in days, with a working preview before you pay a dime.",
+    "Evamore Technologies builds fast, mobile-first websites and instant quote flows for roofers and local service contractors across the US & Canada. Launched in days, with a working preview before you pay a dime.",
   footerOneLiner:
     "Fast, mobile-first websites and instant quote flows for roofers and local service contractors across the US & Canada.",
   email: "kenny@evamoretechnologies.com",
   bookingUrl: "https://calendar.app.google/EJ7qkMBJ6T8XGxJB6",
-  hours: "Mon–Fri, 9:00 AM – 5:00 PM EST",
+  hours: "Mon-Fri, 9:00 AM - 5:00 PM EST",
   copyright:
     "© 2026 Evamore Technologies. High-converting websites for US & Canadian service contractors.",
   industries: [
@@ -95,14 +95,14 @@ export const SERVICES: ServiceItem[] = [
     title: "Mobile-First Contractor Websites",
     shortTitle: "Mobile-First Contractor Websites",
     summary:
-      "Built so homeowners with an urgent repair call you instead of hitting Back—loading under 1.5 seconds on mobile with prominent tap-to-call buttons.",
+      "Built so homeowners with an urgent repair call you instead of hitting Back, loading under 1.5 seconds on mobile with prominent tap-to-call buttons.",
     deliverables: [
       "Sub-1.5 second mobile load speeds engineered on React & Next.js",
       "Sticky tap-to-call dispatch & 30-second estimate form above the fold",
       "5 revenue-focused pages: Home, Services, About, Contact & Service-Area page",
     ],
     metricLabel: "Typical Launch Window",
-    metricValue: "5–10 Business Days",
+    metricValue: "5-10 Business Days",
     previewType: "website",
   },
   {
@@ -125,7 +125,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Broken & Outdated Site Overhauls",
     shortTitle: "Broken & Outdated Site Overhauls",
     summary:
-      "Replaces slow, non-HTTPS, or dead-link websites with a modern conversion engine—keeping your domain authority while fixing mobile call flow.",
+      "Replaces slow, non-HTTPS, or dead-link websites with a modern conversion engine while keeping your domain authority and fixing mobile call flow.",
     deliverables: [
       "Replaces bloated templates, broken contact forms, and non-HTTPS warnings",
       "Clean 301 redirects, canonical URLs, and Core Web Vitals speed fixes",
@@ -140,7 +140,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Full-Stack Custom Web Portals & Funnels",
     shortTitle: "Full-Stack Custom Web Portals & Funnels",
     summary:
-      "Backed by real production builds—custom client portals, booking funnels, and an optional $150 USD/month Care Plan with hosting and ROI tracking.",
+      "Backed by real production builds with custom client portals, booking funnels, and an optional $150 USD/month Care Plan for hosting and ROI tracking.",
     deliverables: [
       "Custom React / Next.js portals, intake systems, and lead databases",
       "Optional $150 USD/month Care Plan for managed hosting, SSL & same-week edits",
@@ -197,7 +197,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
 export const CLIENT_PROJECTS: ClientProject[] = [
   {
     slug: "armor-all-roofing",
-    name: "Armor All Roofing — Tampa Bay Quote & Storm Estimate Site",
+    name: "Armor All Roofing: Tampa Bay Quote & Storm Estimate Site",
     domain: "preview.evamoretechnologies.com",
     liveUrl: "https://preview.evamoretechnologies.com/demo/armor-all-roofing",
     businessType: "Roofing & Storm Restoration · Live Preview",
@@ -354,7 +354,7 @@ export const CLIENT_QUESTIONS: ClientQuestionItem[] = [
       "Busy contractors and local business owners don't have spare evenings to write 10 pages of marketing text.",
     solutionTitle: "We Write Plain-Language Service Pages For You",
     solutionBody:
-      "Tell us what services you offer and the cities or ZIP codes you cover. We write clear, revenue-focused pages for every service—zero homework for you.",
+      "Tell us what services you offer and the cities or ZIP codes you cover. We write clear, revenue-focused pages for every service with zero homework for you.",
     proofTag: "Done-For-You Copy",
   },
   {
@@ -363,7 +363,7 @@ export const CLIENT_QUESTIONS: ClientQuestionItem[] = [
       "Many agencies hold your domain and website hostage if you ever cancel their monthly plan.",
     solutionTitle: "100% Ownership of Code, Content & Domain",
     solutionBody:
-      "One booked roof replacement or service job pays for the entire site—and you own it 100% with zero mandatory monthly retainers. Our $150 USD/month Care Plan is completely optional.",
+      "One booked roof replacement or service job pays for the entire site, and you own it 100% with zero mandatory monthly retainers. Our $150 USD/month Care Plan is completely optional.",
     proofTag: "100% Client Owned",
   },
   {
@@ -390,8 +390,8 @@ export const CLIENT_QUESTIONS: ClientQuestionItem[] = [
       "Getting passed to junior account managers or slow ticket queues wastes your time.",
     solutionTitle: "Direct Execution with Founder Kenny Latimore",
     solutionBody:
-      "You work directly with founder Kenny Latimore on Mon–Fri Eastern business hours (9:00 AM – 5:00 PM EST)—no middlemen and zero bloated agency overhead.",
-    proofTag: "Mon–Fri · EST",
+      "You work directly with founder Kenny Latimore on Mon-Fri Eastern business hours (9:00 AM - 5:00 PM EST) with no middlemen and zero bloated agency overhead.",
+    proofTag: "Mon-Fri · EST",
   },
 ];
 
@@ -409,12 +409,12 @@ export const FAQ_ITEMS = [
   {
     question: "Who builds and supports my website?",
     answer:
-      "You work directly with founder Kenny Latimore—no middlemen or account-manager handoffs. All calls, site previews, and support run Monday–Friday, 9:00 AM – 5:00 PM EST.",
+      "You work directly with founder Kenny Latimore with no middlemen or account-manager handoffs. All calls, site previews, and support run Monday-Friday, 9:00 AM - 5:00 PM EST.",
   },
   {
     question: "How fast can my new website launch?",
     answer:
-      "Most contractor websites launch in 5–10 business days after you approve your free live working preview.",
+      "Most contractor websites launch in 5-10 business days after you approve your free live working preview.",
   },
   {
     question: "How much does it cost?",
@@ -475,7 +475,7 @@ export const ARTICLES: ArticleItem[] = [
     category: "Quote Follow-Up Systems",
     readTime: "3 min read",
     excerpt:
-      "Replying within 5 minutes vs. 5 hours changes your close rate dramatically—and what happens on Day 2 and Day 5 matters just as much.",
+      "Replying within 5 minutes vs. 5 hours changes your close rate dramatically, and what happens on Day 2 and Day 5 matters just as much.",
     keyTakeaways: [
       "Replying within the first hour makes you 7x more likely to qualify the lead.",
       "Nearly half of sent estimates go quiet simply because the homeowner got busy.",
@@ -488,7 +488,7 @@ export const ARTICLES: ArticleItem[] = [
       },
       {
         heading: "Why Sent Quotes Go Quiet (And How Day 2 & Day 5 Reminders Fix It)",
-        body: "Most homeowners don't ignore your estimate because of price—they just got distracted by work or family. A polite automatic reminder at Day 2 ('Just checking if you had any questions about the estimate') and Day 5 brings your quote back to the top of their inbox.",
+        body: "Most homeowners don't ignore your estimate because of price. They just got distracted by work or family. A polite automatic reminder at Day 2 ('Just checking if you had any questions about the estimate') and Day 5 brings your quote back to the top of their inbox.",
       },
       {
         heading: "One View for Every Open Quote",
@@ -533,7 +533,7 @@ export const PRICING_TIERS = [
     period: "one-time",
     badge: "5-Day Typical Launch",
     description:
-      "One booked roof replacement or service job pays for the entire site—and you own it 100% with zero mandatory monthly retainers.",
+      "One booked roof replacement or service job pays for the entire site, and you own it 100% with zero mandatory monthly retainers.",
     features: [
       "5 mobile-first pages (Home, Services, About, Contact + 1 Local Service-Area page)",
       "Under-1.5s mobile load speed, tap-to-call bar & instant quote form",
@@ -569,13 +569,13 @@ export const PRICING_TIERS = [
     period: "/ month",
     badge: "Optional · Cancel Anytime",
     description:
-      "Zero mandatory lock-in—add worry-free cloud hosting, same-week edits, and a one-line monthly ROI report only if you want it.",
+      "Zero mandatory lock-in. Add worry-free cloud hosting, same-week edits, and a one-line monthly ROI report only if you want it.",
     features: [
       "High-speed managed hosting, HTTPS SSL & automated daily backups",
       "Same-week text, photo, or seasonal offer updates whenever you need",
       "Uptime monitoring & quote-form delivery verification",
       "One-line monthly ROI report: Leads in · Quotes sent · Jobs booked",
-      "Direct support from Kenny Latimore (Mon–Fri · 9:00 AM – 5:00 PM EST)",
+      "Direct support from Kenny Latimore (Mon-Fri · 9:00 AM - 5:00 PM EST)",
     ],
     cta: "Add Optional Care Plan",
     highlighted: false,

@@ -33,7 +33,7 @@ const PAYMENT_STEPS = [
     body: "Once you approve your live working preview, 50% kicks off development of your full pages, local SEO, and quote flow.",
     badge: "50% Deposit",
     photo:
-      "https://images.unsplash.com/photo-1519389950473-47ba027781c?auto=format&fit=crop&w=560&q=75",
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80",
   },
   {
     step: "03",
@@ -59,7 +59,7 @@ const PRICING_FAQ_ITEMS = [
   {
     question: "Are there any hidden monthly fees or mandatory agency retainers?",
     answer:
-      "No. One booked roof replacement or service job pays for the entire site—and you own it 100% with zero mandatory monthly retainers. Starter ($1,500 USD) and Growth ($2,500 USD) are one-time flat-rate builds. Our $150 USD/month Care Plan is completely optional.",
+      "No. One booked roof replacement or service job pays for the entire site, and you own it 100% with zero mandatory monthly retainers. Starter ($1,500 USD) and Growth ($2,500 USD) are one-time flat-rate builds. Our $150 USD/month Care Plan is completely optional.",
   },
   {
     question: "What if my business needs more than 5 pages or covers multiple service cities?",
@@ -69,7 +69,7 @@ const PRICING_FAQ_ITEMS = [
   {
     question: "What payment methods do you accept from US and Canadian businesses?",
     answer:
-      "All packages are billed in USD via major credit cards, ACH / wire transfer, or standard North American business payment rails—split 50% after you approve your live preview and 50% only after approving the finished site before launch.",
+      "All packages are billed in USD via major credit cards, ACH / wire transfer, or standard North American business payment rails. Billing is split 50% after you approve your live preview and 50% only after approving the finished site before launch.",
   },
   {
     question: "Can I cancel the $150 USD/month Care Plan anytime?",
@@ -165,7 +165,7 @@ export default function PricingPage() {
           <ScrollReveal variant="right" delay={120}>
             <p className="max-w-[380px] text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
               One booked roof replacement or service job pays for the entire
-              site—and you own it 100% with zero mandatory monthly retainers.{" "}
+              site, and you own it 100% with zero mandatory monthly retainers.{" "}
               <strong className="font-medium text-[var(--text-primary)]">
                 Preview-First Guarantee:
               </strong>{" "}
@@ -179,43 +179,45 @@ export default function PricingPage() {
         <div className="mt-14 grid grid-cols-1 gap-7 lg:grid-cols-3 items-stretch">
           {PRICING_TIERS.map((tier, idx) => {
             const isHighlighted = tier.highlighted;
+            const planOption =
+              tier.name === "Starter Site"
+                ? "Starter Site ($1,500 USD)"
+                : tier.name === "Growth System"
+                  ? "Growth System ($2,500 USD)"
+                  : "Care Plan ($150 USD / mo)";
             return (
               <ScrollReveal
                 key={tier.name}
                 variant="zoom"
                 delay={idx * 120}
-                className={`group relative flex flex-col justify-between rounded-[28px] p-7 sm:p-8 transition-transform duration-300 hover:scale-[1.015] ${
-                  isHighlighted
+                className={`group relative flex flex-col justify-between rounded-[28px] p-7 sm:p-8 transition-transform duration-300 hover:scale-[1.015] ${isHighlighted
                     ? "bg-[#121214] text-white shadow-2xl"
                     : "om-floating-card"
-                }`}
+                  }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`rounded-full px-4 py-1 text-xs font-medium ${
-                        isHighlighted
+                      className={`rounded-full px-4 py-1 text-xs font-medium ${isHighlighted
                           ? "bg-[#00B64F] text-white"
                           : "bg-[var(--bg-soft-btn)] text-[#FF6B00]"
-                      }`}
+                        }`}
                     >
                       {tier.badge}
                     </span>
                     <span
-                      className={`text-xs ${
-                        isHighlighted
+                      className={`text-xs ${isHighlighted
                           ? "text-zinc-400"
                           : "text-[var(--text-muted)]"
-                      }`}
+                        }`}
                     >
                       {tier.currency}
                     </span>
                   </div>
 
                   <h2
-                    className={`mt-6 text-2xl font-medium ${
-                      isHighlighted ? "text-white" : "text-[var(--text-primary)]"
-                    }`}
+                    className={`mt-6 text-2xl font-medium ${isHighlighted ? "text-white" : "text-[var(--text-primary)]"
+                      }`}
                   >
                     {tier.name}
                   </h2>
@@ -223,20 +225,18 @@ export default function PricingPage() {
                   <div className="mt-3 flex items-baseline gap-1.5">
                     <span className="text-xs text-[#FF6B00]">from</span>
                     <span
-                      className={`text-4xl font-medium tracking-tight ${
-                        isHighlighted
+                      className={`text-4xl font-medium tracking-tight ${isHighlighted
                           ? "text-white"
                           : "text-[var(--text-primary)]"
-                      }`}
+                        }`}
                     >
                       {tier.price}
                     </span>
                     <span
-                      className={`text-xs ${
-                        isHighlighted
+                      className={`text-xs ${isHighlighted
                           ? "text-zinc-400"
                           : "text-[var(--text-secondary)]"
-                      }`}
+                        }`}
                     >
                       {tier.currency ? `${tier.currency} ` : ""}
                       {tier.period}
@@ -244,30 +244,27 @@ export default function PricingPage() {
                   </div>
 
                   <p
-                    className={`mt-3 text-[12.5px] leading-[1.6] ${
-                      isHighlighted
+                    className={`mt-3 text-[12.5px] leading-[1.6] ${isHighlighted
                         ? "text-zinc-400"
                         : "text-[var(--text-secondary)]"
-                    }`}
+                      }`}
                   >
                     {tier.description}
                   </p>
 
                   <ul
-                    className={`mt-6 space-y-3 border-t pt-6 ${
-                      isHighlighted
+                    className={`mt-6 space-y-3 border-t pt-6 ${isHighlighted
                         ? "border-white/10"
                         : "border-[var(--divider-line)]"
-                    }`}
+                      }`}
                   >
                     {tier.features.map((feat) => (
                       <li
                         key={feat}
-                        className={`flex items-start gap-2.5 text-xs sm:text-[13px] ${
-                          isHighlighted
+                        className={`flex items-start gap-2.5 text-xs sm:text-[13px] ${isHighlighted
                             ? "text-zinc-200"
                             : "text-[var(--text-secondary)]"
-                        }`}
+                          }`}
                       >
                         <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#00B64F]" />
                         <span>{feat}</span>
@@ -278,10 +275,9 @@ export default function PricingPage() {
 
                 <div className="mt-8">
                   <Link
-                    href="/contact"
-                    className={`w-full ${
-                      isHighlighted ? "om-btn-primary" : "om-btn-soft"
-                    }`}
+                    href={`/contact?plan=${encodeURIComponent(planOption)}`}
+                    className={`w-full ${isHighlighted ? "om-btn-primary" : "om-btn-soft"
+                      }`}
                   >
                     <span>{tier.cta}</span>
                     <CircledArrow className="h-4 w-4" />
@@ -310,8 +306,8 @@ export default function PricingPage() {
             <ScrollReveal variant="right" delay={120}>
               <p className="max-w-[380px] text-[13px] leading-[1.6] text-[var(--text-secondary)]">
                 Preview-First Guarantee: See a live, custom working demo for
-                your business before paying anything—then split 50% to begin and
-                50% only before launch.
+                your business before paying anything. Then split 50% to begin
+                and 50% only before launch.
               </p>
             </ScrollReveal>
           </div>
@@ -329,6 +325,10 @@ export default function PricingPage() {
                     <img
                       src={item.photo}
                       alt={item.title}
+                      width={370}
+                      height={220}
+                      loading="lazy"
+                      decoding="async"
                       className="om-lens-img h-full w-full object-cover"
                     />
                   </div>

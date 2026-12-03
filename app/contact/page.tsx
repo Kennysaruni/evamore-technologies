@@ -24,10 +24,10 @@ export default function ContactPage() {
       "@context": "https://schema.org",
       "@type": "ContactPage",
       "@id": "https://www.evamoretechnologies.com/contact#contact",
-      name: "Contact Evamore Technologies — Get a Free Working Site Preview",
+      name: "Contact Evamore Technologies: Get a Free Working Site Preview",
       url: "https://www.evamoretechnologies.com/contact",
       description:
-        "Request a free custom working website preview or book a 15-minute strategy call with founder Kenny Latimore (Mon–Fri, 9:00 AM – 5:00 PM EST).",
+        "Request a free custom working website preview or book a 15-minute strategy call with founder Kenny Latimore (Mon-Fri, 9:00 AM - 5:00 PM EST).",
       mainEntity: {
         "@type": "Organization",
         name: SITE_CONFIG.name,
@@ -96,7 +96,7 @@ export default function ContactPage() {
             <p className="max-w-[380px] text-[13px] leading-[1.6] text-[var(--text-secondary)]">
               Send a few details about your trade and service area and we&apos;ll
               reply within one business day with your free working site preview
-              plan—or book a 15-minute strategy call directly.
+              plan, or book a 15-minute strategy call directly.
             </p>
 
             <div>
@@ -137,7 +137,7 @@ export default function ContactPage() {
                   className="absolute -top-[17px] right-0"
                 />
                 <span className="inline-block rounded-full border border-[var(--divider-line)] bg-[var(--bg-canvas)] px-4 py-1 text-xs font-medium text-[var(--text-primary)]">
-                  Mon–Fri · 9:00 AM – 5:00 PM EST
+                  Mon-Fri · 9:00 AM - 5:00 PM EST
                 </span>
               </div>
             </div>
@@ -156,7 +156,7 @@ export default function ContactPage() {
               <div className="flex items-center justify-between text-xs">
                 <span className="text-zinc-400">Hours</span>
                 <span className="font-medium text-[#00B64F]">
-                  Mon–Fri · 9:00 AM – 5:00 PM EST
+                  Mon-Fri · 9:00 AM - 5:00 PM EST
                 </span>
               </div>
               <div className="flex items-center justify-between text-xs">
