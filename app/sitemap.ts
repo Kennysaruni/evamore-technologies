@@ -1,49 +1,48 @@
 import type { MetadataRoute } from "next";
-
-const BASE_URL = "https://www.evamoretechnologies.com";
+import { SITE } from "@/src/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
   return [
     {
-      url: `${BASE_URL}/`,
+      url: `${SITE.url}/`,
       lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
-      url: `${BASE_URL}/about`,
+      url: `${SITE.url}/services`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE.url}/work`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE.url}/pricing`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${BASE_URL}/services`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/work`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/pricing`,
+      url: `${SITE.url}/about`,
       lastModified,
       changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/blog`,
-      lastModified,
-      changeFrequency: "weekly",
       priority: 0.85,
     },
     {
-      url: `${BASE_URL}/contact`,
+      url: `${SITE.url}/blog`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE.url}/contact`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.85,

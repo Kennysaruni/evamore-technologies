@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SERVICES, SITE_CONFIG } from "@/lib/site-data";
+import { SERVICES } from "@/lib/site-data";
+import { PRICING, SITE } from "@/src/config/site";
 import {
-  OmotiveEyebrow,
-  InvertedFillet,
   ServicesAccordionSection,
   AnimatedUnderline,
 } from "@/components/HomeInteractive";
@@ -11,19 +10,42 @@ import { CircledArrow } from "@/components/Navbar";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
-  title: "Contractor Websites, ZIP-Code Estimators & Site Overhauls",
-  description:
-    "Mobile-first contractor websites, instant ZIP-code quote estimators, outdated site overhauls, and full-stack custom web portals for US & Canadian roofers and local service businesses.",
+  title: "Contractor Website Design, Local SEO & Quote Capture",
+  description: `Mobile-first contractor websites, click-to-call dispatch, Google Business Profile alignment, and fast quote capture for US & Canadian trades. ${PRICING.monthlyPlan.upfrontDisplay} + ${PRICING.monthlyPlan.monthlyDisplay} or ${PRICING.oneTimeBuild.startingDisplay}.`,
   alternates: {
-    canonical: "https://www.evamoretechnologies.com/services",
+    canonical: `${SITE.url}/services`,
   },
 };
 
-const SERVICE_DEEP_DIVE_PHOTOS = [
-  "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=640&q=75",
-  "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=640&q=75",
-  "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=640&q=75",
-  "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=640&q=75",
+const SERVICE_SCREENSHOTS = [
+  {
+    src: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=760&q=80",
+    alt: "Engineer inspecting performance on a mobile-first contractor website",
+    width: 760,
+    height: 428,
+    fitClass: "object-cover",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=760&q=80",
+    alt: "Local search metrics and instant quote capture workflow",
+    width: 760,
+    height: 428,
+    fitClass: "object-cover",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=760&q=80",
+    alt: "Contractor accepting customer quote requests smoothly on mobile",
+    width: 760,
+    height: 428,
+    fitClass: "object-cover",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=760&q=80",
+    alt: "Ongoing website hosting, security, and direct founder support",
+    width: 760,
+    height: 428,
+    fitClass: "object-cover",
+  },
 ];
 
 const SERVICE_LONG_PROSE: Record<
@@ -36,35 +58,33 @@ const SERVICE_LONG_PROSE: Record<
 > = {
   websites: {
     problemSolved:
-      "Most contractor websites across the US and Canada are built on slow, bloated page-builder templates that take 4 to 7 seconds to load on cellular data. When a homeowner has an urgent roof leak, storm damage, or broken HVAC unit, they don't read long company manifestos. If your site stalls or hides your phone number, they hit Back and call the next contractor on Google.",
+      "Most contractor websites across the US and Canada are built on slow page-builder templates that take 4 to 7 seconds to load on cellular data. When a homeowner has an urgent roof leak or broken AC, they hit Back and call the next contractor on Google.",
     howWeBuildIt:
-      "We engineer mobile-first contractor websites on React and Next.js so pages open in under 1.5 seconds on mobile networks. Every core service gets its own clear, plain-language page with a sticky tap-to-call button, an above-the-fold estimate form, and real proof of your work. Under our Preview-First Guarantee, we build a live working preview for your business before you pay a dime.",
+      "We engineer mobile-first contractor websites on React and Next.js so pages open in under 1.5 seconds on mobile networks. Every core service gets its own clear, plain-language page with click-to-call dispatch and an above-the-fold estimate form.",
     businessOutcome:
-      "Homeowners with urgent repairs stay on your site, immediately see that you cover their area, and tap to call or request an estimate instead of bouncing to a competitor.",
+      "Homeowners with urgent repairs stay on your site, immediately see that you cover their area, and tap to call or request a quote instead of bouncing.",
   },
   "local-seo": {
     problemSolved:
-      "Winning the click doesn't pay your crew if estimates stall in a neglected inbox or homeowners don't know whether you service their ZIP code. In roofing and home services, 78% of homeowners book the first contractor who responds. Waiting until evening or forgetting to follow up after 48 hours quietly costs you thousands in booked jobs.",
+      "Winning the click doesn't pay your crew if estimates stall in a neglected inbox or homeowners don't know whether you service their ZIP code.",
     howWeBuildIt:
-      "We build instant ZIP-code quote estimators and high-intent local search pages structured around how homeowners actually search. Every estimate submission captures job type, address/ZIP code, and contact details 24/7, fires an instant alert to your phone, and triggers polite Day 2 and Day 5 follow-up messages automatically for quiet quotes.",
+      "We build instant quote estimators and local service pages aligned directly with your Google Business Profile. Every submission captures job type, address/ZIP code, and contact details 24/7, with optional Day 2 and Day 5 follow-ups.",
     businessOutcome:
-      "You capture qualified homeowner job details around the clock, show up for high-intent local searches, and turn missed after-hours inquiries into booked estimate appointments.",
+      "You capture qualified homeowner job details around the clock, strengthen your Google Business visibility, and turn after-hours inquiries into booked estimates.",
   },
   "quote-followup": {
     problemSolved:
-      "Many established roofing, plumbing, and home-service operators lose leads every day because their old website throws 'Not Secure' non-HTTPS warnings, has dead links, breaks on smartphones, or drops contact form submissions silently.",
+      "Many established roofing, plumbing, and home-service operators lose leads every day because their old website throws 'Not Secure' non-HTTPS warnings, has dead links, or breaks on smartphones.",
     howWeBuildIt:
-      "We replace slow, outdated, or broken websites with a modern conversion engine, keeping your existing domain authority intact through clean 301 redirects, valid HTTPS security, canonical tags, and Core Web Vitals speed optimization so every existing Google ranking carries straight into a faster, higher-converting site.",
+      "We replace slow, outdated, or broken websites with a modern Next.js conversion engine, keeping your existing domain authority intact through clean 301 redirects, valid HTTPS security, and Core Web Vitals optimization.",
     businessOutcome:
-      "Dead links, security warnings, and mobile layout bugs disappear overnight, turning your existing search traffic and word-of-mouth referrals into dramatically more estimate calls.",
+      "Dead links, security warnings, and mobile layout bugs disappear overnight, turning your existing traffic and referrals into more quote requests.",
   },
   "care-plan": {
     problemSolved:
-      "Growing service operators, care providers, and advisory practices often outgrow brochure websites and need custom intake portals, automated lead funnels, or reliable long-term engineering support without paying $15,000+ agency retainers.",
-    howWeBuildIt:
-      "Backed by real production builds like Glamour Home Care, The Wealth Code Collective, and NeuroSense Africa, we engineer full-stack custom web portals and conversion funnels with PostgreSQL lead storage and fast React/Next.js frontends. Upon final payment you own 100% of your site, with an optional $150 USD/month Care Plan if you want managed hosting, same-week edits, and one-line monthly ROI reporting.",
-    businessOutcome:
-      "You get senior full-stack execution directly from founder Kenny Latimore with zero middlemen, zero mandatory monthly lock-in, and a measurable monthly summary of leads in, quotes sent, and jobs booked.",
+      "Growing contractors and service operators often need ongoing hosting, quick seasonal updates, or custom client portals without getting locked into overpriced agency retainers.",
+    howWeBuildIt: `Backed by real production builds like Glamour Homecare Portal, The Wealth Code Collective, and NeuroSense Africa, we offer all-inclusive ${PRICING.monthlyPlan.upfrontDisplay} + ${PRICING.monthlyPlan.monthlyDisplay} monthly plans or ${PRICING.oneTimeBuild.startingDisplay} one-time builds with an optional ${PRICING.carePlan.display} Care Plan.`,
+    businessOutcome: `You get direct engineering support from founder ${SITE.founder} with transparent pricing and zero bloated agency overhead.`,
   },
 };
 
@@ -72,32 +92,31 @@ const SERVICES_FAQ_ITEMS = [
   {
     question: "What is included in a Mobile-First Contractor Website build?",
     answer:
-      "Every Starter ($1,500 USD) and Growth ($2,500 USD) build includes 5 conversion-engineered pages (Home, Services, About, Contact, and 1 Local Service-Area page), done-for-you plain-language copywriting, under-1.5s mobile speed, sticky tap-to-call buttons, instant quote capture, high-intent local SEO schema, and a live working preview before you pay a dime.",
+      "Every build includes conversion-engineered pages (Home, Services, About, Contact, and Service-Area coverage), done-for-you plain-language copywriting, under-1.5s mobile speed, click-to-call dispatch, fast quote capture, Google Business alignment, and a live working preview before you pay a dime.",
   },
   {
-    question: "How do the Instant Quote & ZIP-Code Estimators work?",
-    answer:
-      "Homeowners enter their ZIP code, service need, and contact info in under 30 seconds, 24/7. The inquiry is saved in a secure database and fires an instant alert to your phone and email. If a sent estimate goes quiet, polite Day 2 and Day 5 follow-up messages go out automatically so you close more jobs.",
+    question: "How much does a website cost?",
+    answer: `Pick Option A — Zero-Down Monthly Plan (${PRICING.monthlyPlan.upfrontDisplay} + ${PRICING.monthlyPlan.monthlyDisplay}, ${PRICING.monthlyPlan.minimumTerm}, includes design, build, hosting, unlimited edits, and support), or Option B — One-Time Build (${PRICING.oneTimeBuild.startingDisplay} with an optional ${PRICING.carePlan.display} care & hosting plan).`,
   },
   {
-    question: "Can you overhaul our slow, non-HTTPS, or broken site on our existing domain?",
+    question:
+      "Can you overhaul our slow, non-HTTPS, or broken site on our existing domain?",
     answer:
-      "Yes. If you already own a domain name, we keep your domain authority intact while replacing slow templates, dead links, and non-HTTPS security warnings with a fast Next.js conversion engine, clean 301 redirects, and proper canonical tags.",
+      "Yes. If you already own a domain name, we keep your domain authority intact while replacing slow templates, dead links, and non-HTTPS warnings with a fast Next.js conversion engine and clean 301 redirects.",
   },
   {
     question: "Do I have to write the service descriptions and city pages myself?",
     answer:
-      "No. Busy contractors and operators don't have spare evenings to write marketing copy. Share your core services and target cities/ZIP codes, and we write every service page and FAQ in clear, revenue-focused plain English.",
+      "No. Share your core services and target cities/ZIP codes, and we write every service page and FAQ in clear, revenue-focused plain English.",
   },
   {
     question: "How does your Preview-First Guarantee work?",
     answer:
-      "Before you pay anything, we audit your current online presence and build a live, custom working preview tailored to your business. Only after you approve the working preview do we split the flat-rate build 50% to complete and 50% before launch.",
+      "Before you pay anything, we audit your current online presence and build a live, custom working preview tailored to your business so you can test it first.",
   },
   {
     question: "Do I own 100% of the website code and domain after launch?",
-    answer:
-      "Yes. Upon final payment, you own 100% of the repository, custom copy, design assets, and domain configuration with zero mandatory monthly retainers. Our $150 USD/month Care Plan is completely optional and cancelable anytime.",
+    answer: `Yes on Option B (${PRICING.oneTimeBuild.startingDisplay} one-time build): upon final payment you own 100% of the code, copy, and domain with zero mandatory monthly retainers.`,
   },
 ];
 
@@ -106,21 +125,15 @@ export default function ServicesPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Web Design, Local SEO & Automated Quote Follow-Up Systems",
+      name: SITE.serviceType,
       provider: {
-        "@type": "Organization",
-        name: SITE_CONFIG.name,
-        url: "https://www.evamoretechnologies.com",
+        "@type": "ProfessionalService",
+        name: SITE.name,
+        url: SITE.url,
       },
       areaServed: [
-        {
-          "@type": "Country",
-          name: "United States",
-        },
-        {
-          "@type": "Country",
-          name: "Canada",
-        },
+        { "@type": "Country", name: "United States" },
+        { "@type": "Country", name: "Canada" },
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -154,13 +167,11 @@ export default function ServicesPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(servicesStructuredData),
+          __html: JSON.stringify(servicesStructuredData).replace(/</g, "\\u003c"),
         }}
       />
 
-      {/* =====================================================================
-          1. BRIGHT OMOTIVE SERVICES HERO (Clean Light Canvas + 4 Visual Cutout Pillar Cards)
-         ===================================================================== */}
+      {/* 1. SERVICES HERO */}
       <section className="relative mx-auto max-w-[1180px] px-4 pb-20 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <div
           aria-hidden="true"
@@ -169,226 +180,180 @@ export default function ServicesPage() {
 
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <ScrollReveal variant="left" className="lg:col-span-7">
-            <OmotiveEyebrow
-              first="Four Core Systems"
-              second="Fewer Lost Customers"
-              icon="briefcase"
-            />
-
-            <h1 className="om-h1 mt-6 text-[40px] text-[var(--text-primary)] sm:text-[52px] lg:text-[58px]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">
+              Contractor Web Systems
+            </p>
+            <h1 className="om-h1 mt-3 text-[40px] text-[var(--text-primary)] sm:text-[52px] lg:text-[58px]">
               Websites That Get{" "}
               <span className="relative inline-block">
                 Quote Requests,
                 <AnimatedUnderline />
               </span>{" "}
               <br />
-              And A System That Answers.
+              And Capture Every Job.
             </h1>
           </ScrollReveal>
 
-          <ScrollReveal variant="right" delay={120} className="lg:col-span-5 lg:pl-6">
+          <ScrollReveal
+            variant="right"
+            delay={120}
+            className="lg:col-span-5 lg:pl-6"
+          >
             <p className="text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
-              Most contractors don&apos;t need a bloated agency site. They need a
-              fast mobile website that makes urgent homeowners call immediately
-              and captures qualified estimate details 24/7.
+              Contractors don&apos;t need a bloated agency site. You need a fast
+              mobile website that makes urgent homeowners call immediately and
+              captures qualified estimate details 24/7.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <Link href="/contact" className="om-btn-primary">
-                <span>Get a Free Site Preview</span>
+                <span>Request a Quote</span>
                 <CircledArrow className="h-4 w-4" />
               </Link>
               <Link href="/pricing" className="om-btn-soft">
-                <span>See USD Pricing</span>
+                <span>See Pricing</span>
                 <CircledArrow className="h-4 w-4" />
               </Link>
             </div>
           </ScrollReveal>
         </div>
 
-        {/* 4 Visual Photo-Cutout Service Pillar Cards */}
+        {/* 4 Clean Pillar Jump Cards with Editorial Visuals */}
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICES.map((service, idx) => (
-            <ScrollReveal
-              key={service.id}
-              variant="zoom"
-              delay={idx * 100}
-            >
-              <a
-                href={`#${service.id}`}
-                className="group block rounded-[26px] bg-[var(--bg-peach)] p-4 transition-transform duration-300 hover:scale-[1.02]"
-              >
-                <div className="relative h-[155px] w-full">
-                  <div className="h-full w-full overflow-hidden rounded-[20px]">
-                    <img
-                      src={SERVICE_DEEP_DIVE_PHOTOS[idx]}
-                      alt={service.shortTitle}
-                      width={260}
-                      height={155}
-                      decoding="async"
-                      className="om-lens-img h-full w-full object-cover"
-                    />
-                  </div>
-
-                  <div className="absolute -bottom-[1px] -right-[1px] z-10 rounded-tl-[16px] bg-[var(--bg-peach)] pl-2.5 pt-2 pb-0.5 pr-0.5">
-                    <InvertedFillet
-                      fillClass="text-[var(--bg-peach)]"
-                      position="bottom-right"
-                      size={14}
-                      className="absolute bottom-0 -left-[13px]"
-                    />
-                    <InvertedFillet
-                      fillClass="text-[var(--bg-peach)]"
-                      position="bottom-right"
-                      size={14}
-                      className="absolute -top-[13px] right-0"
-                    />
-                    <span className="inline-block rounded-full border border-[var(--divider-line)] bg-[var(--bg-canvas)] px-3 py-0.5 text-[10.5px] font-medium text-[var(--text-primary)]">
-                      {service.metricValue}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-4 flex items-center justify-between px-1 pb-1">
+          {SERVICES.map((service, idx) => {
+            const heroPhoto = SERVICE_SCREENSHOTS[idx % SERVICE_SCREENSHOTS.length];
+            return (
+              <ScrollReveal key={service.id} variant="zoom" delay={idx * 90}>
+                <a
+                  href={`#${service.id}`}
+                  className="group flex h-full flex-col justify-between rounded-[24px] bg-[var(--bg-peach)] p-4 transition-transform duration-300 hover:scale-[1.02]"
+                >
                   <div>
-                    <span className="text-[11px] font-medium text-[#00B64F]">
-                      0{idx + 1} · Pillar
-                    </span>
-                    <h2 className="mt-0.5 text-lg font-medium text-[var(--text-primary)] group-hover:text-[#FF6B00] transition-colors">
+                    <div className="aspect-[16/10] w-full overflow-hidden rounded-[18px]">
+                      <img
+                        src={heroPhoto.src}
+                        alt={heroPhoto.alt}
+                        width={heroPhoto.width}
+                        height={heroPhoto.height}
+                        fetchPriority={idx < 2 ? "high" : undefined}
+                        decoding="async"
+                        className="om-lens-img h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="mt-4 flex items-baseline justify-between border-b border-[var(--divider-line)] pb-2.5">
+                      <span className="text-base font-medium text-[#FF6B00]">
+                        0{idx + 1}
+                      </span>
+                      <span className="text-[11px] font-medium text-[#00B64F]">
+                        {service.metricValue}
+                      </span>
+                    </div>
+                    <h2 className="mt-3 text-lg font-medium text-[var(--text-primary)] group-hover:text-[#FF6B00] transition-colors">
                       {service.title}
                     </h2>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {service.summary}
+                    </p>
                   </div>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors group-hover:bg-[#FF6B00] group-hover:text-white">
-                    ↓
-                  </span>
-                </div>
-              </a>
-            </ScrollReveal>
-          ))}
+                  <p className="mt-4 text-xs font-medium text-[var(--text-primary)] group-hover:text-[#FF6B00]">
+                    Details ↓
+                  </p>
+                </a>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </section>
 
-      {/* =====================================================================
-          2. INTERACTIVE SERVICES ACCORDION (Warm Peach Section)
-         ===================================================================== */}
+      {/* 2. INTERACTIVE SERVICES ACCORDION */}
       <section className="bg-[var(--bg-peach)] py-20 sm:py-24">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
             <ScrollReveal variant="left" className="lg:col-span-5">
-              <OmotiveEyebrow
-                first="Business"
-                second="Approach"
-                icon="briefcase"
-              />
-              <h2 className="om-h2 mt-5 text-[36px] text-[var(--text-primary)] sm:text-[44px]">
-                How We Help You <br />
-                Win More Jobs <br />
-                From Google
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">
+                Business Approach
+              </p>
+              <h2 className="om-h2 mt-2 text-[34px] text-[var(--text-primary)] sm:text-[44px]">
+                How We Help You Win More Jobs From Google
               </h2>
               <p className="mt-4 max-w-[370px] text-[13px] leading-[1.6] text-[var(--text-secondary)]">
-                Four integrated systems engineered for roofers, HVAC technicians,
-                plumbers, renovators, and healthcare clinics across the US and
-                Canada.
+                Four integrated systems engineered for roofers, HVAC
+                technicians, plumbers, remodelers, and local service businesses
+                across the {SITE.serviceArea}.
               </p>
               <div className="mt-8">
                 <Link href="/contact" className="om-btn-primary">
-                  <span>Get a Free Site Preview</span>
+                  <span>Request a Quote</span>
                   <CircledArrow className="h-4 w-4" />
                 </Link>
               </div>
             </ScrollReveal>
-            <ScrollReveal variant="right" delay={140} className="lg:col-span-7 lg:pl-8">
+            <ScrollReveal
+              variant="right"
+              delay={140}
+              className="lg:col-span-7 lg:pl-8"
+            >
               <ServicesAccordionSection />
             </ScrollReveal>
           </div>
         </div>
       </section>
 
-      {/* =====================================================================
-          3. 4 ALTERNATING SERVICE DEEP-DIVE CARDS (With Detailed Multi-Paragraph Breakdown)
-         ===================================================================== */}
+      {/* 3. SERVICE DEEP-DIVE CARDS WITH REAL SCREENSHOTS */}
       <section className="mx-auto max-w-[1180px] px-4 py-20 space-y-12 sm:px-6 sm:py-24 lg:px-8">
         <ScrollReveal variant="left" className="max-w-2xl">
-          <OmotiveEyebrow
-            first="In-Depth"
-            second="Service Specifications"
-            icon="monitor"
-          />
-          <h2 className="om-h2 mt-4 text-[34px] text-[var(--text-primary)] sm:text-[44px]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">
+            Service Specifications
+          </p>
+          <h2 className="om-h2 mt-2 text-[34px] text-[var(--text-primary)] sm:text-[44px]">
             What We Build &amp; Why It Converts.
           </h2>
           <p className="mt-3 text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
-            Every engagement addresses the full customer journey, from the moment
-            a homeowner searches on Google to the automated follow-up that turns
-            your estimate into a booked job.
+            Every build covers the full homeowner journey, from the moment they
+            search on Google to submitting a quote request on mobile.
           </p>
         </ScrollReveal>
 
         {SERVICES.map((service, idx) => {
           const isEven = idx % 2 === 0;
           const prose = SERVICE_LONG_PROSE[service.id];
+          const shot = SERVICE_SCREENSHOTS[idx % SERVICE_SCREENSHOTS.length];
           return (
             <ScrollReveal
               key={service.id}
               variant={isEven ? "left" : "right"}
-              className={`group rounded-[30px] p-6 sm:p-10 ${isEven ? "om-floating-card" : "bg-[var(--bg-peach)]"
-                }`}
+              className={`group rounded-[30px] p-6 sm:p-10 ${
+                isEven ? "om-floating-card" : "bg-[var(--bg-peach)]"
+              }`}
             >
-              <div id={service.id} className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+              <div
+                id={service.id}
+                className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12"
+              >
                 <div
-                  className={`lg:col-span-5 ${isEven ? "lg:order-1" : "lg:order-2"
-                    } space-y-5`}
+                  className={`lg:col-span-5 ${
+                    isEven ? "lg:order-1" : "lg:order-2"
+                  } space-y-5`}
                 >
-                  <div className="relative h-[260px] sm:h-[310px] w-full">
-                    <div className="h-full w-full overflow-hidden rounded-[24px]">
-                      <img
-                        src={SERVICE_DEEP_DIVE_PHOTOS[idx]}
-                        alt={service.shortTitle}
-                        width={460}
-                        height={310}
-                        loading="lazy"
-                        decoding="async"
-                        className="om-lens-img h-full w-full object-cover"
-                      />
-                    </div>
-
-                    <div
-                      className={`absolute -bottom-[1px] -right-[1px] z-10 rounded-tl-[20px] pl-3.5 pt-2.5 pb-0.5 pr-0.5 ${isEven
-                          ? "bg-[var(--glass-surface)]"
-                          : "bg-[var(--bg-peach)]"
-                        }`}
-                    >
-                      <InvertedFillet
-                        fillClass={
-                          isEven
-                            ? "text-[var(--bg-canvas)]"
-                            : "text-[var(--bg-peach)]"
-                        }
-                        position="bottom-right"
-                        size={18}
-                        className="absolute bottom-0 -left-[17px]"
-                      />
-                      <InvertedFillet
-                        fillClass={
-                          isEven
-                            ? "text-[var(--bg-canvas)]"
-                            : "text-[var(--bg-peach)]"
-                        }
-                        position="bottom-right"
-                        size={18}
-                        className="absolute -top-[17px] right-0"
-                      />
-                      <span className="inline-block rounded-full border border-[var(--divider-line)] bg-[var(--bg-canvas)] px-4 py-1.5 text-xs font-medium text-[var(--text-primary)]">
-                        {service.metricValue}
-                      </span>
-                    </div>
+                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[22px] border border-[var(--divider-line)] bg-[#141416]">
+                    <img
+                      src={shot.src}
+                      alt={shot.alt}
+                      width={shot.width}
+                      height={shot.height}
+                      loading="lazy"
+                      decoding="async"
+                      className={`om-lens-img h-full w-full ${shot.fitClass}`}
+                    />
                   </div>
 
-                  {/* Business Outcome Summary Box */}
                   {prose && (
                     <div
-                      className={`rounded-[22px] p-5 border border-[var(--divider-line)] ${isEven ? "bg-[var(--bg-peach)]" : "bg-[var(--bg-canvas)]"
-                        }`}
+                      className={`rounded-[22px] p-5 border border-[var(--divider-line)] ${
+                        isEven
+                          ? "bg-[var(--bg-peach)]"
+                          : "bg-[var(--bg-canvas)]"
+                      }`}
                     >
                       <p className="text-xs font-semibold text-[#00B64F]">
                         Measurable Business Outcome
@@ -401,17 +366,13 @@ export default function ServicesPage() {
                 </div>
 
                 <div
-                  className={`lg:col-span-7 space-y-5 ${isEven ? "lg:order-2 lg:pl-4" : "lg:order-1 lg:pr-4"
-                    }`}
+                  className={`lg:col-span-7 space-y-5 ${
+                    isEven ? "lg:order-2 lg:pl-4" : "lg:order-1 lg:pr-4"
+                  }`}
                 >
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="rounded-full bg-[#00B64F] px-3.5 py-1 text-xs font-medium text-white">
-                      0{idx + 1} · {service.title}
-                    </span>
-                    <span className="text-xs text-[var(--text-muted)]">
-                      {service.metricLabel}: {service.metricValue}
-                    </span>
-                  </div>
+                  <p className="text-xs font-medium text-[#00B64F]">
+                    0{idx + 1} · {service.metricLabel}: {service.metricValue}
+                  </p>
 
                   <h3 className="om-h2 text-2xl text-[var(--text-primary)] sm:text-3xl">
                     {service.shortTitle}
@@ -457,11 +418,11 @@ export default function ServicesPage() {
 
                   <div className="pt-2 flex flex-wrap items-center gap-3">
                     <Link href="/contact" className="om-btn-primary">
-                      <span>Get a Free Site Preview</span>
+                      <span>Request a Quote</span>
                       <CircledArrow className="h-4 w-4" />
                     </Link>
                     <Link href="/work" className="om-btn-soft">
-                      <span>See live examples</span>
+                      <span>See client builds</span>
                       <CircledArrow className="h-4 w-4" />
                     </Link>
                   </div>
@@ -472,30 +433,23 @@ export default function ServicesPage() {
         })}
       </section>
 
-      {/* =====================================================================
-          4. INDUSTRIES & TRADES WE SERVE ACROSS NORTH AMERICA
-         ===================================================================== */}
+      {/* 4. INDUSTRIES & TRADES WE SERVE */}
       <section className="bg-[#121214] py-20 text-white sm:py-24">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
             <ScrollReveal variant="left" className="lg:col-span-7">
-              <OmotiveEyebrow
-                first="Built For"
-                second="US & Canadian Businesses"
-                icon="key"
-                dark
-              />
-              <h2 className="om-h2 mt-5 text-[34px] text-white sm:text-[44px]">
-                Tailored For High-Trust <br />
-                North American Trades &amp; Clinics.
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">
+                Built For {SITE.serviceArea}
+              </p>
+              <h2 className="om-h2 mt-2 text-[34px] text-white sm:text-[44px]">
+                Tailored For North American Trades &amp; Service Operators.
               </h2>
             </ScrollReveal>
             <ScrollReveal variant="right" delay={120} className="lg:col-span-5">
               <p className="text-[13.5px] leading-[1.65] text-zinc-300">
-                Whether you run a roofing and storm restoration crew in Florida
-                or a multi-truck HVAC, plumbing, or home-service operation
-                anywhere across the US &amp; Canada, our sites are built to turn
-                mobile searches into booked estimates.
+                Whether you run a roofing crew or a multi-truck HVAC, plumbing,
+                or home-service operation, our sites turn mobile searches into
+                booked estimates.
               </p>
             </ScrollReveal>
           </div>
@@ -505,17 +459,17 @@ export default function ServicesPage() {
               {
                 title: "Roofing & Storm Restoration",
                 tag: "Shingle · Metal · Storm Damage · Emergency Leaks",
-                body: "Emergency roof searches happen almost entirely on mobile phones. We build dedicated shingle, metal, and storm-repair pages, sticky tap-to-call dispatch buttons, and instant ZIP-code roof estimators that capture jobs 24/7.",
+                body: "Emergency roof searches happen on smartphones. We build dedicated shingle, metal, and storm-repair pages, click-to-call dispatch buttons, and instant quote capture 24/7.",
               },
               {
                 title: "HVAC, Plumbing & Home Services",
                 tag: "HVAC · Plumbing · Electrical · Remodeling",
-                body: "High-ticket residential repairs and installations require instant speed and clear proof. We load pages in under 1.5 seconds on cellular networks and capture homeowner job details, ZIP codes, and timelines in a 30-second quote flow.",
+                body: "High-ticket residential repairs require instant speed and clear proof. We load pages in under 1.5 seconds on cellular networks and capture homeowner job details in 30 seconds.",
               },
               {
                 title: "Local Service Operators & Clinics",
                 tag: "Home Care · Health Clinics · Advisory Portals",
-                body: "Families and local clients need reliable, HTTPS-secured pages with zero friction. Backed by real production portals, we build clean mobile-first interfaces that turn local searches into booked consultations.",
+                body: "Families and local clients need reliable, HTTPS-secured pages with zero friction. Backed by real production portals, we build fast interfaces that book consultations.",
               },
             ].map((sector, idx) => (
               <ScrollReveal
@@ -524,10 +478,10 @@ export default function ServicesPage() {
                 delay={idx * 120}
                 className="flex flex-col justify-between rounded-[26px] border border-white/15 bg-[#1B1B1F] p-7 transition-colors hover:border-[#FF6B00]/50"
               >
-                <div className="space-y-4">
-                  <span className="inline-block rounded-full bg-[#121214] border border-white/15 px-3.5 py-1 text-[11px] font-medium text-[#00B64F]">
+                <div className="space-y-3">
+                  <p className="text-xs font-medium text-[#00B64F]">
                     {sector.tag}
-                  </span>
+                  </p>
                   <h3 className="text-xl font-semibold text-[#FFE4DE]">
                     {sector.title}
                   </h3>
@@ -541,27 +495,26 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* =====================================================================
-          5. DEDICATED SERVICES FAQ SECTION
-         ===================================================================== */}
-      <section id="faq" className="mx-auto max-w-[1180px] px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+      {/* 5. DEDICATED SERVICES FAQ SECTION */}
+      <section
+        id="faq"
+        className="mx-auto max-w-[1180px] px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
+      >
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
           <ScrollReveal variant="left" className="lg:col-span-5 space-y-5">
-            <OmotiveEyebrow
-              first="Service"
-              second="Frequently Asked Questions"
-              icon="users"
-            />
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">
+              Service Questions
+            </p>
             <h2 className="om-h2 text-[34px] text-[var(--text-primary)] sm:text-[42px]">
               Common Questions About Our Services.
             </h2>
             <p className="text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
-              Clear answers on how our website builds, local SEO architecture,
-              automated quote follow-up, and 50/50 payment schedule work.
+              Clear answers on how our website builds, Google Business alignment,
+              and pricing options work.
             </p>
             <div className="pt-2">
               <Link href="/contact" className="om-btn-primary">
-                <span>Ask Kenny Latimore a question</span>
+                <span>Ask {SITE.founder} a question</span>
                 <CircledArrow className="h-4 w-4" />
               </Link>
             </div>

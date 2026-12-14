@@ -1,3 +1,5 @@
+import { SITE, PRICING, PUBLIC_IMAGES } from "@/src/config/site";
+
 export interface ServiceItem {
   id: string;
   title: string;
@@ -22,9 +24,13 @@ export interface ClientProject {
   slug: string;
   name: string;
   leader?: string;
-  domain?: string;
+  domain: string;
   liveUrl?: string;
-  logoUrl?: string;
+  screenshot: string;
+  screenshotAlt: string;
+  screenshotWidth: number;
+  screenshotHeight: number;
+  screenshotFit?: "cover-top" | "contain-light";
   businessType: string;
   oneLineResult: string;
   problem: string;
@@ -43,8 +49,7 @@ export interface TestimonialItem {
   category: string;
   quote: string;
   highlightMetric: string;
-  avatarUrl: string;
-  logoUrl?: string;
+  initials: string;
 }
 
 export interface ClientQuestionItem {
@@ -66,26 +71,27 @@ export interface ArticleItem {
 }
 
 export const SITE_CONFIG = {
-  name: "Evamore Technologies",
-  founder: "Kenny Latimore",
+  name: SITE.name,
+  url: SITE.url,
+  founder: SITE.founder,
   oneLiner:
-    "Evamore Technologies builds fast, mobile-first websites and instant quote flows for roofers and local service contractors across the US & Canada. Launched in days, with a working preview before you pay a dime.",
+    "Evamore Technologies builds fast, mobile-first websites and instant quote flows for roofers and local service contractors across the US & Canada. Transparent pricing: $0 down + $175/month or one-time builds from $950.",
   footerOneLiner:
     "Fast, mobile-first websites and instant quote flows for roofers and local service contractors across the US & Canada.",
-  email: "kenny@evamoretechnologies.com",
-  bookingUrl: "https://calendar.app.google/EJ7qkMBJ6T8XGxJB6",
-  hours: "Mon-Fri, 9:00 AM - 5:00 PM EST",
+  email: SITE.email,
+  bookingUrl: SITE.bookingUrl,
+  hours: SITE.hours,
   copyright:
     "© 2026 Evamore Technologies. High-converting websites for US & Canadian service contractors.",
   industries: [
     { name: "Roofing", icon: "roof" },
     { name: "HVAC", icon: "hvac" },
     { name: "Plumbing", icon: "plumbing" },
+    { name: "Tree Removal", icon: "tree" },
+    { name: "Concrete", icon: "concrete" },
+    { name: "Fencing", icon: "fencing" },
     { name: "Storm Restoration", icon: "renovation" },
-    { name: "Home Remodeling", icon: "dental" },
-    { name: "Electrical", icon: "electrical" },
-    { name: "Landscaping", icon: "landscaping" },
-    { name: "Local Clinics", icon: "chiro" },
+    { name: "Home Remodeling", icon: "remodeling" },
   ],
 };
 
@@ -107,14 +113,14 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: "local-seo",
-    title: "Instant Quote & ZIP-Code Estimators",
-    shortTitle: "Instant Quote & ZIP-Code Estimators",
+    title: "Instant Quote & Google Business Alignment",
+    shortTitle: "Instant Quote & Google Business Alignment",
     summary:
-      "Captures homeowner job details 24/7 with instant ZIP-code estimators, real-time phone alerts, and automatic Day 2 and Day 5 follow-up.",
+      "Captures homeowner job details 24/7 with fast quote forms, real-time phone alerts, and clean Google Business Profile alignment for local map rankings.",
     deliverables: [
-      "Instant ZIP-code quote & estimate capture wired to real-time alerts",
+      "Instant quote & ZIP-code estimate capture wired to real-time alerts",
       "Automatic Day 2 & Day 5 polite follow-ups for unanswered quotes",
-      "High-intent local search structure & LocalBusiness JSON-LD schema",
+      "Google Business Profile alignment & ProfessionalService / LocalBusiness schema",
     ],
     metricLabel: "Search & Conversion",
     metricValue: "High-Intent Local Search & Lead Capture",
@@ -129,7 +135,7 @@ export const SERVICES: ServiceItem[] = [
     deliverables: [
       "Replaces bloated templates, broken contact forms, and non-HTTPS warnings",
       "Clean 301 redirects, canonical URLs, and Core Web Vitals speed fixes",
-      "Zero-downtime launch with 100% ownership of your code and domain",
+      "Zero-downtime launch with 100% ownership on one-time builds",
     ],
     metricLabel: "Mobile Speed Target",
     metricValue: "Under 1.5s Mobile Load",
@@ -137,17 +143,16 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: "care-plan",
-    title: "Full-Stack Custom Web Portals & Funnels",
-    shortTitle: "Full-Stack Custom Web Portals & Funnels",
-    summary:
-      "Backed by real production builds with custom client portals, booking funnels, and an optional $150 USD/month Care Plan for hosting and ROI tracking.",
+    title: "Managed Care, Hosting & Custom Portals",
+    shortTitle: "Managed Care, Hosting & Custom Portals",
+    summary: `Backed by real production portals and flexible plans: ${PRICING.monthlyPlan.upfrontDisplay} + ${PRICING.monthlyPlan.monthlyDisplay} all-inclusive, or ${PRICING.oneTimeBuild.startingDisplay} one-time with an optional ${PRICING.carePlan.display} Care Plan.`,
     deliverables: [
       "Custom React / Next.js portals, intake systems, and lead databases",
-      "Optional $150 USD/month Care Plan for managed hosting, SSL & same-week edits",
-      "Plain one-line monthly report: Leads in · Quotes sent · Jobs booked",
+      `Included in ${PRICING.monthlyPlan.monthlyDisplay} plan or optional ${PRICING.carePlan.display} Care Plan on one-time builds`,
+      "Managed hosting, SSL security, unlimited edits, and direct founder support",
     ],
     metricLabel: "Optional Care Plan",
-    metricValue: "$150 USD / mo",
+    metricValue: PRICING.carePlan.display,
     previewType: "care",
   },
 ];
@@ -157,13 +162,13 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step: "01",
     title: "We audit what's costing you calls.",
     description:
-      "We pinpoint slow mobile loads, buried phone numbers, and broken forms losing estimate calls.",
+      "We pinpoint slow mobile loads, buried contact paths, and broken forms losing estimate calls.",
     caption: "Step 1 · Pinpointing slow loads, buried call buttons, and lost-lead gaps",
     tag: "Plain-Language Audit",
     highlights: [
-      "Under-1.5s mobile speed & tap-to-call check",
-      "High-intent local search visibility review",
-      "Quote form & ZIP-code friction breakdown",
+      "Under-1.5s mobile speed & click-to-call check",
+      "Google Business Profile & local search visibility review",
+      "Quote form & estimate friction breakdown",
     ],
   },
   {
@@ -174,128 +179,151 @@ export const PROCESS_STEPS: ProcessStep[] = [
     caption: "Step 2 · Preview-first build reviewed directly with the owner",
     tag: "Preview-First Guarantee",
     highlights: [
-      "Custom working preview delivered before any deposit",
+      "Custom working preview delivered before any payment",
       "Clear service pages written for roofers & local trades",
-      "50% to start full build, 50% only when ready to launch",
+      `Choose ${PRICING.monthlyPlan.upfrontDisplay} + ${PRICING.monthlyPlan.monthlyDisplay} or ${PRICING.oneTimeBuild.startingDisplay} one-time`,
     ],
   },
   {
     step: "03",
     title: "Launch fast & capture quotes 24/7.",
     description:
-      "Estimate requests hit your phone immediately, and unanswered quotes get followed up automatically.",
+      "Estimate requests hit your inbox immediately, and unanswered quotes get followed up automatically.",
     caption: "Step 3 · Instant lead alerts + automated Day 2 & Day 5 reminders",
     tag: "Zero Lost Estimates",
     highlights: [
       "Instant notification the moment a homeowner submits a quote",
       "Automatic Day 2 & Day 5 estimate follow-up sequence",
-      "One-line monthly tracking: leads, quotes, booked jobs",
+      "Direct ongoing updates and support from Kenny Saruni",
     ],
   },
 ];
 
 export const CLIENT_PROJECTS: ClientProject[] = [
   {
-    slug: "armor-all-roofing",
-    name: "Armor All Roofing: Tampa Bay Quote & Storm Estimate Site",
-    domain: "preview.evamoretechnologies.com",
-    liveUrl: "https://preview.evamoretechnologies.com/demo/armor-all-roofing",
-    businessType: "Roofing & Storm Restoration · Live Preview",
-    oneLineResult:
-      "Mobile-first contractor landing page featuring tap-to-call emergency dispatch, hurricane-rated shingle & metal service breakdowns, and an instant Florida ZIP-code roof estimator.",
-    problem:
-      "Homeowners dealing with storm damage or urgent roof leaks search on mobile and abandon slow contractor websites that hide phone numbers behind generic contact forms.",
-    whatWeDid: [
-      "Built sticky tap-to-call emergency dispatch and above-the-fold estimate actions for mobile homeowners",
-      "Structured hurricane-rated shingle, metal roofing, and storm restoration service breakdowns for fast scanning",
-      "Engineered an instant Florida ZIP-code roof estimator to capture qualified estimate details 24/7",
-    ],
-    resultMetric: "Roofing & Storm Restoration · Live Preview",
-    resultDetail:
-      "Live interactive preview at preview.evamoretechnologies.com/demo/armor-all-roofing",
-    tags: ["Roofing & Storm Restoration", "Live Preview", "ZIP-Code Estimator"],
-    accentTone: "orange",
-  },
-  {
     slug: "glamour-home-care",
-    name: "Glamour Home Care",
+    name: "Glamour Homecare Portal",
     leader: "Shavonnah",
     domain: "glamourhomecare.org",
-    logoUrl: "https://www.glamourhomecare.org/Website-Icon.png",
-    businessType: "Home Care & Patient Support Services",
+    liveUrl: "https://www.glamourhomecare.org",
+    screenshot: PUBLIC_IMAGES.glamourPortal.src,
+    screenshotAlt: PUBLIC_IMAGES.glamourPortal.alt,
+    screenshotWidth: PUBLIC_IMAGES.glamourPortal.width,
+    screenshotHeight: PUBLIC_IMAGES.glamourPortal.height,
+    screenshotFit: "contain-light",
+    businessType: "Home Care & HIPAA-Compliant Staff Portal",
     oneLineResult:
-      "HIPAA-conscious reliability, fast mobile load speeds, and automated family consultation lead capture at glamourhomecare.org.",
+      "Built the public care website and HIPAA-compliant staff portal at glamourhomecare.org, streamlining caregiver login and family consultation capture on mobile.",
     problem:
-      "Families searching for trustworthy in-home care on mobile needed immediate clarity on care programs, reliable HTTPS security, and a zero-friction way to request a consultation.",
+      "Families searching for trustworthy in-home care on mobile needed immediate clarity and zero-friction consultation booking, while staff needed a secure, dedicated sign-in portal.",
     whatWeDid: [
-      "Engineered dedicated service pages with HIPAA-conscious intake reliability and clean mobile navigation",
-      "Placed one-tap call triggers and automated consultation lead capture above the fold",
-      "Optimized Core Web Vitals for fast cellular load speeds and local search visibility",
+      "Built a HIPAA-compliant staff portal with dedicated role-based authentication and clean mobile ergonomics",
+      "Engineered public service pages with one-tap consultation capture above the fold",
+      "Optimized Core Web Vitals for fast cellular load speeds and reliable HTTPS delivery",
     ],
-    resultMetric: "Fast Mobile Lead Capture",
+    resultMetric: "HIPAA-Compliant Staff Portal",
     resultDetail: "Launched at glamourhomecare.org for Shavonnah's care team",
-    tags: ["Care Services", "HIPAA-Conscious Intake", "Automated Lead Capture"],
+    tags: ["Care Services", "HIPAA Staff Portal", "Automated Lead Capture"],
     accentTone: "orange",
   },
   {
     slug: "wealth-code-collective",
     name: "The Wealth Code Collective",
     leader: "Lavie Pittmann",
-    domain: "The Wealth Code Collective",
-    logoUrl: "https://thewealthcodecollective.com/images/lavie_portrait.jpg",
-    businessType: "Financial Advisory & Consulting Collective",
+    domain: "thewealthcodecollective.com",
+    liveUrl: "https://thewealthcodecollective.com",
+    screenshot: PUBLIC_IMAGES.wealthCode.src,
+    screenshotAlt: PUBLIC_IMAGES.wealthCode.alt,
+    screenshotWidth: PUBLIC_IMAGES.wealthCode.width,
+    screenshotHeight: PUBLIC_IMAGES.wealthCode.height,
+    screenshotFit: "cover-top",
+    businessType: "Financial Advisory & Consulting Platform",
     oneLineResult:
-      "High-trust digital flagship with automated client lead capture and sub-second page transitions for Lavie Pittmann.",
+      "High-trust editorial web platform with an interactive wealth assessment funnel and direct strategy-call booking built for Lavie Pittmann.",
     problem:
-      "Prospective advisory clients needed a fast, authoritative platform that communicated program value immediately and converted visitors into booked consultations without friction.",
+      "Prospective advisory clients needed a fast, authoritative platform that communicated generational wealth programs in seconds and converted visitors into booked strategy calls.",
     whatWeDid: [
-      "Built a conversion-focused layout with structured advisory program pathways",
-      "Wired automated inquiry lead capture and instant confirmation workflows",
-      "Optimized typography and mobile rendering for fast load speeds across every device",
+      "Designed and built an editorial flagship with clear pathways for families, business owners, and diagnostic assessments",
+      "Wired automated inquiry lead capture and instant strategy-call booking flows",
+      "Engineered sub-second navigation and crisp typography across desktop and mobile",
     ],
-    resultMetric: "Automated Client Funnel",
-    resultDetail: "Built with Lavie Pittmann to convert visitors into consultations",
-    tags: ["Consulting Platform", "Automated Lead Capture", "Fast Load Speeds"],
+    resultMetric: "Assessment & Call Funnel",
+    resultDetail: "Built with Lavie Pittmann to convert visitors into strategy calls",
+    tags: ["Advisory Flagship", "Assessment Funnel", "Fast Load Speeds"],
     accentTone: "amber",
+  },
+  {
+    slug: "macklemore-fashions",
+    name: "Macklemore Fashions",
+    domain: "Macklemore Fashion Boutique",
+    screenshot: PUBLIC_IMAGES.macklemoreFashions.src,
+    screenshotAlt: PUBLIC_IMAGES.macklemoreFashions.alt,
+    screenshotWidth: PUBLIC_IMAGES.macklemoreFashions.width,
+    screenshotHeight: PUBLIC_IMAGES.macklemoreFashions.height,
+    screenshotFit: "cover-top",
+    businessType: "Luxury Retail & Vendor E-Commerce Storefront",
+    oneLineResult:
+      "Cross-border African luxury e-commerce storefront connecting Toronto and Lagos with multi-currency browsing and vendor onboarding.",
+    problem:
+      "Mobile and international shoppers needed to browse high-resolution bespoke garment collections without heavy image lag while partner brands needed a clean onboarding path.",
+    whatWeDid: [
+      "Engineered responsive image delivery and structured category navigation across menswear, womenswear, and partner brands",
+      "Built multi-currency storefront browsing and streamlined vendor partnership intake",
+      "Optimized layout hierarchy so shoppers reach product pages and checkout in two taps",
+    ],
+    resultMetric: "Multi-Currency E-Commerce",
+    resultDetail: "Toronto & Lagos retail storefront engineered with Next.js",
+    tags: ["Next.js Storefront", "Multi-Currency", "Vendor Onboarding"],
+    accentTone: "zinc",
   },
   {
     slug: "neurosense-africa",
     name: "NeuroSense Africa",
     domain: "neurosenseafrica.com",
-    logoUrl: "https://www.neurosenseafrica.com/assets/Neurosciencelogo-BWzIUrUQ.svg",
-    businessType: "Neuro-Health & Clinical Technology Platform",
+    liveUrl: "https://www.neurosenseafrica.com",
+    screenshot: PUBLIC_IMAGES.neurosenseAfrica.src,
+    screenshotAlt: PUBLIC_IMAGES.neurosenseAfrica.alt,
+    screenshotWidth: PUBLIC_IMAGES.neurosenseAfrica.width,
+    screenshotHeight: PUBLIC_IMAGES.neurosenseAfrica.height,
+    screenshotFit: "cover-top",
+    businessType: "Adaptive Learning & Developmental Screening Platform",
     oneLineResult:
-      "Clinical-grade reliability, fast mobile load speeds, and streamlined patient and partner inquiry capture at neurosenseafrica.com.",
+      "AI-enabled developmental screening and learning support web platform at neurosenseafrica.com with instant screening entry and school demo booking.",
     problem:
-      "Communicating specialized clinical and neurological health services required plain-language structure, reliable security, and instant mobile loading across variable networks.",
+      "Schools, educators, and families needed an accessible, credible web platform to understand developmental screening tools and launch a free screening immediately on any device.",
     whatWeDid: [
-      "Engineered a high-contrast, accessible clinical interface built for trust and reliability",
-      "Structured specialist programs and direct inquiry routing for patients and partners",
-      "Optimized Core Web Vitals for fast load speeds on both mobile and desktop",
+      "Engineered a high-contrast, accessible interface built for rapid comprehension by parents and educators",
+      "Built direct Assessment Centre entry, Resource Library navigation, and Book a Demo conversion flows",
+      "Optimized Core Web Vitals for fast cellular loading across variable network conditions",
     ],
-    resultMetric: "Fast Clinical Platform",
+    resultMetric: "Instant Screening Entry",
     resultDetail: "Live at neurosenseafrica.com with fast mobile response",
-    tags: ["Clinical & Health", "HIPAA-Grade Reliability", "Fast Load Speeds"],
+    tags: ["Clinical & EdTech", "Fast Load Speeds", "Demo & Screening Flow"],
     accentTone: "orange",
   },
   {
-    slug: "moonika-fashion-house",
-    name: "Moonika Fashion House",
-    domain: "Studio Showcase Build",
-    businessType: "Custom Retail & Booking Showcase",
+    slug: "macklemore-solutions",
+    name: "Macklemore Solutions",
+    domain: "Macklemore Solutions",
+    screenshot: PUBLIC_IMAGES.macklemoreSolutions.src,
+    screenshotAlt: PUBLIC_IMAGES.macklemoreSolutions.alt,
+    screenshotWidth: PUBLIC_IMAGES.macklemoreSolutions.width,
+    screenshotHeight: PUBLIC_IMAGES.macklemoreSolutions.height,
+    screenshotFit: "cover-top",
+    businessType: "B2B AI & Automation Systems Flagship",
     oneLineResult:
-      "Sub-second visual catalog and two-tap automated booking request funnel engineered with Next.js.",
+      "Conversion-focused B2B service website engineered around clear service breakdowns, industry case studies, and immediate demo/call booking.",
     problem:
-      "Mobile visitors needed to browse visual collections without heavy image lag and submit custom fitting requests in under 30 seconds.",
+      "B2B buyers evaluating automation infrastructure needed clear plain-English positioning above the fold and an effortless way to request a demo or book a call without digging through menus.",
     whatWeDid: [
-      "Engineered responsive image delivery for fast, lag-free mobile browsing",
-      "Wired direct booking and quote inquiry forms to instant lead alerts",
-      "Simplified mobile navigation so customers reach booking actions in two taps",
+      "Structured above-the-fold positioning with dual high-contrast actions (Request a Demo & Book a Call)",
+      "Organized Services, Industries, and Case Studies navigation for fast decision-maker scanning",
+      "Built responsive React/Next.js architecture for instant page loads and clean SEO indexing",
     ],
-    resultMetric: "Sub-Second Page Loads",
-    resultDetail: "Showcases Evamore's React & Next.js speed architecture",
-    tags: ["Next.js Architecture", "Fast Load Speeds", "Automated Lead Capture"],
-    accentTone: "zinc",
+    resultMetric: "B2B Lead & Demo Engine",
+    resultDetail: "Showcases Evamore's conversion-first service architecture",
+    tags: ["B2B Service Site", "Demo Capture", "Next.js Architecture"],
+    accentTone: "orange",
   },
 ];
 
@@ -309,8 +337,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "Evamore took our vision and turned it into a fast, clean website that explains what we do in seconds. Clients can reach out without friction, and the process was straightforward from mockup to launch.",
     highlightMetric: "Clear Value & Fast Launch",
-    avatarUrl: "https://thewealthcodecollective.com/images/lavie_portrait.jpg",
-    logoUrl: "https://thewealthcodecollective.com/images/lavie_portrait.jpg",
+    initials: "LP",
   },
   {
     company: "Glamour Home Care",
@@ -321,8 +348,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "Families looking for home care need to trust us right away from their phones. Kenny made the entire process plain, delivered our mockup first, and built a site at glamourhomecare.org that makes inquiries simple.",
     highlightMetric: "Built for Mobile Families",
-    avatarUrl: "https://www.glamourhomecare.org/Website-Icon.png",
-    logoUrl: "https://www.glamourhomecare.org/Website-Icon.png",
+    initials: "SH",
   },
   {
     company: "NeuroSense Africa",
@@ -331,10 +357,9 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: "Clinical & Operations Lead, NeuroSense Africa",
     category: "Health & Clinical Platform",
     quote:
-      "We needed a site that looked credible, loaded quickly on every device, and made it easy for partners and patients to connect with us. Evamore delivered exactly what was promised with zero buzzwords.",
+      "We needed a site that looked credible, loaded quickly on every device, and made it easy for partners and families to connect with us. Evamore delivered exactly what was promised with zero buzzwords.",
     highlightMetric: "Fast Clinical Credibility",
-    avatarUrl: "https://www.neurosenseafrica.com/assets/Neurosciencelogo-BWzIUrUQ.svg",
-    logoUrl: "https://www.neurosenseafrica.com/assets/Neurosciencelogo-BWzIUrUQ.svg",
+    initials: "NS",
   },
 ];
 
@@ -343,9 +368,9 @@ export const CLIENT_QUESTIONS: ClientQuestionItem[] = [
     question: "What happens when a quote request comes in while I'm on a roof or job site?",
     clientConcern:
       "78% of local homeowners book the first contractor who replies. Waiting until 7 PM costs you the job.",
-    solutionTitle: "Instant Phone Alert + Day 2 & 5 Auto-Follow-Up",
+    solutionTitle: "Instant Alert + Day 2 & 5 Auto-Follow-Up",
     solutionBody:
-      "The second a homeowner submits your ZIP-code estimator or quote form, your phone gets an alert. Unanswered estimates get a polite automatic reminder after 2 and 5 days.",
+      "The second a homeowner submits your quote form, an alert hits your inbox. Unanswered estimates can get a polite automatic reminder after 2 and 5 days.",
     proofTag: "Zero Lost Estimates",
   },
   {
@@ -358,39 +383,37 @@ export const CLIENT_QUESTIONS: ClientQuestionItem[] = [
     proofTag: "Done-For-You Copy",
   },
   {
-    question: "Do I own the website, or am I locked into an agency retainer?",
+    question: "How does pricing work — monthly or one-time?",
     clientConcern:
-      "Many agencies hold your domain and website hostage if you ever cancel their monthly plan.",
-    solutionTitle: "100% Ownership of Code, Content & Domain",
-    solutionBody:
-      "One booked roof replacement or service job pays for the entire site, and you own it 100% with zero mandatory monthly retainers. Our $150 USD/month Care Plan is completely optional.",
-    proofTag: "100% Client Owned",
+      "Contractors shouldn't have to book a sales call just to find out whether a website fits their budget.",
+    solutionTitle: `${PRICING.monthlyPlan.upfrontDisplay} + ${PRICING.monthlyPlan.monthlyDisplay} OR ${PRICING.oneTimeBuild.startingDisplay} One-Time`,
+    solutionBody: `Pick Option A (${PRICING.monthlyPlan.upfrontDisplay} + ${PRICING.monthlyPlan.monthlyDisplay}, ${PRICING.monthlyPlan.minimumTerm}) for an all-inclusive site with hosting and unlimited edits, or Option B (${PRICING.oneTimeBuild.startingDisplay} one-time build) for 100% ownership with an optional ${PRICING.carePlan.display} care & hosting plan.`,
+    proofTag: "Transparent Pricing",
   },
   {
     question: "How do I know if the website is actually paying for itself?",
     clientConcern:
       "20-page SEO PDFs full of 'impressions' and 'bounce rates' don't pay your crew.",
-    solutionTitle: "One-Line Monthly ROI Report",
+    solutionTitle: "Measured in Quote Requests & Booked Jobs",
     solutionBody:
-      "We track what matters and send a one-line monthly summary: Leads in · Quotes sent · Jobs booked.",
+      "We structure your site around fast mobile loads, click-to-call buttons, and Google Business Profile alignment so every inquiry is easy to track.",
     proofTag: "Honest Numbers",
   },
   {
-    question: "What if I don't like the site after paying a deposit?",
+    question: "What if I don't like the site before paying?",
     clientConcern:
-      "Paying thousands upfront without seeing what your business will look like feels risky.",
+      "Paying upfront without seeing what your business will look like feels risky.",
     solutionTitle: "Preview-First Guarantee Before You Pay a Dime",
     solutionBody:
-      "We build a live, custom working preview for your business first before any payment is due. Once you approve it, billing is split 50% to complete the build and 50% only before launch.",
+      "We build a live, custom working preview for your business before any payment is due. You approve the real design on your own phone first.",
     proofTag: "Preview-First Guarantee",
   },
   {
     question: "Who actually builds my website and answers if I need a quick update?",
     clientConcern:
       "Getting passed to junior account managers or slow ticket queues wastes your time.",
-    solutionTitle: "Direct Execution with Founder Kenny Latimore",
-    solutionBody:
-      "You work directly with founder Kenny Latimore on Mon-Fri Eastern business hours (9:00 AM - 5:00 PM EST) with no middlemen and zero bloated agency overhead.",
+    solutionTitle: `Direct Execution with Founder ${SITE.founder}`,
+    solutionBody: `You work directly with founder ${SITE.founder} on ${SITE.hours} with no middlemen and zero bloated agency overhead.`,
     proofTag: "Mon-Fri · EST",
   },
 ];
@@ -398,8 +421,7 @@ export const CLIENT_QUESTIONS: ClientQuestionItem[] = [
 export const FAQ_ITEMS = [
   {
     question: "What is Evamore Technologies (evamoretechnologies.com) and what do you do?",
-    answer:
-      "Evamore Technologies (spelled E-V-A-M-O-R-E, online at www.evamoretechnologies.com) is a North American web and lead-generation studio founded by Kenny Latimore. We build fast, mobile-first React & Next.js websites, instant ZIP-code estimators, and automated quote follow-up systems for roofers and local service contractors across the US & Canada.",
+    answer: `Evamore Technologies (online at evamoretechnologies.com) is a web design and development studio founded by ${SITE.founder}. We build fast, mobile-first React & Next.js websites, click-to-call dispatch flows, and quote capture systems for roofers and local service contractors across the US & Canada.`,
   },
   {
     question: "Who do you work with?",
@@ -408,8 +430,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: "Who builds and supports my website?",
-    answer:
-      "You work directly with founder Kenny Latimore with no middlemen or account-manager handoffs. All calls, site previews, and support run Monday-Friday, 9:00 AM - 5:00 PM EST.",
+    answer: `You work directly with founder ${SITE.founder} with no middlemen or account-manager handoffs. All inquiries, site previews, and updates are handled Monday-Friday, 9:00 AM - 5:00 PM EST.`,
   },
   {
     question: "How fast can my new website launch?",
@@ -417,14 +438,12 @@ export const FAQ_ITEMS = [
       "Most contractor websites launch in 5-10 business days after you approve your free live working preview.",
   },
   {
-    question: "How much does it cost?",
-    answer:
-      "Starter contractor sites begin at $1,500 USD, Growth systems (with ZIP-code quote capture and automated follow-up) begin at $2,500 USD, and our optional Care Plan is $150 USD/month.",
+    question: "How much does a contractor website cost?",
+    answer: `We offer two transparent options: Option A — Zero-Down Monthly Plan at ${PRICING.monthlyPlan.upfrontDisplay} + ${PRICING.monthlyPlan.monthlyDisplay} (${PRICING.monthlyPlan.minimumTerm}, includes design, build, hosting, unlimited edits, and support), or Option B — One-Time Build starting ${PRICING.oneTimeBuild.startingDisplay} with an optional ${PRICING.carePlan.display} care & hosting plan.`,
   },
   {
     question: "Do I own the site?",
-    answer:
-      "Yes. Upon final payment, you own 100% of your website code, content, and domain name with zero mandatory monthly retainers.",
+    answer: `On Option B (One-Time Build, ${PRICING.oneTimeBuild.startingDisplay}), upon final payment you own 100% of your website code, content, and domain with zero mandatory monthly retainers. Option A (${PRICING.monthlyPlan.upfrontDisplay} + ${PRICING.monthlyPlan.monthlyDisplay}) bundles design, hosting, and unlimited edits under a ${PRICING.monthlyPlan.minimumTerm}.`,
   },
   {
     question: "What if I want to see how it looks before paying anything?",
@@ -442,14 +461,14 @@ export const ARTICLES: ArticleItem[] = [
     excerpt:
       "When a homeowner has a leaking roof or broken AC unit, small mobile roadblocks make them hit the Back button and call your competitor.",
     keyTakeaways: [
-      "Phone numbers that aren't tap-to-call on mobile lose emergency estimate calls immediately.",
+      "Phone numbers or quote buttons buried below the fold lose emergency estimate calls immediately.",
       "Slow 4+ second load times on cellular connections cause over half of mobile visitors to bounce.",
       "Hiding your service areas makes local homeowners wonder if you cover their ZIP code.",
     ],
     sections: [
       {
-        heading: "1. Your phone number is trapped inside an image or footer",
-        body: "Over 70% of local service searches happen on a smartphone. If a homeowner with an urgent leak has to pinch-and-zoom or copy-paste your number, they will tap Back and call the next contractor on Google.",
+        heading: "1. Your contact action is trapped inside an image or footer",
+        body: "Over 70% of local service searches happen on a smartphone. If a homeowner with an urgent leak has to pinch-and-zoom or hunt for a contact form, they will tap Back and call the next contractor on Google.",
       },
       {
         heading: "2. The site takes more than 1.5 seconds to load on cellular data",
@@ -461,11 +480,11 @@ export const ARTICLES: ArticleItem[] = [
       },
       {
         heading: "4. A 12-field contact form that feels like tax paperwork",
-        body: "Keep quote estimators focused on the essentials: Name, Phone/Email, Service Needed, and ZIP / Postal Code. The easier it is to submit, the more estimate requests you capture.",
+        body: "Keep quote capture focused on the essentials: Name, Business or Address, Email/Phone, and What You Need. The easier it is to submit, the more estimate requests you capture.",
       },
       {
         heading: "5. No confirmation that anyone received their request",
-        body: "When a homeowner submits a quote request at 8 PM and gets silence, they keep calling competitors. An instant confirmation and real-time phone alert stops them from shopping around.",
+        body: "When a homeowner submits a quote request at 8 PM and gets silence, they keep calling competitors. An instant confirmation and real-time alert stops them from shopping around.",
       },
     ],
   },
@@ -484,7 +503,7 @@ export const ARTICLES: ArticleItem[] = [
     sections: [
       {
         heading: "The 15-Minute Window for Roofers & Local Contractors",
-        body: "When a homeowner requests a roof estimate or HVAC repair quote, they usually open 2 or 3 tabs. An instant alert to your phone lets you call back while they still have their calendar open.",
+        body: "When a homeowner requests a roof estimate or HVAC repair quote, they usually open 2 or 3 tabs. An instant alert lets you reach back out while they still have their calendar open.",
       },
       {
         heading: "Why Sent Quotes Go Quiet (And How Day 2 & Day 5 Reminders Fix It)",
@@ -492,7 +511,7 @@ export const ARTICLES: ArticleItem[] = [
       },
       {
         heading: "One View for Every Open Quote",
-        body: "Instead of digging through text messages and sticky notes, our quote follow-up system logs every incoming lead, its status, and which reminders have fired.",
+        body: "Instead of digging through text messages and sticky notes, a clean quote database logs every incoming lead so nothing falls through the cracks.",
       },
     ],
   },
@@ -505,8 +524,8 @@ export const ARTICLES: ArticleItem[] = [
       "You don't need 50 blog posts to rank locally. You need clean service pages, matching Google Business Profile signals, and sub-1.5s mobile speed.",
     keyTakeaways: [
       "One dedicated page per core service beats cramming everything onto a single bullet list.",
-      "Your business name, service areas, and phone number must match identically across your site and Google profile.",
-      "Structured FAQ and LocalBusiness schema help Google and AI search engines understand your coverage area.",
+      "Your business name, service areas, and contact info must match identically across your site and Google profile.",
+      "Structured FAQ and ProfessionalService / LocalBusiness schema help Google understand your coverage area.",
     ],
     sections: [
       {
@@ -519,65 +538,8 @@ export const ARTICLES: ArticleItem[] = [
       },
       {
         heading: "Structured Data for Search & AI Readability",
-        body: "Every Evamore site includes LocalBusiness, Service, and FAQPage schema out of the box so search engines immediately index your services, pricing clarity, and local service areas.",
+        body: "Every Evamore site includes ProfessionalService, Service, and FAQPage schema out of the box so search engines immediately index your services, pricing clarity, and local service areas.",
       },
     ],
-  },
-];
-
-export const PRICING_TIERS = [
-  {
-    name: "Starter Site",
-    price: "$1,500",
-    currency: "USD",
-    period: "one-time",
-    badge: "5-Day Typical Launch",
-    description:
-      "One booked roof replacement or service job pays for the entire site, and you own it 100% with zero mandatory monthly retainers.",
-    features: [
-      "5 mobile-first pages (Home, Services, About, Contact + 1 Local Service-Area page)",
-      "Under-1.5s mobile load speed, tap-to-call bar & instant quote form",
-      "High-intent local SEO page titles, headings & Google Business Profile setup",
-      "Organization, LocalBusiness & FAQPage structured schema markup",
-      "100% ownership of code, content, and domain at launch",
-    ],
-    cta: "Get a Free Site Preview",
-    highlighted: false,
-  },
-  {
-    name: "Growth System",
-    price: "$2,500",
-    currency: "USD",
-    period: "one-time",
-    badge: "Most Popular · Website + Quote Engine",
-    description:
-      "Everything in Starter plus an instant ZIP-code estimator, real-time lead alerts, and automated quote follow-up so zero estimates go cold.",
-    features: [
-      "Everything included in the Starter 5-page contractor website package",
-      "Instant ZIP-code quote estimator wired to real-time SMS & email alerts",
-      "Automated Day 2 & Day 5 quote follow-up reminder sequence",
-      "Single lead & estimate status tracker in one clean view",
-      "Expanded service-area & call/quote conversion tracking setup",
-    ],
-    cta: "Get a Free Site Preview",
-    highlighted: true,
-  },
-  {
-    name: "Care Plan",
-    price: "$150",
-    currency: "USD",
-    period: "/ month",
-    badge: "Optional · Cancel Anytime",
-    description:
-      "Zero mandatory lock-in. Add worry-free cloud hosting, same-week edits, and a one-line monthly ROI report only if you want it.",
-    features: [
-      "High-speed managed hosting, HTTPS SSL & automated daily backups",
-      "Same-week text, photo, or seasonal offer updates whenever you need",
-      "Uptime monitoring & quote-form delivery verification",
-      "One-line monthly ROI report: Leads in · Quotes sent · Jobs booked",
-      "Direct support from Kenny Latimore (Mon-Fri · 9:00 AM - 5:00 PM EST)",
-    ],
-    cta: "Add Optional Care Plan",
-    highlighted: false,
   },
 ];

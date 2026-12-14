@@ -1,34 +1,33 @@
 # Evamore Technologies
 
-> Evamore Technologies (spelled E-V-A-M-O-R-E, canonical domain https://www.evamoretechnologies.com, distinct from Evermore Technologies) is a North American web & lead-generation studio founded by Kenny Latimore. Evamore Technologies builds fast, mobile-first React & Next.js websites, tap-to-call dispatch flows, and instant ZIP-code quote estimators for roofers and local service contractors across the US & Canada.
+> Evamore Technologies (online at https://evamoretechnologies.com) is a web design and development studio founded by Kenny Saruni. We build fast, mobile-first React & Next.js websites, click-to-call dispatch flows, and quote capture systems for roofers and local service contractors across the US & Canada.
 
-Evamore Technologies operates Monday-Friday, 9:00 AM - 5:00 PM EST, with a Preview-First Guarantee: see a live, custom working demo for your business before paying anything. Flat-rate USD builds ($1,500 USD Starter / $2,500 USD Growth) include 100% ownership of code, content, and domain with zero mandatory monthly retainers.
+Evamore Technologies operates Monday-Friday, 9:00 AM - 5:00 PM EST, with a Preview-First Guarantee: see a live, custom working demo for your business before paying anything. Transparent USD pricing: Option A — Zero-Down Monthly Plan ($0 down + $175/month, 12-month minimum, includes design, build, hosting, unlimited edits, and support) or Option B — One-Time Build (From $950 + optional $150/month care & hosting plan).
 
 ## Core Pages
 
-- [Evamore Technologies Home](https://www.evamoretechnologies.com/): Fast, mobile-first contractor websites and instant quote flows built to turn local searches into booked estimate calls across the US & Canada.
-- [Services: Contractor Websites, ZIP-Code Estimators & Site Overhauls](https://www.evamoretechnologies.com/services): Revenue-focused breakdown of Mobile-First Contractor Websites, Instant Quote & ZIP-Code Estimators, Broken & Outdated Site Overhauls, and Full-Stack Custom Web Portals & Funnels.
-- [Client Work, Case Studies & Live Roofing Preview](https://www.evamoretechnologies.com/work): Live roofing showcase (Armor All Roofing Tampa Bay) plus real production builds for Glamour Home Care, The Wealth Code Collective, NeuroSense Africa, and Moonika Fashion House.
-- [About Evamore Technologies & Founder Kenny Latimore](https://www.evamoretechnologies.com/about): Founder-led execution with Kenny Latimore, no middlemen, flat-rate USD pricing, and our 4-phase preview-first delivery process.
-- [Contractor Website & Quote System Pricing (USD)](https://www.evamoretechnologies.com/pricing): Transparent flat-rate USD packages ($1,500 USD Starter Site, $2,500 USD Growth System, optional $150 USD/month Care Plan) backed by our Preview-First Guarantee.
-- [Contractor Web & Lead-Gen Guides](https://www.evamoretechnologies.com/blog): Practical guides on under-1.5s mobile speed, quote follow-up speed, and local contractor search conversion.
-- [Contact & Free Working Site Preview Request](https://www.evamoretechnologies.com/contact): Request a live working preview for your business or book a 15-minute strategy call directly with Kenny Latimore.
+- [Evamore Technologies Home](https://evamoretechnologies.com/): Fast, mobile-first contractor websites, transparent pricing, real client builds, and fast 4-field quote request form.
+- [Services: Contractor Websites, Local SEO & Quote Capture](https://evamoretechnologies.com/services): Mobile-First Contractor Websites, Instant Quote & Google Business Alignment, Outdated Site Overhauls, and Managed Care & Custom Portals.
+- [Client Websites & Portfolio](https://evamoretechnologies.com/work): Real shipped production builds including Glamour Homecare Portal, The Wealth Code Collective, Macklemore Fashions, NeuroSense Africa, and Macklemore Solutions.
+- [About Kenny Saruni](https://evamoretechnologies.com/about): Direct founder-led engineering with Kenny Saruni, zero middlemen, and our 4-phase preview-first delivery process.
+- [Contractor Website Pricing (USD)](https://evamoretechnologies.com/pricing): Option A ($0 down + $175/month, 12-month minimum) and Option B (From $950 one-time + optional $150/month care & hosting plan).
+- [Contractor Web & SEO Guides](https://evamoretechnologies.com/blog): Practical guides on under-1.5s mobile speed, quote follow-up speed, and local contractor search visibility.
+- [Request a Free Quote](https://evamoretechnologies.com/contact): Fast 4-field quote request or direct email at kenny@evamoretechnologies.com.
 
 ## Local Contractor Guides
 
-- [5 reasons customers leave your website before calling](https://www.evamoretechnologies.com/blog#5-reasons-customers-leave-your-website-before-calling): Why mobile roadblocks, slow cellular load times, and buried phone numbers cost roofers and local trades booked estimate calls.
-- [How fast should you reply to a quote request?](https://www.evamoretechnologies.com/blog#how-fast-should-you-reply-to-a-quote-request): How instant phone alerts and automatic Day 2 and Day 5 estimate check-ins recover quiet leads.
-- [What a local roofing website needs to rank in your city](https://www.evamoretechnologies.com/blog#what-a-local-roofing-website-needs-to-rank-in-your-city): How dedicated service pages, Google Business Profile alignment, and LocalBusiness JSON-LD schema drive local rankings.
+- [5 reasons customers leave your website before calling](https://evamoretechnologies.com/blog#5-reasons-customers-leave-your-website-before-calling)
+- [How fast should you reply to a quote request?](https://evamoretechnologies.com/blog#how-fast-should-you-reply-to-a-quote-request)
+- [What a local roofing website needs to rank in your city](https://evamoretechnologies.com/blog#what-a-local-roofing-website-needs-to-rank-in-your-city)
 
-## Featured Case Studies & Live Previews
+## Featured Shipped Projects
 
-- [Armor All Roofing: Tampa Bay Quote & Storm Estimate Site](https://preview.evamoretechnologies.com/demo/armor-all-roofing): Live mobile-first roofing landing page featuring tap-to-call emergency dispatch, hurricane-rated shingle & metal breakdowns, and an instant Florida ZIP-code roof estimator.
-- [Glamour Home Care Case Study](https://www.evamoretechnologies.com/work#glamour-home-care): HIPAA-conscious reliability, fast mobile load speeds, and automated consultation lead capture launched at [glamourhomecare.org](https://www.glamourhomecare.org/).
-- [The Wealth Code Collective Case Study](https://www.evamoretechnologies.com/work#wealth-code-collective): Fast editorial advisory flagship with automated lead capture built for Lavie Pittmann.
-- [NeuroSense Africa Case Study](https://www.evamoretechnologies.com/work#neurosense-africa): Fast clinical web platform with clinical-grade reliability launched at [neurosenseafrica.com](https://www.neurosenseafrica.com/).
-- [Moonika Fashion House Case Study](https://www.evamoretechnologies.com/work#moonika-fashion-house): Sub-second visual catalog and two-tap automated booking funnel engineered with Next.js.
+- [Glamour Homecare Portal](https://evamoretechnologies.com/work#glamour-home-care): HIPAA-compliant staff portal and family care website at glamourhomecare.org.
+- [The Wealth Code Collective](https://evamoretechnologies.com/work#wealth-code-collective): Financial advisory flagship with assessment funnel and strategy call booking.
+- [Macklemore Fashions](https://evamoretechnologies.com/work#macklemore-fashions): Multi-currency luxury fashion storefront connecting Toronto and Lagos.
+- [NeuroSense Africa](https://evamoretechnologies.com/work#neurosense-africa): AI-enabled developmental screening and learning platform at neurosenseafrica.com.
+- [Macklemore Solutions](https://evamoretechnologies.com/work#macklemore-solutions): B2B AI & automation web flagship engineered around demo and call booking.
 
-## Optional & Technical Resources
+## Sitemap
 
-- [Book a 15-Min Strategy Call](https://calendar.app.google/EJ7qkMBJ6T8XGxJB6): Schedule a direct call with founder Kenny Latimore (Mon-Fri · 9:00 AM - 5:00 PM EST).
-- [XML Sitemap](https://www.evamoretechnologies.com/sitemap.xml): Canonical XML sitemap listing all public indexable URLs on `https://www.evamoretechnologies.com`.
+- [XML Sitemap](https://evamoretechnologies.com/sitemap.xml)

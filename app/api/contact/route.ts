@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import { getPrisma } from "@/lib/db";
 import { sendContactEmail } from "@/lib/email";
+import { SITE } from "@/src/config/site";
 
 interface ContactRequestBody {
   name?: string;
   business?: string;
+  contact?: string;
   email?: string;
   phone?: string;
   website?: string;
@@ -13,34 +15,61 @@ interface ContactRequestBody {
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const PHONE_INQUIRY_PLACEHOLDER_EMAIL =
+  "phone-inquiry@evamoretechnologies.com";
 
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as ContactRequestBody;
     const name = body.name?.trim() ?? "";
     const business = body.business?.trim() ?? "";
-    const email = body.email?.trim() ?? "";
-    const phone = body.phone?.trim() || null;
+    const combinedContact = body.contact?.trim() ?? "";
+    const rawEmail = body.email?.trim() ?? "";
+    const rawPhone = body.phone?.trim() || null;
     const website = body.website?.trim() || null;
     const plan = body.plan?.trim() || null;
     const message = body.message?.trim() ?? "";
 
-    if (!name || !business || !email || !message) {
+    let resolvedEmail = "";
+    let resolvedPhone: string | null = rawPhone;
+
+    if (combinedContact) {
+      if (EMAIL_REGEX.test(combinedContact)) {
+        resolvedEmail = combinedContact;
+      } else {
+        const digitsOnly = combinedContact.replace(/\D/g, "");
+        if (digitsOnly.length < 7) {
+          return NextResponse.json(
+            {
+              ok: false,
+              error:
+                "Please enter a valid email address or phone number (at least 7 digits).",
+            },
+            { status: 400 }
+          );
+        }
+        resolvedPhone = combinedContact;
+        resolvedEmail = PHONE_INQUIRY_PLACEHOLDER_EMAIL;
+      }
+    } else {
+      if (!EMAIL_REGEX.test(rawEmail)) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: "Please enter a valid email address.",
+          },
+          { status: 400 }
+        );
+      }
+      resolvedEmail = rawEmail;
+    }
+
+    if (!name || !business || !resolvedEmail || !message) {
       return NextResponse.json(
         {
           ok: false,
           error:
-            "Please complete all required fields: name, business name, email, and project details.",
-        },
-        { status: 400 }
-      );
-    }
-
-    if (!EMAIL_REGEX.test(email)) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: "Please enter a valid email address.",
+            "Please complete all required fields: name, business name, email or phone, and what you need.",
         },
         { status: 400 }
       );
@@ -54,8 +83,8 @@ export async function POST(request: Request) {
         data: {
           name,
           businessName: business,
-          email,
-          phone,
+          email: resolvedEmail,
+          phone: resolvedPhone,
           website,
           message: storedMessage,
         },
@@ -68,8 +97,8 @@ export async function POST(request: Request) {
     const emailResult = await sendContactEmail({
       name,
       business,
-      email,
-      phone,
+      email: resolvedEmail,
+      phone: resolvedPhone,
       website,
       plan,
       message,
@@ -87,8 +116,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        error:
-          "We could not send your request automatically right now. Please email kenny@evamoretechnologies.com directly.",
+        error: `We could not send your request automatically right now. Please email ${SITE.email} directly.`,
       },
       { status: 500 }
     );

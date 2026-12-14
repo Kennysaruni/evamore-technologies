@@ -1,3 +1,5 @@
+import { SITE } from "@/src/config/site";
+
 export interface ContactEmailPayload {
   name: string;
   business: string;
@@ -8,9 +10,10 @@ export interface ContactEmailPayload {
   message: string;
 }
 
-const DESTINATION_EMAIL = "kenny@evamoretechnologies.com";
+const DESTINATION_EMAIL = SITE.email;
 const DEFAULT_APEX_FROM =
   "Evamore Technologies <noreply@evamoretechnologies.com>";
+const PHONE_PLACEHOLDER_EMAIL = "phone-inquiry@evamoretechnologies.com";
 
 interface ResendDomainRecord {
   name?: string;
@@ -31,13 +34,18 @@ async function postToResend(
   from: string,
   payload: ContactEmailPayload
 ): Promise<Response> {
+  const hasRealVisitorEmail =
+    Boolean(payload.email) && payload.email !== PHONE_PLACEHOLDER_EMAIL;
+
   const safeName = escapeHtml(payload.name);
   const safeBusiness = escapeHtml(payload.business);
-  const safeEmail = escapeHtml(payload.email);
+  const safeEmail = hasRealVisitorEmail
+    ? escapeHtml(payload.email)
+    : "Not provided (phone inquiry)";
   const safePhone = escapeHtml(payload.phone || "Not provided");
   const safeWebsite = escapeHtml(payload.website || "Not provided");
   const safePlan = escapeHtml(
-    payload.plan || "Free Live Site Preview (Not sure yet)"
+    payload.plan || "Free Quote / Live Site Preview"
   );
   const safeMessage = escapeHtml(payload.message).replace(/\r?\n/g, "<br />");
 
@@ -46,32 +54,46 @@ async function postToResend(
     "========================================",
     `Name: ${payload.name}`,
     `Business Name: ${payload.business}`,
-    `Email: ${payload.email}`,
+    hasRealVisitorEmail
+      ? `Email: ${payload.email}`
+      : `Phone / Direct Contact: ${payload.phone || "Not provided"}`,
     `Phone: ${payload.phone || "Not provided"}`,
     `Website URL: ${payload.website || "Not provided"}`,
-    `Selected Plan / Service: ${payload.plan || "Free Live Site Preview (Not sure yet)"}`,
+    `Selected Plan / Service: ${payload.plan || "Free Quote / Live Site Preview"}`,
     "",
-    "Project Details:",
+    "What They Need:",
     payload.message,
   ].join("\n");
 
   const htmlBody = `
     <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #121214; max-width: 600px;">
-      <h2 style="margin: 0 0 16px; color: #FF6B00;">New Website &amp; Lead Inquiry</h2>
+      <h2 style="margin: 0 0 16px; color: #FF6B00;">New Website &amp; Quote Inquiry</h2>
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
         <tr><td style="padding: 6px 0; font-weight: 600; width: 170px;">Name:</td><td>${safeName}</td></tr>
         <tr><td style="padding: 6px 0; font-weight: 600;">Business Name:</td><td>${safeBusiness}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: 600;">Email:</td><td><a href="mailto:${safeEmail}">${safeEmail}</a></td></tr>
-        <tr><td style="padding: 6px 0; font-weight: 600;">Phone:</td><td>${safePhone}</td></tr>
+        <tr><td style="padding: 6px 0; font-weight: 600;">${hasRealVisitorEmail ? "Email:" : "Phone / Contact:"}</td><td>${hasRealVisitorEmail ? `<a href="mailto:${safeEmail}">${safeEmail}</a>` : safePhone}</td></tr>
+        ${hasRealVisitorEmail ? `<tr><td style="padding: 6px 0; font-weight: 600;">Phone:</td><td>${safePhone}</td></tr>` : ""}
         <tr><td style="padding: 6px 0; font-weight: 600;">Current Website:</td><td>${safeWebsite}</td></tr>
         <tr><td style="padding: 6px 0; font-weight: 600;">Selected Plan/Service:</td><td>${safePlan}</td></tr>
       </table>
       <div style="padding: 14px 16px; background: #FDF3EE; border-radius: 12px; border: 1px solid #E4E4E7;">
-        <p style="margin: 0 0 6px; font-weight: 600;">Project Details:</p>
+        <p style="margin: 0 0 6px; font-weight: 600;">What They Need:</p>
         <p style="margin: 0;">${safeMessage}</p>
       </div>
     </div>
   `;
+
+  const requestBody: Record<string, unknown> = {
+    from,
+    to: [DESTINATION_EMAIL],
+    subject: `New Quote Request: ${payload.business} (${payload.name})`,
+    html: htmlBody,
+    text: textBody,
+  };
+
+  if (hasRealVisitorEmail) {
+    requestBody.reply_to = payload.email;
+  }
 
   return fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -79,14 +101,7 @@ async function postToResend(
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      from,
-      to: [DESTINATION_EMAIL],
-      reply_to: payload.email,
-      subject: `New Site Preview Request: ${payload.business} (${payload.name})`,
-      html: htmlBody,
-      text: textBody,
-    }),
+    body: JSON.stringify(requestBody),
   });
 }
 

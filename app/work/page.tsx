@@ -1,34 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CLIENT_PROJECTS, TESTIMONIALS } from "@/lib/site-data";
-import {
-  OmotiveEyebrow,
-  InvertedFillet,
-  AnimatedUnderline,
-} from "@/components/HomeInteractive";
+import { SITE } from "@/src/config/site";
+import { AnimatedUnderline } from "@/components/HomeInteractive";
 import { CircledArrow } from "@/components/Navbar";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
-  title: "Contractor Website Builds, Case Studies & Live Roofing Preview",
+  title: "Client Websites & Portfolio — Real Shipped Projects",
   description:
-    "Explore real production builds and live roofing demos engineered by Evamore Technologies, featuring fast mobile load speeds, HIPAA-conscious reliability, and automated lead capture for US & Canadian businesses.",
+    "Explore real production websites and client portals built by Evamore Technologies, including Glamour Homecare Portal, The Wealth Code Collective, Macklemore Fashions, NeuroSense Africa, and Macklemore Solutions.",
   alternates: {
-    canonical: "https://www.evamoretechnologies.com/work",
+    canonical: `${SITE.url}/work`,
   },
-};
-
-const PROJECT_PHOTOS: Record<string, string> = {
-  "armor-all-roofing":
-    "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=680&q=75",
-  "glamour-home-care":
-    "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=680&q=75",
-  "wealth-code-collective":
-    "https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=680&q=75",
-  "neurosense-africa":
-    "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=680&q=75",
-  "moonika-fashion-house":
-    "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=680&q=75",
 };
 
 const CASE_STUDY_DEEP_DIVES: Record<
@@ -40,84 +24,83 @@ const CASE_STUDY_DEEP_DIVES: Record<
     outcomeNarrative: string;
   }
 > = {
-  "armor-all-roofing": {
-    problemNarrative:
-      "Homeowners across Tampa Bay searching for emergency storm repair or full roof replacement on mobile abandon slow contractor sites with buried phone numbers and generic contact forms.",
-    solutionNarrative:
-      "Mobile-first contractor landing page featuring tap-to-call emergency dispatch, hurricane-rated shingle & metal service breakdowns, and an instant Florida ZIP-code roof estimator.",
-    techStack: [
-      "Next.js App Router",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS",
-      "Florida ZIP-Code Estimator",
-      "Tap-to-Call Dispatch",
-    ],
-    outcomeNarrative:
-      "Interactive live preview demonstrating under-1.5s mobile load speed, storm-restoration trust signals, and 24/7 automated quote capture at preview.evamoretechnologies.com/demo/armor-all-roofing.",
-  },
   "glamour-home-care": {
     problemNarrative:
-      "Families searching for in-home patient care on mobile needed immediate clarity on care programs, dependable HTTPS reliability, and a frictionless way to request a consultation.",
+      "Families searching for in-home patient care on mobile needed immediate clarity on care programs, while Shavonnah's team needed a secure, HIPAA-compliant staff portal for daily operations.",
     solutionNarrative:
-      "Working directly with Shavonnah from a live preview, we built an accessible, mobile-first care portal with scannable service pages, one-tap call actions, and HIPAA-conscious automated consultation lead capture.",
+      "Working directly with Shavonnah from a live preview, we built both the public care site and a dedicated HIPAA-compliant staff portal with clean authentication and mobile-first intake.",
     techStack: [
       "Next.js App Router",
       "React 19",
       "TypeScript",
       "Tailwind CSS",
-      "HIPAA-Conscious Intake",
+      "HIPAA-Compliant Portal",
       "Automated Lead Capture",
     ],
     outcomeNarrative:
-      "Live at glamourhomecare.org with fast mobile load speeds, HIPAA-conscious reliability, and streamlined automated consultation capture routed directly to the care team.",
+      "Live at glamourhomecare.org with fast mobile load speeds, HIPAA-compliant staff sign-in, and streamlined family consultation capture.",
   },
   "wealth-code-collective": {
     problemNarrative:
-      "Prospective financial advisory clients needed to understand Lavie Pittmann's programs within seconds and book consultations without wading through slow corporate templates.",
+      "Prospective financial advisory clients needed to understand Lavie Pittmann's generational wealth programs within seconds and book consultations without wading through slow corporate templates.",
     solutionNarrative:
-      "We engineered a fast, conversion-focused editorial platform with clear program tiers and an automated onboarding and consultation lead-capture funnel.",
+      "We engineered a fast, conversion-focused editorial platform with an interactive wealth assessment pathway and direct strategy-call scheduling.",
     techStack: [
       "Next.js",
       "React",
       "TypeScript",
       "Tailwind CSS",
-      "Automated Lead Capture",
+      "Wealth Assessment Funnel",
       "Sub-Second Navigation",
     ],
     outcomeNarrative:
-      "Launched an authoritative digital flagship for Lavie Pittmann with fast load speeds and automated lead capture that converts visitors into booked advisory consultations.",
+      "Launched an authoritative digital flagship for Lavie Pittmann that guides visitors directly into assessments and booked strategy calls.",
   },
-  "neurosense-africa": {
+  "macklemore-fashions": {
     problemNarrative:
-      "Communicating specialized clinical and neurological health technology required HIPAA-grade reliability, plain-language clarity, and fast mobile loading across variable cellular connections.",
+      "Cross-border luxury shoppers browsing between Toronto and Lagos abandon visual-heavy storefronts when product pages lag on mobile networks or hide partner/vendor paths.",
     solutionNarrative:
-      "We built a lightweight, high-contrast clinical web platform optimized around Core Web Vitals, clean specialist program pathways, and automated patient and partner inquiry routing.",
-    techStack: [
-      "React & Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Core Web Vitals Speed",
-      "Clinical Reliability",
-      "Technical SEO Schema",
-    ],
-    outcomeNarrative:
-      "Live at neurosenseafrica.com with fast load speeds across every device, clinical-grade reliability, and frictionless inquiry capture for patients and medical partners.",
-  },
-  "moonika-fashion-house": {
-    problemNarrative:
-      "Visual-heavy service and retail showcases often suffer from 6+ second mobile load times that kill inquiries before visitors even reach the booking button.",
-    solutionNarrative:
-      "We engineered a fast responsive image pipeline paired with a persistent two-tap booking trigger and automated fitting/quote lead capture.",
+      "We built a responsive e-commerce storefront with structured collection navigation, multi-currency display, and dedicated partner brand onboarding.",
     techStack: [
       "Next.js App Router",
       "React 19",
       "Responsive Image Pipeline",
       "Tailwind CSS",
-      "Automated Booking Funnel",
+      "Multi-Currency Catalog",
     ],
     outcomeNarrative:
-      "Delivers sub-second visual browsing and automated two-tap inquiry capture, proving heavy galleries never need to slow down mobile conversions.",
+      "Delivers fast visual browsing across menswear, womenswear, and partner collections with two-tap access to product and vendor inquiries.",
+  },
+  "neurosense-africa": {
+    problemNarrative:
+      "Schools, educators, and families needed an accessible, credible web platform to understand AI-enabled developmental screening and start a free screening immediately on any device.",
+    solutionNarrative:
+      "We built a lightweight, high-contrast web platform with dedicated Assessment Centre and Resource Library navigation plus one-tap Book a Demo actions.",
+    techStack: [
+      "React & Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Core Web Vitals Speed",
+      "Accessible UI",
+      "Technical SEO Schema",
+    ],
+    outcomeNarrative:
+      "Live at neurosenseafrica.com with fast load speeds across every device and frictionless entry into developmental screening and school demos.",
+  },
+  "macklemore-solutions": {
+    problemNarrative:
+      "B2B decision-makers evaluating AI and automation infrastructure leave generic agency sites when services, industries, and demo actions aren't clear above the fold.",
+    solutionNarrative:
+      "We designed and built a clean B2B flagship with scannable Services and Case Studies pathways paired with persistent Request a Demo and Book a Call triggers.",
+    techStack: [
+      "Next.js App Router",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "B2B Demo Funnel",
+    ],
+    outcomeNarrative:
+      "Establishes immediate credibility above the fold and routes qualified B2B prospects straight into demo and consultation bookings.",
   },
 };
 
@@ -142,7 +125,7 @@ export default function WorkPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(workStructuredData),
+          __html: JSON.stringify(workStructuredData).replace(/</g, "\\u003c"),
         }}
       />
 
@@ -155,12 +138,10 @@ export default function WorkPage() {
 
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
           <ScrollReveal variant="left">
-            <OmotiveEyebrow
-              first="Selected"
-              second="Case Studies"
-              icon="briefcase"
-            />
-            <h1 className="om-h1 mt-6 text-[44px] text-[var(--text-primary)] sm:text-[54px] lg:text-[60px]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">
+              Real Shipped Projects
+            </p>
+            <h1 className="om-h1 mt-3 text-[42px] text-[var(--text-primary)] sm:text-[54px] lg:text-[60px]">
               Take A Look At{" "}
               <span className="relative inline-block">
                 Our Work.
@@ -169,19 +150,19 @@ export default function WorkPage() {
             </h1>
           </ScrollReveal>
 
-          <ScrollReveal variant="right" delay={120} className="max-w-[390px]">
+          <ScrollReveal variant="right" delay={120} className="max-w-[400px]">
             <p className="text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
-              Real production builds and interactive contractor previews. Every
-              site is engineered for under-1.5s mobile load speeds, reliable
-              lead capture, and booked estimate calls.
+              Real production websites, client portals, and storefronts shipped
+              by {SITE.founder}. Every build is engineered for under-1.5s mobile
+              load speeds and effortless lead capture.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link href="/contact" className="om-btn-primary">
-                <span>Get a Free Site Preview</span>
+                <span>Request a Quote</span>
                 <CircledArrow className="h-4 w-4" />
               </Link>
-              <Link href="/services" className="om-btn-soft">
-                <span>Explore Services</span>
+              <Link href="/pricing" className="om-btn-soft">
+                <span>See Pricing</span>
                 <CircledArrow className="h-4 w-4" />
               </Link>
             </div>
@@ -189,13 +170,10 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* 2. CASE STUDIES SHOWCASE (Problem, Solution, Tech Stack, Outcome) */}
+      {/* 2. REAL CASE STUDIES SHOWCASE */}
       <section className="bg-[var(--bg-peach)] py-20 sm:py-24">
         <div className="mx-auto max-w-[1180px] px-4 space-y-12 sm:px-6 lg:px-8">
           {CLIENT_PROJECTS.map((project, idx) => {
-            const photoUrl =
-              PROJECT_PHOTOS[project.slug] ||
-              PROJECT_PHOTOS["glamour-home-care"];
             const isEven = idx % 2 === 0;
             const deepDive = CASE_STUDY_DEEP_DIVES[project.slug];
 
@@ -209,65 +187,49 @@ export default function WorkPage() {
                   className="om-floating-card group rounded-[30px] p-6 sm:p-10"
                 >
                   <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-                    {/* Visual & Tech Stack Column */}
+                    {/* Screenshot & Outcome Column */}
                     <div
-                      className={`lg:col-span-5 ${isEven ? "lg:order-1" : "lg:order-2"
-                        } space-y-5`}
+                      className={`lg:col-span-5 ${
+                        isEven ? "lg:order-1" : "lg:order-2"
+                      } space-y-5`}
                     >
-                      <div className="relative h-[265px] sm:h-[310px] w-full">
-                        <div className="h-full w-full overflow-hidden rounded-[24px]">
-                          <img
-                            src={photoUrl}
-                            alt={`${project.name} desktop and mobile website showcase`}
-                            width={460}
-                            height={310}
-                            loading={idx === 0 ? "eager" : "lazy"}
-                            decoding="async"
-                            className="om-lens-img h-full w-full object-cover"
-                          />
-                        </div>
-
-                        <div className="absolute -bottom-[1px] -right-[1px] z-10 rounded-tl-[20px] bg-[var(--glass-surface)] pl-3.5 pt-2.5 pb-0.5 pr-0.5">
-                          <InvertedFillet
-                            position="bottom-right"
-                            size={18}
-                            className="absolute bottom-0 -left-[17px]"
-                          />
-                          <InvertedFillet
-                            position="bottom-right"
-                            size={18}
-                            className="absolute -top-[17px] right-0"
-                          />
-                          <span className="inline-block rounded-full border border-[var(--divider-line)] bg-[var(--bg-canvas)] px-4 py-1.5 text-xs font-medium text-[var(--text-primary)]">
-                            {project.domain}
-                          </span>
-                        </div>
+                      <div
+                        className={`relative aspect-[16/9] w-full overflow-hidden rounded-[22px] border border-[var(--divider-line)] ${
+                          project.screenshotFit === "contain-light"
+                            ? "bg-[#f4f7fb]"
+                            : "bg-[#141416]"
+                        }`}
+                      >
+                        <img
+                          src={project.screenshot}
+                          alt={project.screenshotAlt}
+                          width={project.screenshotWidth}
+                          height={project.screenshotHeight}
+                          loading={idx === 0 ? "eager" : "lazy"}
+                          decoding="async"
+                          className={`om-lens-img h-full w-full ${
+                            project.screenshotFit === "contain-light"
+                              ? "object-contain p-2"
+                              : "object-cover object-top"
+                          }`}
+                        />
                       </div>
 
-                      {/* Tech Stack & Architecture Box */}
                       {deepDive && (
-                        <div className="rounded-[22px] bg-[var(--bg-peach)] p-5 border border-[var(--divider-line)]">
+                        <div className="rounded-[20px] bg-[var(--bg-peach)] p-5 border border-[var(--divider-line)]">
                           <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
                             Tech Stack &amp; Architecture
                           </p>
-                          <div className="mt-3 flex flex-wrap gap-2">
-                            {deepDive.techStack.map((tech) => (
-                              <span
-                                key={tech}
-                                className="rounded-full border border-[var(--divider-line)] bg-[var(--bg-canvas)] px-3 py-1 text-[11.5px] font-medium text-[var(--text-primary)]"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
+                          <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                            {deepDive.techStack.join(" · ")}
+                          </p>
                         </div>
                       )}
 
-                      {/* Concrete Outcome Box */}
                       {deepDive && (
-                        <div className="rounded-[22px] bg-[#121214] p-5 text-white">
+                        <div className="rounded-[20px] bg-[#121214] p-5 text-white">
                           <p className="text-xs font-semibold text-[#00B64F]">
-                            Concrete Project Outcome
+                            Project Outcome
                           </p>
                           <p className="mt-1.5 text-[12.5px] leading-[1.6] text-zinc-300">
                             {deepDive.outcomeNarrative}
@@ -278,27 +240,16 @@ export default function WorkPage() {
 
                     {/* Problem, Solution & Deliverables Column */}
                     <div
-                      className={`lg:col-span-7 space-y-5 ${isEven ? "lg:order-2 lg:pl-4" : "lg:order-1 lg:pr-4"
-                        }`}
+                      className={`lg:col-span-7 space-y-5 ${
+                        isEven ? "lg:order-2 lg:pl-4" : "lg:order-1 lg:pr-4"
+                      }`}
                     >
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        {project.logoUrl && (
-                          <img
-                            src={project.logoUrl}
-                            alt={`${project.name} logo`}
-                            className={`h-8 w-8 shrink-0 ${project.slug === "wealth-code-collective"
-                                ? "rounded-full object-cover border border-[var(--divider-line)]"
-                                : "rounded-lg bg-white p-1 object-contain border border-[var(--divider-line)]"
-                              }`}
-                          />
-                        )}
-                        <span className="rounded-full bg-[#00B64F] px-3.5 py-1 text-xs font-medium text-white">
-                          {project.resultMetric}
+                      <p className="text-xs font-medium text-[#00B64F]">
+                        {project.resultMetric} ·{" "}
+                        <span className="text-[var(--text-muted)]">
+                          {project.businessType} ({project.domain})
                         </span>
-                        <span className="text-xs text-[var(--text-muted)]">
-                          {project.businessType}
-                        </span>
-                      </div>
+                      </p>
 
                       <h2 className="om-h2 text-2xl text-[var(--text-primary)] sm:text-3xl">
                         {project.name}
@@ -309,7 +260,9 @@ export default function WorkPage() {
                           <strong className="font-medium text-[var(--text-primary)]">
                             The problem:{" "}
                           </strong>
-                          {deepDive ? deepDive.problemNarrative : project.problem}
+                          {deepDive
+                            ? deepDive.problemNarrative
+                            : project.problem}
                         </p>
                         {deepDive && (
                           <p>
@@ -339,27 +292,20 @@ export default function WorkPage() {
                       </div>
 
                       <div className="pt-2 flex flex-wrap items-center gap-3">
-                        {project.liveUrl ? (
-                          <>
-                            <a
-                              href={project.liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="om-btn-primary"
-                            >
-                              <span>Open Live Preview</span>
-                              <CircledArrow className="h-4 w-4" />
-                            </a>
-                            <Link href="/contact" className="om-btn-soft">
-                              <span>Request a similar build</span>
-                              <CircledArrow className="h-4 w-4" />
-                            </Link>
-                          </>
-                        ) : (
-                          <Link href="/contact" className="om-btn-primary">
-                            <span>Request a similar build</span>
+                        <Link href="/contact" className="om-btn-primary">
+                          <span>Request a similar build</span>
+                          <CircledArrow className="h-4 w-4" />
+                        </Link>
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="om-btn-soft"
+                          >
+                            <span>Visit live site</span>
                             <CircledArrow className="h-4 w-4" />
-                          </Link>
+                          </a>
                         )}
                       </div>
                     </div>
@@ -368,28 +314,54 @@ export default function WorkPage() {
               </ScrollReveal>
             );
           })}
+
+          {/* Live Interactive Roofing Demo Link */}
+          <ScrollReveal variant="zoom">
+            <div className="rounded-[28px] bg-[#121214] p-7 text-white sm:p-9 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+              <div className="max-w-2xl">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">
+                  Interactive Contractor Demo
+                </p>
+                <h2 className="om-h2 mt-2 text-2xl text-white sm:text-3xl">
+                  Armor All Roofing — Live Tampa Bay Quote &amp; Storm Estimate
+                  Demo
+                </h2>
+                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-zinc-300">
+                  Want to click through a live roofing site demo with
+                  click-to-call emergency dispatch and an instant Florida
+                  ZIP-code estimator? Open our interactive contractor preview.
+                </p>
+              </div>
+              <a
+                href="https://preview.evamoretechnologies.com/demo/armor-all-roofing"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="om-btn-primary shrink-0"
+              >
+                <span>Open Roofing Demo</span>
+                <CircledArrow className="h-4 w-4" />
+              </a>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
-      {/* 3. ENGINEERING & PERFORMANCE STANDARDS ACROSS EVERY BUILD */}
+      {/* 3. ENGINEERING & PERFORMANCE STANDARDS */}
       <section className="mx-auto max-w-[1180px] px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <ScrollReveal variant="left" className="lg:col-span-7">
-            <OmotiveEyebrow
-              first="Production"
-              second="Engineering Standards"
-              icon="monitor"
-            />
-            <h2 className="om-h2 mt-5 text-[34px] text-[var(--text-primary)] sm:text-[44px]">
-              What Every Evamore <br />
-              Build Shares Under The Hood.
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">
+              Engineering Standards
+            </p>
+            <h2 className="om-h2 mt-2 text-[34px] text-[var(--text-primary)] sm:text-[44px]">
+              What Every Evamore Build Shares Under The Hood.
             </h2>
           </ScrollReveal>
           <ScrollReveal variant="right" delay={120} className="lg:col-span-5">
             <p className="text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
-              Whether we are building for a home-care provider, an advisory
-              collective, or a US or Canadian contractor, every project ships on
-              the same modern engineering foundation.
+              Whether we are building for a care portal, an advisory team, or a
+              US or Canadian contractor, every project ships on the same fast
+              engineering foundation.
             </p>
           </ScrollReveal>
         </div>
@@ -397,19 +369,22 @@ export default function WorkPage() {
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
           {[
             {
-              badge: "01 · Speed & Core Web Vitals",
+              index: "01",
+              label: "Speed & Core Web Vitals",
               title: "Next.js App Router Architecture",
-              body: "Instead of heavy drag-and-drop themes loaded with third-party plugin bloat, we compile clean React and Next.js pages that open in under a second on cellular connections.",
+              body: "Instead of heavy drag-and-drop themes loaded with plugin bloat, we compile clean React and Next.js pages that open in under 1.5 seconds on cellular connections.",
             },
             {
-              badge: "02 · Mobile Conversion UX",
+              index: "02",
+              label: "Mobile Conversion UX",
               title: "Above-the-Fold Action Pathways",
-              body: "Over 70% of local service traffic arrives on smartphones. Every build places tap-to-call buttons, clear service coverage, and short quote forms where mobile thumbs can reach them immediately.",
+              body: "Over 70% of local service traffic arrives on smartphones. Every build places click-to-call buttons, clear service coverage, and short quote forms right where thumbs can reach them.",
             },
             {
-              badge: "03 · Search & AI Readability",
+              index: "03",
+              label: "Search & Local Visibility",
               title: "Semantic HTML & JSON-LD Schema",
-              body: "We ship clean canonical URLs, dedicated service headings, and structured Organization, Service, and FAQPage data so Google and AI search engines index your business accurately.",
+              body: "We ship clean canonical URLs, dedicated service headings, and structured ProfessionalService and FAQPage data so Google indexes your services accurately.",
             },
           ].map((standard, idx) => (
             <ScrollReveal
@@ -418,9 +393,9 @@ export default function WorkPage() {
               delay={idx * 110}
               className="rounded-[26px] bg-[var(--bg-peach)] p-7 space-y-3"
             >
-              <span className="inline-block rounded-full bg-[var(--bg-canvas)] border border-[var(--divider-line)] px-3.5 py-1 text-[11px] font-medium text-[#00B64F]">
-                {standard.badge}
-              </span>
+              <p className="text-xs font-semibold text-[#00B64F]">
+                {standard.index} · {standard.label}
+              </p>
               <h3 className="text-xl font-medium text-[var(--text-primary)]">
                 {standard.title}
               </h3>
@@ -436,107 +411,40 @@ export default function WorkPage() {
       <section className="bg-[#121214] py-20 text-white sm:py-24">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
           <ScrollReveal variant="zoom" className="mx-auto max-w-2xl text-center">
-            <OmotiveEyebrow
-              first="Recent"
-              second="Work"
-              icon="users"
-              dark
-              centered
-            />
-            <h2 className="om-h2 mt-5 text-[36px] text-white sm:text-[44px]">
-              Real Results From <br />
-              Our Recent Work
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">
+              Client Feedback
+            </p>
+            <h2 className="om-h2 mt-2 text-[34px] text-white sm:text-[44px]">
+              Real Results From Our Recent Work
             </h2>
           </ScrollReveal>
 
           <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
             {TESTIMONIALS.map((item, idx) => (
               <ScrollReveal
-                key={item.company}
-                variant="zoom"
-                delay={idx * 110}
-                className="group relative h-[140px] rounded-[24px] bg-[#1B1B1F] p-6"
-              >
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center gap-3">
-                    {item.logoUrl && (
-                      <img
-                        src={item.logoUrl}
-                        alt={item.company}
-                        className={`h-9 w-9 shrink-0 ${idx === 0
-                            ? "rounded-full object-cover border border-white/20"
-                            : "rounded-lg bg-white/95 p-1 object-contain"
-                          }`}
-                      />
-                    )}
-                    <span className="text-xl font-semibold tracking-tight text-[#FFE4DE]">
-                      {idx === 0
-                        ? "Wealth Code"
-                        : idx === 1
-                          ? "Glamour Care"
-                          : "NeuroSense"}
-                    </span>
-                  </div>
-                  <span className="text-xs text-zinc-400">
-                    {item.highlightMetric}
-                  </span>
-                </div>
-
-                <div className="absolute -bottom-[1px] -right-[1px] z-10 rounded-tl-[20px] bg-[#121214] pl-3 pt-2.5 pb-0.5 pr-0.5">
-                  <InvertedFillet
-                    fillClass="text-[#121214]"
-                    position="bottom-right"
-                    size={18}
-                    className="absolute bottom-0 -left-[17px]"
-                  />
-                  <InvertedFillet
-                    fillClass="text-[#121214]"
-                    position="bottom-right"
-                    size={18}
-                    className="absolute -top-[17px] right-0"
-                  />
-                  <span className="inline-block rounded-full border border-white/25 bg-[#151518] px-4 py-1.5 text-[11px] font-medium text-zinc-200 transition-colors group-hover:border-[#FF6B00]">
-                    {idx === 0 ? "Lavie Pittmann" : item.domain}
-                  </span>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-
-          <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {TESTIMONIALS.map((item, idx) => (
-              <ScrollReveal
                 key={item.leader}
                 variant="zoom"
-                delay={idx * 120 + 80}
+                delay={idx * 110}
                 className="flex flex-col justify-between rounded-[24px] border border-white/15 bg-[#151518] p-7 transition-colors duration-200 hover:border-[#FF6B00]/50"
               >
-                <p className="text-[13.5px] leading-[1.6] text-zinc-300">
-                  &ldquo;{item.quote}&rdquo;
-                </p>
+                <div>
+                  <p className="text-xs font-medium text-[#00B64F]">
+                    {item.highlightMetric}
+                  </p>
+                  <p className="mt-3 text-[13.5px] leading-[1.65] text-zinc-300">
+                    &ldquo;{item.quote}&rdquo;
+                  </p>
+                </div>
 
-                <div className="mt-8 flex items-center justify-between pt-2">
-                  <div className="flex items-center gap-3">
-                    <img
-                      src={item.avatarUrl}
-                      alt={item.leader}
-                      className={`h-9 w-9 rounded-full ${idx > 0 ? "bg-white/95 p-1 object-contain" : "object-cover"
-                        }`}
-                    />
-                    <span className="text-[13.5px] font-medium text-white">
+                <div className="mt-7 flex items-center gap-3 border-t border-white/10 pt-4">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#1B1B1F] text-xs font-semibold text-[#FFE4DE]">
+                    {item.initials}
+                  </span>
+                  <div>
+                    <p className="text-[13.5px] font-medium text-white">
                       {item.leader}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#FFE4DE]">
-                    <span className="h-2 w-2 rounded-full bg-[#00B64F]" />
-                    <span>
-                      {idx === 0
-                        ? "Wealth Code"
-                        : idx === 1
-                          ? "Glamour Care"
-                          : "NeuroSense"}
-                    </span>
+                    </p>
+                    <p className="text-[11px] text-zinc-400">{item.company}</p>
                   </div>
                 </div>
               </ScrollReveal>

@@ -51,61 +51,6 @@ export function InvertedFillet({
 }
 
 /**
- * Emerald Green Handshake SVG Icon (Zero emojis anywhere)
- */
-export function GreenHandshakeIcon({ className = "h-4 w-4" }: { className?: string }) {
-  return (
-    <svg
-      className={`inline-block text-[#00B64F] ${className}`}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M11 17a1 1 0 0 1 1 1" />
-      <path d="M14 14l-2.5 2.5a1.5 1.5 0 0 1-2.12 0l-.88-.88a1.5 1.5 0 0 1 0-2.12L11 11" />
-      <path d="M3 7l4-3 5 4 4-4 5 3v6l-5 5-4-1-5-3-4-2V7z" />
-    </svg>
-  );
-}
-
-export function EyebrowCircleIcon({ type }: { type: string }) {
-  if (type === "briefcase") {
-    return (
-      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <rect x="3" y="7" width="18" height="13" rx="2" />
-        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-      </svg>
-    );
-  }
-  if (type === "key") {
-    return (
-      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <circle cx="8" cy="15" r="4" />
-        <path d="M10.85 12.15L19 4M18 5l2 2M15 8l2 2" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (type === "users") {
-    return (
-      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <circle cx="12" cy="8" r="3.5" />
-        <path d="M5 19c0-3.3 3.1-6 7-6s7 2.7 7 6" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  return (
-    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <rect x="3" y="4" width="18" height="12" rx="2" />
-      <path d="M8 20h8M12 16v4" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-/**
  * Hand-drawn curved underline SVG that draws itself from left to right when scrolled into view.
  */
 export function AnimatedUnderline({
@@ -115,7 +60,9 @@ export function AnimatedUnderline({
 }) {
   const ref = useRef<SVGSVGElement | null>(null);
   const [inView, setInView] = useState(
-    () => typeof window !== "undefined" && typeof IntersectionObserver === "undefined"
+    () =>
+      typeof window !== "undefined" &&
+      typeof IntersectionObserver === "undefined"
   );
 
   useEffect(() => {
@@ -162,85 +109,67 @@ export function AnimatedUnderline({
   );
 }
 
-/**
- * Reusable Omotive Eyebrow
- */
-export function OmotiveEyebrow({
-  first,
-  second,
-  icon = "monitor",
-  dark = false,
-  centered = false,
-}: {
-  first: string;
-  second: string;
-  icon?: string;
-  dark?: boolean;
-  centered?: boolean;
-}) {
-  return (
-    <div className={`flex items-center gap-3 ${centered ? "justify-center" : ""}`}>
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFE4DE] text-[#121214]">
-        <EyebrowCircleIcon type={icon} />
-      </span>
-      <span
-        className={`inline-flex items-center gap-1.5 text-[13px] font-normal ${
-          dark ? "text-zinc-300" : "text-[var(--text-secondary)]"
-        }`}
-      >
-        <span>{first}</span>
-        <GreenHandshakeIcon className="h-4 w-4" />
-        <span>{second}</span>
-      </span>
-    </div>
-  );
-}
-
 const SERVICE_PREVIEWS: Record<
   string,
-  { url: string; alt: string; badge: string }
+  {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    fitClass: string;
+  }
 > = {
   websites: {
-    url: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=480&q=75",
+    src: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=640&q=80",
     alt: "Open laptop displaying a fast, mobile-first contractor website",
-    badge: "<1.5s Mobile",
+    width: 640,
+    height: 360,
+    fitClass: "object-cover",
   },
   "local-seo": {
-    url: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=480&q=75",
-    alt: "Laptop displaying an instant ZIP-code quote estimator and local search capture",
-    badge: "24/7 Quotes",
+    src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=640&q=80",
+    alt: "Laptop displaying an instant quote capture and local search workflow",
+    width: 640,
+    height: 360,
+    fitClass: "object-cover",
   },
   "quote-followup": {
-    url: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=480&q=75",
-    alt: "Smartphone showing a modern HTTPS contractor site overhaul",
-    badge: "Site Overhaul",
+    src: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=640&q=80",
+    alt: "Smartphone showing a fast HTTPS contractor site overhaul",
+    width: 640,
+    height: 360,
+    fitClass: "object-cover",
   },
   "care-plan": {
-    url: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=480&q=75",
-    alt: "Custom full-stack client portal and monthly ROI report view",
-    badge: "Full-Stack",
+    src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=640&q=80",
+    alt: "Analytics and website performance monitoring dashboard",
+    width: 640,
+    height: 360,
+    fitClass: "object-cover",
   },
 };
 
-const PROCESS_PHOTOS = [
+const PROCESS_SCREENSHOTS = [
   {
-    url: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=680&q=75",
+    src: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=760&q=80",
     alt: "Developer auditing a local contractor website at desk",
+    width: 760,
+    height: 420,
   },
   {
-    url: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=760&q=75",
-    alt: "Team discussing the website mockup around a warm wooden table with laptops",
+    src: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=760&q=80",
+    alt: "Team reviewing a custom live website preview around a table",
+    width: 760,
+    height: 420,
   },
   {
-    url: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=680&q=75",
-    alt: "Modern sunlit studio window overlooking the city",
+    src: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=760&q=80",
+    alt: "Bright modern studio workspace for ongoing website support",
+    width: 760,
+    height: 420,
   },
 ];
 
-/**
- * Portals the modal directly to document.body at z-[9999] so it is never trapped
- * inside the Hero portrait's z-10 stacking context below the 99% and Built for Mobile cards.
- */
 const emptySubscribe = () => () => {};
 
 export function HeroWalkthroughTrigger() {
@@ -294,7 +223,13 @@ export function HeroWalkthroughTrigger() {
             className="shrink-0 rounded-full border border-white/15 bg-white/5 p-2 text-zinc-300 hover:border-[#FF6B00] hover:text-white cursor-pointer"
             aria-label="Close modal"
           >
-            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              className="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" />
             </svg>
           </button>
@@ -321,14 +256,15 @@ export function HeroWalkthroughTrigger() {
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
           <p className="text-xs text-zinc-400">
-            See a live, custom working preview for your business before paying a dime.
+            See a live, custom working preview for your business before paying a
+            dime.
           </p>
           <Link
-            href="/contact"
+            href="/#quote-form"
             onClick={() => setOpen(false)}
             className="om-btn-primary"
           >
-            <span>Get a Free Site Preview</span>
+            <span>Get a Free Quote</span>
             <CircledArrow className="h-4 w-4" />
           </Link>
         </div>
@@ -344,7 +280,11 @@ export function HeroWalkthroughTrigger() {
         className="group inline-flex items-center gap-2.5 text-[12.5px] font-medium text-[var(--text-primary)] cursor-pointer"
       >
         <span className="om-play-pulse flex h-10 w-10 items-center justify-center rounded-full bg-[#FF6B00] text-white shadow-lg shadow-[#FF6B00]/35 transition-transform duration-200 group-hover:scale-110">
-          <svg className="h-3.5 w-3.5 fill-current ml-0.5" viewBox="0 0 24 24">
+          <svg
+            className="h-3.5 w-3.5 fill-current ml-0.5"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
             <path d="M8 5v14l11-7z" />
           </svg>
         </span>
@@ -359,15 +299,14 @@ export function HeroWalkthroughTrigger() {
 }
 
 /**
- * 1:1 Match to Close-Up #1:
- * Services Accordion with Unclipped Bottom-Right Cutout Pill
+ * Services Accordion with real project screenshots
  */
 export function ServicesAccordionSection() {
   const orderedServices = [
-    SERVICES[1], // Row 1: Local SEO
-    SERVICES[0], // Row 2: Websites (Expanded by default!)
-    SERVICES[2], // Row 3: Quote Follow-Up
-    SERVICES[3], // Row 4: Care Plan
+    SERVICES[1],
+    SERVICES[0],
+    SERVICES[2],
+    SERVICES[3],
   ];
   const [activeId, setActiveId] = useState<string>("websites");
 
@@ -375,13 +314,16 @@ export function ServicesAccordionSection() {
     <div>
       {orderedServices.map((service) => {
         const isOpen = service.id === activeId;
-        const preview = SERVICE_PREVIEWS[service.id] || SERVICE_PREVIEWS.websites;
+        const preview =
+          SERVICE_PREVIEWS[service.id] || SERVICE_PREVIEWS.websites;
 
         return (
           <div
             key={service.id}
             className={`border-b transition-colors duration-200 ${
-              isOpen ? "border-[#FF6B00] py-6" : "border-[var(--divider-line)] py-5"
+              isOpen
+                ? "border-[#FF6B00] py-6"
+                : "border-[var(--divider-line)] py-5"
             } first:pt-0`}
           >
             {!isOpen ? (
@@ -391,71 +333,64 @@ export function ServicesAccordionSection() {
                 className="flex w-full items-center justify-between text-left cursor-pointer group"
                 aria-expanded={false}
               >
-                <span className="text-2xl sm:text-[26px] font-medium tracking-tight text-[var(--text-primary)] transition-all duration-200 group-hover:translate-x-1.5 group-hover:text-[#FF6B00]">
+                <span className="text-xl sm:text-[24px] font-medium tracking-tight text-[var(--text-primary)] transition-all duration-200 group-hover:translate-x-1.5 group-hover:text-[#FF6B00]">
                   {service.title}
                 </span>
                 <svg
-                  className="h-5 w-5 text-[var(--text-primary)] transition-all duration-200 group-hover:translate-x-1 group-hover:text-[#FF6B00]"
+                  className="h-5 w-5 shrink-0 text-[var(--text-primary)] transition-all duration-200 group-hover:translate-x-1 group-hover:text-[#FF6B00]"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.8"
+                  aria-hidden="true"
                 >
-                  <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                  <path
+                    d="M9 6l6 6-6 6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </button>
             ) : (
               <div className="relative grid grid-cols-1 gap-6 sm:grid-cols-12 items-start ev-fade">
-                <div className="sm:col-span-5">
+                <div className="sm:col-span-6">
                   <button
                     type="button"
                     onClick={() => setActiveId(service.id)}
-                    className="text-left text-2xl sm:text-[26px] font-medium tracking-tight text-[#FF6B00] cursor-pointer"
+                    className="text-left text-xl sm:text-[24px] font-medium tracking-tight text-[#FF6B00] cursor-pointer"
                     aria-expanded={true}
                   >
                     {service.title}
                   </button>
-                  <p className="mt-4 max-w-[205px] text-[12.5px] leading-[1.58] text-[var(--text-secondary)]">
+                  <p className="mt-3 text-[13px] leading-[1.6] text-[var(--text-secondary)]">
                     {service.summary}
+                  </p>
+                  <p className="mt-3 text-xs font-medium text-[var(--text-primary)]">
+                    {service.metricLabel}:{" "}
+                    <span className="text-[#00B64F]">
+                      {service.metricValue}
+                    </span>
                   </p>
                 </div>
 
-                <div className="sm:col-span-7 flex items-start justify-between gap-3">
-                  <div className="group relative h-[150px] w-[230px] sm:w-[240px]">
-                    <div className="h-full w-full overflow-hidden rounded-[22px] bg-[#ECEAE6]">
-                      <img
-                        src={preview.url}
-                        alt={preview.alt}
-                        width={240}
-                        height={150}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                      />
-                    </div>
-
-                    <div className="absolute -bottom-[1px] -right-[1px] z-10 rounded-tl-[18px] bg-[var(--bg-canvas)] pl-3 pt-2 pb-0.5 pr-0.5">
-                      <InvertedFillet
-                        position="bottom-right"
-                        size={16}
-                        className="absolute bottom-0 -left-[15px]"
-                      />
-                      <InvertedFillet
-                        position="bottom-right"
-                        size={16}
-                        className="absolute -top-[15px] right-0"
-                      />
-                      <span className="inline-block rounded-full border border-[var(--divider-line)] bg-[var(--bg-canvas)] px-4 py-1 text-[11px] font-medium text-[var(--text-primary)] shadow-2xs transition-colors group-hover:border-[#FF6B00]">
-                        {preview.badge}
-                      </span>
-                    </div>
+                <div className="sm:col-span-6 flex items-start justify-between gap-3">
+                  <div className="group relative aspect-[16/9] w-full overflow-hidden rounded-[20px] border border-[var(--divider-line)] bg-[#f8fafc]">
+                    <img
+                      src={preview.src}
+                      alt={preview.alt}
+                      width={preview.width}
+                      height={preview.height}
+                      loading="lazy"
+                      decoding="async"
+                      className={`h-full w-full ${preview.fitClass} transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
+                    />
                   </div>
 
                   <button
                     type="button"
                     onClick={() => setActiveId(service.id)}
-                    aria-label="Expanded service"
-                    className="mt-1 text-[#FF6B00] cursor-pointer"
+                    aria-label="Collapse service"
+                    className="mt-1 shrink-0 text-[#FF6B00] cursor-pointer"
                   >
                     <svg
                       className="h-5 w-5"
@@ -463,8 +398,13 @@ export function ServicesAccordionSection() {
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
+                      aria-hidden="true"
                     >
-                      <path d="M18 15l-6-6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                      <path
+                        d="M18 15l-6-6-6 6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
                   </button>
                 </div>
@@ -478,27 +418,33 @@ export function ServicesAccordionSection() {
 }
 
 /**
- * 1:1 Match to Close-Up #2 with Smooth Morphing Carousel Transition
+ * 3-Slot Process Showcase using real shipped project screenshots
  */
 export function ProcessShowcaseSection() {
   const [centerIndex, setCenterIndex] = useState<number>(0);
 
-  const leftIndex = (centerIndex + PROCESS_STEPS.length - 1) % PROCESS_STEPS.length;
+  const leftIndex =
+    (centerIndex + PROCESS_STEPS.length - 1) % PROCESS_STEPS.length;
   const rightIndex = (centerIndex + 1) % PROCESS_STEPS.length;
 
   const prevStep = () => setCenterIndex(leftIndex);
   const nextStep = () => setCenterIndex(rightIndex);
 
   const centerStep = PROCESS_STEPS[centerIndex];
+  const mobileScreenshot = PROCESS_SCREENSHOTS[centerIndex];
 
   return (
-    <ScrollReveal variant="zoom" duration={850} className="relative mx-auto max-w-[1240px]">
+    <ScrollReveal
+      variant="zoom"
+      duration={850}
+      className="relative mx-auto max-w-[1240px]"
+    >
       {/* Desktop Smooth Morphing 3-Slot Stage */}
       <div className="hidden md:block relative h-[370px] w-full">
         {PROCESS_STEPS.map((step, index) => {
           const isCenter = index === centerIndex;
           const isLeft = index === leftIndex;
-          const photo = PROCESS_PHOTOS[index];
+          const screenshot = PROCESS_SCREENSHOTS[index];
 
           let posStyle: React.CSSProperties = {
             left: "81%",
@@ -535,45 +481,42 @@ export function ProcessShowcaseSection() {
                 isCenter ? "cursor-default" : "cursor-pointer"
               }`}
             >
-              <div className="relative h-full w-full overflow-hidden rounded-[28px]">
+              <div className="relative h-full w-full overflow-hidden rounded-[28px] border border-black/10 dark:border-white/10">
                 <img
-                  src={photo.url}
-                  alt={photo.alt}
-                  width={680}
-                  height={370}
+                  src={screenshot.src}
+                  alt={screenshot.alt}
+                  width={screenshot.width}
+                  height={screenshot.height}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
                 <div
                   className={`absolute inset-0 transition-opacity duration-500 ${
                     isCenter
-                      ? "bg-gradient-to-t from-black/80 via-black/15 to-transparent"
-                      : "bg-black/30 group-hover:bg-black/15"
+                      ? "bg-gradient-to-t from-black/85 via-black/35 to-black/15"
+                      : "bg-black/45 group-hover:bg-black/25"
                   }`}
                 />
 
-                {/* Top-Left Step Label on Every Slide */}
-                <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
+                <div className="absolute left-5 top-5 z-10 flex items-center gap-2">
                   <span
-                    className={`rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide ${
-                      isCenter
-                        ? "bg-[#FF6B00] text-white shadow-md"
-                        : "bg-black/60 text-white backdrop-blur-sm"
+                    className={`text-xs font-semibold tracking-wider uppercase ${
+                      isCenter ? "text-[#FF6B00]" : "text-white/90"
                     }`}
                   >
                     Step {step.step}
                   </span>
                   {isCenter && (
-                    <span className="rounded-full bg-black/55 px-3 py-1 text-[11px] font-medium text-zinc-200 backdrop-blur-sm">
-                      {step.tag}
-                    </span>
+                    <span className="text-xs text-zinc-300">· {step.tag}</span>
                   )}
                 </div>
 
                 <div
                   className={`absolute bottom-5 left-6 z-10 max-w-[44%] transition-opacity duration-500 ${
-                    isCenter ? "opacity-100 delay-150" : "opacity-0 pointer-events-none"
+                    isCenter
+                      ? "opacity-100 delay-150"
+                      : "opacity-0 pointer-events-none"
                   }`}
                 >
                   <p className="text-lg sm:text-[21px] font-medium tracking-tight text-white">
@@ -617,8 +560,18 @@ export function ProcessShowcaseSection() {
           className="absolute top-[48%] -translate-x-1/2 -translate-y-1/2 z-30 flex h-13 w-13 items-center justify-center rounded-full bg-[var(--bg-peach)] p-1.5 cursor-pointer"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#121214] shadow-sm transition-transform duration-200 hover:scale-110">
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+            <svg
+              className="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path
+                d="M15 18l-6-6 6-6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </span>
         </button>
@@ -631,34 +584,42 @@ export function ProcessShowcaseSection() {
           className="absolute top-[48%] -translate-x-1/2 -translate-y-1/2 z-30 flex h-13 w-13 items-center justify-center rounded-full bg-[var(--bg-peach)] p-1.5 cursor-pointer"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FF6B00] text-white shadow-md shadow-[#FF6B00]/40 transition-transform duration-200 hover:scale-110">
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
+            <svg
+              className="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path
+                d="M9 18l6-6-6-6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </span>
         </button>
       </div>
 
       {/* Mobile View */}
-      <div className="md:hidden relative h-[335px] w-full">
-        <div className="relative h-full w-full overflow-hidden rounded-[28px]">
+      <div className="md:hidden relative h-[320px] w-full">
+        <div className="relative h-full w-full overflow-hidden rounded-[28px] border border-black/10 dark:border-white/10">
           <img
             key={centerIndex}
-            src={PROCESS_PHOTOS[centerIndex].url}
-            alt={PROCESS_PHOTOS[centerIndex].alt}
-            width={680}
-            height={335}
+            src={mobileScreenshot.src}
+            alt={mobileScreenshot.alt}
+            width={mobileScreenshot.width}
+            height={mobileScreenshot.height}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover ev-fade"
+            className="h-full w-full object-cover object-top ev-fade"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
-          <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
-            <span className="rounded-full bg-[#FF6B00] px-3 py-1 text-[11px] font-semibold text-white shadow-md">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/15" />
+          <div className="absolute left-5 top-4 z-10 flex items-center gap-2 text-xs font-semibold">
+            <span className="text-[#FF6B00] uppercase tracking-wider">
               Step {centerStep.step}
             </span>
-            <span className="rounded-full bg-black/55 px-3 py-1 text-[11px] font-medium text-zinc-200 backdrop-blur-sm">
-              {centerStep.tag}
-            </span>
+            <span className="text-zinc-300 font-normal">· {centerStep.tag}</span>
           </div>
           <div className="absolute bottom-5 left-5 z-10 max-w-[44%]">
             <p className="text-base font-medium tracking-tight text-white">
@@ -724,11 +685,10 @@ export function ClientQuestionsAndFaqSection() {
             className="om-floating-card flex flex-col justify-between rounded-[24px] p-6"
           >
             <div>
-              <div className="flex items-center gap-2 text-xs font-medium text-[#00B64F]">
-                <GreenHandshakeIcon className="h-4 w-4" />
-                <span>{item.proofTag}</span>
-              </div>
-              <h3 className="mt-3 text-base font-medium leading-snug text-[var(--text-primary)]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#00B64F]">
+                {item.proofTag}
+              </p>
+              <h3 className="mt-2.5 text-base font-medium leading-snug text-[var(--text-primary)]">
                 &ldquo;{item.question}&rdquo;
               </h3>
             </div>
@@ -745,7 +705,11 @@ export function ClientQuestionsAndFaqSection() {
         ))}
       </div>
 
-      <ScrollReveal variant="zoom" delay={140} className="om-floating-card rounded-[26px] p-6 sm:p-8">
+      <ScrollReveal
+        variant="zoom"
+        delay={140}
+        className="om-floating-card rounded-[26px] p-6 sm:p-8"
+      >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h3 className="om-h2 text-2xl text-[var(--text-primary)]">
@@ -754,8 +718,8 @@ export function ClientQuestionsAndFaqSection() {
             <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
               Plain answers on timeline, pricing, and site ownership.
             </p>
-            <Link href="/contact" className="om-btn-primary mt-5">
-              <span>Get a Free Site Preview</span>
+            <Link href="/#quote-form" className="om-btn-primary mt-5">
+              <span>Request a Quote</span>
               <CircledArrow className="h-4 w-4" />
             </Link>
           </div>

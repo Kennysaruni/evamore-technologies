@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const BASE_URL = "https://www.evamoretechnologies.com";
+import { SITE } from "@/src/config/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -26,7 +25,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/privacy", "/terms"],
       },
     ],
-    sitemap: `${BASE_URL}/sitemap.xml`,
-    host: BASE_URL,
+    sitemap: `${SITE.url}/sitemap.xml`,
+    host: SITE.url,
   };
 }

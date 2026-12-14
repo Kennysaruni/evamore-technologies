@@ -5,14 +5,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
 import { useTheme } from "./ThemeProvider";
-import { SITE_CONFIG } from "@/lib/site-data";
+import { CopyableEmail } from "./CopyableEmail";
+import { BUSINESS_PHONE, SITE, formatTelHref } from "@/src/config/site";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
@@ -25,9 +26,14 @@ export function CircledArrow({ className = "h-4 w-4" }: { className?: string }) 
       fill="none"
       stroke="currentColor"
       strokeWidth="1.5"
+      aria-hidden="true"
     >
       <circle cx="10" cy="10" r="8.25" />
-      <path d="M7.5 10h5M10.5 7.5L13 10l-2.5 2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M7.5 10h5M10.5 7.5L13 10l-2.5 2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -44,7 +50,10 @@ export function Navbar() {
       const scrollTop = window.scrollY;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      const pct =
+        docHeight > 0
+          ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100))
+          : 0;
       setScrollProgress(pct);
     };
 
@@ -63,8 +72,10 @@ export function Navbar() {
     };
   }, [pathname]);
 
+  const phoneHref = BUSINESS_PHONE ? `tel:${formatTelHref(BUSINESS_PHONE)}` : "";
+
   return (
-    <header className="sticky top-0 z-50 w-full ev-glass-nav">
+    <header className="sticky top-0 z-50 w-full ev-glass-nav border-b border-[var(--glass-border)]">
       {/* Live Scroll-Progress Ribbon */}
       <div
         aria-hidden="true"
@@ -76,37 +87,56 @@ export function Navbar() {
         />
       </div>
 
-      <div className="mx-auto flex max-w-[1180px] items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        {/* Left: Restored Original Evamore Logo */}
+      {/* Desktop Subtle Contact Utility Strip */}
+      <div className="hidden lg:block border-b border-[var(--glass-border)] bg-[var(--bg-canvas)]/70">
+        <div className="mx-auto flex max-w-[1180px] items-center justify-between px-4 py-1.5 text-xs text-[var(--text-secondary)] sm:px-6 lg:px-8">
+          <span>
+            Websites for US &amp; Canadian Contractors · {SITE.hours}
+          </span>
+          <div className="flex items-center gap-5">
+            {BUSINESS_PHONE && (
+              <a
+                href={phoneHref}
+                className="font-medium text-[var(--text-primary)] hover:text-[#FF6B00] transition-colors"
+              >
+                {BUSINESS_PHONE}
+              </a>
+            )}
+            <CopyableEmail compact />
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+        {/* Left: Evamore Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2 focus:outline-none"
+          className="flex shrink-0 items-center gap-2 focus:outline-none"
           aria-label="Evamore Technologies Home"
         >
-          <Logo className="h-11 w-auto sm:h-12" uid="header" />
+          <Logo className="h-10 w-auto sm:h-11" uid="header" />
         </Link>
 
-        {/* Center: Exact Omotive Nav Bar (Active Pill with Dot + Clean Links) */}
-        <nav className="hidden lg:flex items-center gap-6" aria-label="Main Navigation">
+        {/* Center: Clean Minimalist Nav Links */}
+        <nav
+          className="hidden lg:flex items-center gap-6"
+          aria-label="Main Navigation"
+        >
           {NAV_LINKS.map((link) => {
             const isActive =
               link.href === "/"
                 ? pathname === "/"
                 : pathname.startsWith(link.href);
-            return isActive ? (
+            return (
               <Link
                 key={link.href}
                 href={link.href}
-                className="inline-flex items-center gap-2 rounded-full bg-[#FF6B00] px-5 py-2 text-[13.5px] font-medium text-white shadow-md shadow-[#FF6B00]/30"
-              >
-                <span>{link.label}</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-white" />
-              </Link>
-            ) : (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-[13.5px] font-normal text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+                aria-current={isActive ? "page" : undefined}
+                className={`relative py-1 text-[13.5px] transition-colors ${
+                  isActive
+                    ? "font-semibold text-[var(--text-primary)] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-[#FF6B00]"
+                    : "font-normal text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
               >
                 {link.label}
               </Link>
@@ -114,8 +144,8 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: Theme Toggle + Omotive Soft Peach Consultation Pill */}
-        <div className="flex items-center gap-2.5">
+        {/* Right: Theme Toggle + Primary High-Contrast Quote CTA */}
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={toggleTheme}
@@ -151,30 +181,40 @@ export function Navbar() {
             )}
           </button>
 
-          <a
-            href={SITE_CONFIG.bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-2.5 rounded-full bg-[var(--bg-soft-btn)] px-5 py-2.5 text-[13.5px] font-medium text-[var(--text-primary)] transition-colors hover:bg-[#FF6B00] hover:text-white"
+          <Link
+            href="/#quote-form"
+            className="om-btn-primary !px-4 !py-2.5 !text-xs sm:!px-5 sm:!text-[13px] whitespace-nowrap"
           >
-            <span>Book a Call</span>
-            <CircledArrow className="h-4 w-4" />
-          </a>
+            <span>Get a Free Quote</span>
+            <CircledArrow className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+          </Link>
 
           {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg-soft-btn)] lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg-soft-btn)] lg:hidden cursor-pointer"
             aria-label="Toggle Menu"
             aria-expanded={mobileOpen}
           >
             {mobileOpen ? (
-              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                className="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" />
               </svg>
             ) : (
-              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                className="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
               </svg>
             )}
@@ -185,7 +225,7 @@ export function Navbar() {
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <div className="lg:hidden border-t border-[var(--glass-border)] bg-[var(--bg-canvas)] px-4 py-4 ev-fade">
-          <nav className="flex flex-col gap-2">
+          <nav className="flex flex-col gap-1.5" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link) => {
               const isActive =
                 link.href === "/"
@@ -196,9 +236,9 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
+                  className={`rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-[#FF6B00] text-white"
+                      ? "bg-[var(--bg-soft-btn)] text-[#FF6B00]"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
@@ -206,16 +246,28 @@ export function Navbar() {
                 </Link>
               );
             })}
-            <a
-              href={SITE_CONFIG.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
-              className="om-btn-primary mt-2 w-full"
-            >
-              <span>Book a Call</span>
-              <CircledArrow className="h-4 w-4" />
-            </a>
+
+            <div className="mt-3 space-y-2.5 border-t border-[var(--glass-border)] pt-3 px-2">
+              {BUSINESS_PHONE && (
+                <p className="text-xs">
+                  <a
+                    href={phoneHref}
+                    className="font-medium text-[var(--text-primary)] hover:text-[#FF6B00]"
+                  >
+                    {BUSINESS_PHONE}
+                  </a>
+                </p>
+              )}
+              <CopyableEmail compact />
+              <Link
+                href="/#quote-form"
+                onClick={() => setMobileOpen(false)}
+                className="om-btn-primary mt-2 w-full"
+              >
+                <span>Request a Quote</span>
+                <CircledArrow className="h-4 w-4" />
+              </Link>
+            </div>
           </nav>
         </div>
       )}
