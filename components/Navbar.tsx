@@ -118,7 +118,7 @@ export function Navbar() {
           className="flex shrink-0 items-center gap-2 focus:outline-none"
           aria-label="Evamore Technologies Home"
         >
-          <Logo className="h-8 w-auto sm:h-11" uid="header" />
+          <Logo className="h-11 w-auto sm:h-12" uid="header" />
         </Link>
 
         {/* Center: Clean Minimalist Nav Links */}
@@ -148,12 +148,12 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: Theme Toggle + Compact Quote CTA + Flat-Top Hexagon Mobile Menu */}
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+        {/* Right: Theme Toggle + Desktop Quote CTA + Flat-Top Hexagon Mobile Menu */}
+        <div className="flex shrink-0 items-center gap-2.5">
           <button
             type="button"
             onClick={toggleTheme}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--bg-soft-btn)] text-[var(--text-primary)] transition-colors hover:bg-[#FF6B00]/20 sm:h-10 sm:w-10 cursor-pointer"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--bg-soft-btn)] text-[var(--text-primary)] transition-colors hover:bg-[#FF6B00]/20 cursor-pointer"
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
             title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
@@ -190,11 +190,10 @@ export function Navbar() {
             onClick={() =>
               trackIntent("cta_request_quote", { placement: "header_desktop" })
             }
-            className="om-btn-primary shrink-0 gap-1.5 px-3 py-2 text-[11.5px] sm:gap-2.5 sm:px-5 sm:py-2.5 sm:text-[13px] whitespace-nowrap"
+            className="hidden lg:inline-flex om-btn-primary shrink-0 gap-2.5 px-5 py-2.5 text-[13px] whitespace-nowrap"
           >
-            <span className="sm:hidden">Free Quote</span>
-            <span className="hidden sm:inline">Get a Free Quote</span>
-            <CircledArrow className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            <span>Get a Free Quote</span>
+            <CircledArrow className="h-4 w-4" />
           </Link>
 
           {/* Mobile Flat-Top Hexagon Menu Toggle */}
