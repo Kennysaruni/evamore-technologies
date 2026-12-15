@@ -72,91 +72,93 @@ body {
   overflow-x: clip;
 }
 
-/* Omotive Exact Typography: Clean Medium (500), tight negative tracking */
-.om-h1 {
-  font-weight: 500;
-  letter-spacing: -0.032em;
-  line-height: 1.08;
-}
+@layer components {
+  /* Omotive Exact Typography: Clean Medium (500), tight negative tracking */
+  .om-h1 {
+    font-weight: 500;
+    letter-spacing: -0.032em;
+    line-height: 1.08;
+  }
 
-.om-h2 {
-  font-weight: 500;
-  letter-spacing: -0.028em;
-  line-height: 1.14;
-}
+  .om-h2 {
+    font-weight: 500;
+    letter-spacing: -0.028em;
+    line-height: 1.14;
+  }
 
-/* Omotive Primary Pill Button with Circled Arrow & Lively Hover */
-.om-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #ff7a1a 0%, #ff6200 60%, #e65500 100%);
-  color: #ffffff;
-  font-weight: 500;
-  font-size: 0.875rem;
-  padding: 0.85rem 1.75rem;
-  box-shadow: 0 12px 28px -8px rgba(255, 98, 0, 0.48);
-  transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
-}
+  /* Omotive Primary Pill Button with Circled Arrow & Lively Hover */
+  .om-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #ff7a1a 0%, #ff6200 60%, #e65500 100%);
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 0.85rem 1.75rem;
+    box-shadow: 0 12px 28px -8px rgba(255, 98, 0, 0.48);
+    transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+  }
 
-.om-btn-primary:hover {
-  transform: scale(1.03);
-  filter: brightness(1.05);
-  box-shadow: 0 16px 36px -6px rgba(255, 98, 0, 0.65);
-}
+  .om-btn-primary:hover {
+    transform: scale(1.03);
+    filter: brightness(1.05);
+    box-shadow: 0 16px 36px -6px rgba(255, 98, 0, 0.65);
+  }
 
-.om-btn-primary svg {
-  transition: transform 220ms ease;
-}
+  .om-btn-primary svg {
+    transition: transform 220ms ease;
+  }
 
-.om-btn-primary:hover svg {
-  transform: translateX(3px);
-}
+  .om-btn-primary:hover svg {
+    transform: translateX(3px);
+  }
 
-/* Omotive Soft Peach Secondary Pill Button */
-.om-btn-soft {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  border-radius: 9999px;
-  background: var(--bg-soft-btn);
-  color: var(--text-primary);
-  font-weight: 500;
-  font-size: 0.875rem;
-  padding: 0.85rem 1.65rem;
-  transition: background-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
-}
+  /* Omotive Soft Peach Secondary Pill Button */
+  .om-btn-soft {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border-radius: 9999px;
+    background: var(--bg-soft-btn);
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 0.85rem 1.65rem;
+    transition: background-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+  }
 
-.om-btn-soft:hover {
-  background: rgba(255, 107, 0, 0.2);
-  transform: scale(1.025);
-  box-shadow: 0 10px 24px -8px rgba(255, 107, 0, 0.22);
-}
+  .om-btn-soft:hover {
+    background: rgba(255, 107, 0, 0.2);
+    transform: scale(1.025);
+    box-shadow: 0 10px 24px -8px rgba(255, 107, 0, 0.22);
+  }
 
-.om-btn-soft svg {
-  transition: transform 220ms ease;
-}
+  .om-btn-soft svg {
+    transition: transform 220ms ease;
+  }
 
-.om-btn-soft:hover svg {
-  transform: translateX(3px);
-}
+  .om-btn-soft:hover svg {
+    transform: translateX(3px);
+  }
 
-/* Floating White / Glass Card */
-.om-floating-card {
-  background: var(--glass-surface);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.09);
-  transition: border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
-}
+  /* Floating White / Glass Card */
+  .om-floating-card {
+    background: var(--glass-surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.09);
+    transition: border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+  }
 
-.om-floating-card:hover {
-  border-color: rgba(255, 107, 0, 0.35);
-  box-shadow: 0 28px 65px -12px rgba(255, 107, 0, 0.14);
+  .om-floating-card:hover {
+    border-color: rgba(255, 107, 0, 0.35);
+    box-shadow: 0 28px 65px -12px rgba(255, 107, 0, 0.14);
+  }
 }
 
 /* Hand-drawn Left-to-Right Underline Animation on Viewport Entry (Composited scaleX) */
