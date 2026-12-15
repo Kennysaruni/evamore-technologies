@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PRICING, SITE } from "@/src/config/site";
 import { AnimatedUnderline } from "@/components/HomeInteractive";
 import { CircledArrow } from "@/components/Navbar";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { PricingSection } from "@/components/PricingSection";
+import { TrackedLink } from "@/components/TrackedLink";
 
 export const metadata: Metadata = {
   title: "Transparent Contractor Website Pricing ($0 Down or From $950)",
@@ -231,10 +231,15 @@ export default function PricingPage() {
               work.
             </p>
             <div className="pt-2">
-              <Link href="/contact" className="om-btn-primary">
+              <TrackedLink
+                href="/contact"
+                intentAction="cta_request_quote"
+                intentMeta={{ placement: "pricing_faq" }}
+                className="om-btn-primary"
+              >
                 <span>Request a Quote</span>
                 <CircledArrow className="h-4 w-4" />
-              </Link>
+              </TrackedLink>
             </div>
           </ScrollReveal>
 

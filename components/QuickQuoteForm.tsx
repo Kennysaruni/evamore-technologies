@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { SITE } from "@/src/config/site";
+import { trackIntent } from "@/lib/trackIntent";
 import { CircledArrow } from "./Navbar";
 
 export function QuickQuoteForm({
@@ -67,6 +68,11 @@ export function QuickQuoteForm({
         throw new Error(data.error || "Failed to send your quote request.");
       }
 
+      trackIntent("submit_quote_form", {
+        placement: idPrefix,
+        plan: selectedPlan || "unspecified",
+      });
+
       setSubmittedName(name.trim());
       setSubmittedBusiness(business.trim());
       setSubmitted(true);
@@ -118,6 +124,9 @@ export function QuickQuoteForm({
           anything sooner? Email{" "}
           <a
             href={`mailto:${SITE.email}`}
+            onClick={() =>
+              trackIntent("click_email", { placement: "quote_confirmation" })
+            }
             className="font-medium text-[#FF6B00] underline"
           >
             {SITE.email}
@@ -150,7 +159,13 @@ export function QuickQuoteForm({
           className="rounded-2xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs font-medium text-red-600 dark:text-red-400"
         >
           {errorMessage}{" "}
-          <a href={`mailto:${SITE.email}`} className="underline font-semibold">
+          <a
+            href={`mailto:${SITE.email}`}
+            onClick={() =>
+              trackIntent("click_email", { placement: "quote_error_fallback" })
+            }
+            className="underline font-semibold"
+          >
             {SITE.email}
           </a>
         </div>

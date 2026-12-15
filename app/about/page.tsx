@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AnimatedUnderline } from "@/components/HomeInteractive";
 import { CircledArrow } from "@/components/Navbar";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { TrackedLink } from "@/components/TrackedLink";
 import { SITE_CONFIG } from "@/lib/site-data";
 import { PRICING, PUBLIC_IMAGES, SITE } from "@/src/config/site";
 
@@ -134,10 +135,15 @@ export default function AboutPage() {
                 {SITE.serviceArea}, with zero middlemen and {SITE.hours} support.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Link href="/contact" className="om-btn-primary">
+                <TrackedLink
+                  href="/contact"
+                  intentAction="cta_request_quote"
+                  intentMeta={{ placement: "about_hero" }}
+                  className="om-btn-primary"
+                >
                   <span>Request a Quote</span>
                   <CircledArrow className="h-4 w-4" />
-                </Link>
+                </TrackedLink>
                 <Link href="/work" className="om-btn-soft">
                   <span>View Client Work</span>
                   <CircledArrow className="h-4 w-4" />

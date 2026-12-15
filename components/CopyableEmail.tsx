@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { SITE } from "@/src/config/site";
+import { trackIntent } from "@/lib/trackIntent";
 
 export function CopyableEmail({
   tone = "default",
@@ -15,6 +16,7 @@ export function CopyableEmail({
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
+    trackIntent("copy_email", { tone });
     try {
       await navigator.clipboard.writeText(SITE.email);
       setCopied(true);
@@ -38,6 +40,7 @@ export function CopyableEmail({
     <span className={`inline-flex flex-wrap items-center gap-2 ${className}`}>
       <a
         href={`mailto:${SITE.email}`}
+        onClick={() => trackIntent("click_email", { tone })}
         className={`font-medium transition-colors break-all ${
           compact ? "text-xs" : "text-[13px]"
         } ${linkColor}`}

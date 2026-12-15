@@ -4,6 +4,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { AnimatedUnderline } from "@/components/HomeInteractive";
 import { CopyableEmail } from "@/components/CopyableEmail";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { TrackedLink } from "@/components/TrackedLink";
 
 export const metadata: Metadata = {
   title: "Request a Free Contractor Website Quote",
@@ -122,12 +123,14 @@ export default function ContactPage() {
                   <p className="text-[11px] uppercase tracking-wider text-zinc-400">
                     Phone
                   </p>
-                  <a
+                  <TrackedLink
                     href={phoneHref}
+                    intentAction="click_phone"
+                    intentMeta={{ placement: "contact_page" }}
                     className="mt-1 inline-block text-sm font-medium text-white hover:text-[#FF6B00] transition-colors"
                   >
                     {BUSINESS_PHONE}
-                  </a>
+                  </TrackedLink>
                 </div>
               )}
 

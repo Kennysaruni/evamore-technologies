@@ -8,6 +8,7 @@ import {
 } from "@/components/HomeInteractive";
 import { CircledArrow } from "@/components/Navbar";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { TrackedLink } from "@/components/TrackedLink";
 
 export const metadata: Metadata = {
   title: "Contractor Website Design, Local SEO & Quote Capture",
@@ -206,10 +207,15 @@ export default function ServicesPage() {
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
-              <Link href="/contact" className="om-btn-primary">
+              <TrackedLink
+                href="/contact"
+                intentAction="cta_request_quote"
+                intentMeta={{ placement: "services_hero" }}
+                className="om-btn-primary"
+              >
                 <span>Request a Quote</span>
                 <CircledArrow className="h-4 w-4" />
-              </Link>
+              </TrackedLink>
               <Link href="/pricing" className="om-btn-soft">
                 <span>See Pricing</span>
                 <CircledArrow className="h-4 w-4" />

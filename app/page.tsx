@@ -27,6 +27,7 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { CopyableEmail } from "@/components/CopyableEmail";
 import { PricingSection } from "@/components/PricingSection";
 import { QuickQuoteForm } from "@/components/QuickQuoteForm";
+import { TrackedLink } from "@/components/TrackedLink";
 
 export const metadata: Metadata = {
   title: {
@@ -177,15 +178,25 @@ export default function HomePage() {
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
-              <a href="#quote-form" className="om-btn-primary">
+              <TrackedLink
+                href="#quote-form"
+                intentAction="cta_request_quote"
+                intentMeta={{ placement: "hero" }}
+                className="om-btn-primary"
+              >
                 <span>Request a Quote</span>
                 <CircledArrow className="h-4 w-4" />
-              </a>
+              </TrackedLink>
 
-              <a href="#pricing" className="om-btn-soft">
+              <TrackedLink
+                href="#pricing"
+                intentAction="cta_see_pricing"
+                intentMeta={{ placement: "hero" }}
+                className="om-btn-soft"
+              >
                 <span>See Pricing</span>
                 <CircledArrow className="h-4 w-4" />
-              </a>
+              </TrackedLink>
             </div>
           </ScrollReveal>
 
@@ -430,10 +441,15 @@ export default function HomePage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                <a href="#quote-form" className="om-btn-primary">
+                <TrackedLink
+                  href="#quote-form"
+                  intentAction="cta_request_quote"
+                  intentMeta={{ placement: "home_about" }}
+                  className="om-btn-primary"
+                >
                   <span>Request a Quote</span>
                   <CircledArrow className="h-4 w-4" />
-                </a>
+                </TrackedLink>
                 <Link href="/about" className="om-btn-soft">
                   <span>More About Kenny</span>
                   <CircledArrow className="h-4 w-4" />
@@ -646,12 +662,14 @@ export default function HomePage() {
                     <p className="text-[11px] uppercase tracking-wider text-zinc-400">
                       Phone
                     </p>
-                    <a
+                    <TrackedLink
                       href={phoneHref}
+                      intentAction="click_phone"
+                      intentMeta={{ placement: "home_quote_section" }}
                       className="mt-1 inline-block text-sm font-medium text-white hover:text-[#FF6B00]"
                     >
                       {BUSINESS_PHONE}
-                    </a>
+                    </TrackedLink>
                   </div>
                 )}
                 <div className="border-t border-white/10 pt-3 flex items-center justify-between text-xs text-zinc-400">

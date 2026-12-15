@@ -5,6 +5,7 @@ import { SITE } from "@/src/config/site";
 import { AnimatedUnderline } from "@/components/HomeInteractive";
 import { CircledArrow } from "@/components/Navbar";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { TrackedLink } from "@/components/TrackedLink";
 
 export const metadata: Metadata = {
   title: "Client Websites & Portfolio — Real Shipped Projects",
@@ -157,10 +158,15 @@ export default function WorkPage() {
               load speeds and effortless lead capture.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <Link href="/contact" className="om-btn-primary">
+              <TrackedLink
+                href="/contact"
+                intentAction="cta_request_quote"
+                intentMeta={{ placement: "work_hero" }}
+                className="om-btn-primary"
+              >
                 <span>Request a Quote</span>
                 <CircledArrow className="h-4 w-4" />
-              </Link>
+              </TrackedLink>
               <Link href="/pricing" className="om-btn-soft">
                 <span>See Pricing</span>
                 <CircledArrow className="h-4 w-4" />
@@ -332,15 +338,17 @@ export default function WorkPage() {
                   ZIP-code estimator? Open our interactive contractor preview.
                 </p>
               </div>
-              <a
+              <TrackedLink
                 href="https://preview.evamoretechnologies.com/demo/armor-all-roofing"
                 target="_blank"
                 rel="noopener noreferrer"
+                intentAction="click_live_demo"
+                intentMeta={{ project: "armor-all-roofing" }}
                 className="om-btn-primary shrink-0"
               >
                 <span>Open Roofing Demo</span>
                 <CircledArrow className="h-4 w-4" />
-              </a>
+              </TrackedLink>
             </div>
           </ScrollReveal>
         </div>

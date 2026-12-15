@@ -6,6 +6,7 @@ import { BUSINESS_PHONE, SITE, formatTelHref } from "@/src/config/site";
 import { CircledArrow } from "./Navbar";
 import { ScrollReveal } from "./ScrollReveal";
 import { CopyableEmail } from "./CopyableEmail";
+import { TrackedLink } from "./TrackedLink";
 
 export function Footer() {
   const phoneHref = BUSINESS_PHONE ? `tel:${formatTelHref(BUSINESS_PHONE)}` : "";
@@ -38,10 +39,15 @@ export function Footer() {
                 </p>
 
                 <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <Link href="/#quote-form" className="om-btn-primary">
+                  <TrackedLink
+                    href="/#quote-form"
+                    intentAction="cta_request_quote"
+                    intentMeta={{ placement: "footer" }}
+                    className="om-btn-primary"
+                  >
                     <span>Get a Free Quote</span>
                     <CircledArrow className="h-4 w-4" />
-                  </Link>
+                  </TrackedLink>
                   <Link
                     href="/pricing"
                     className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-xs font-medium text-zinc-200 transition-colors hover:border-[#FF6B00] hover:text-white"
@@ -154,12 +160,14 @@ export function Footer() {
                 <div className="mt-3.5 space-y-2.5 text-xs text-zinc-400">
                   {BUSINESS_PHONE && (
                     <p>
-                      <a
+                      <TrackedLink
                         href={phoneHref}
+                        intentAction="click_phone"
+                        intentMeta={{ placement: "footer" }}
                         className="font-medium text-white hover:text-[#FF6B00] transition-colors"
                       >
                         {BUSINESS_PHONE}
-                      </a>
+                      </TrackedLink>
                     </p>
                   )}
                   <div>

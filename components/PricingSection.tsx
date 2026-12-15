@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { PRICING } from "@/src/config/site";
+import { trackIntent } from "@/lib/trackIntent";
 import { CircledArrow } from "./Navbar";
 
 export function PricingSection({ mode }: { mode: "home" | "pricing" }) {
@@ -10,6 +11,7 @@ export function PricingSection({ mode }: { mode: "home" | "pricing" }) {
   const oneTime = PRICING.oneTimeBuild;
 
   const handleSelectPlan = (planValue: string) => {
+    trackIntent("select_pricing_plan", { plan: planValue, mode });
     if (mode === "home") {
       window.dispatchEvent(
         new CustomEvent("evamore:select-plan", { detail: planValue })

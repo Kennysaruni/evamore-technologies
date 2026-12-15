@@ -7,6 +7,7 @@ import { Logo } from "./Logo";
 import { useTheme } from "./ThemeProvider";
 import { CopyableEmail } from "./CopyableEmail";
 import { BUSINESS_PHONE, SITE, formatTelHref } from "@/src/config/site";
+import { trackIntent } from "@/lib/trackIntent";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -97,6 +98,9 @@ export function Navbar() {
             {BUSINESS_PHONE && (
               <a
                 href={phoneHref}
+                onClick={() =>
+                  trackIntent("click_phone", { placement: "header_bar" })
+                }
                 className="font-medium text-[var(--text-primary)] hover:text-[#FF6B00] transition-colors"
               >
                 {BUSINESS_PHONE}
@@ -183,6 +187,9 @@ export function Navbar() {
 
           <Link
             href="/#quote-form"
+            onClick={() =>
+              trackIntent("cta_request_quote", { placement: "header_desktop" })
+            }
             className="om-btn-primary !px-4 !py-2.5 !text-xs sm:!px-5 sm:!text-[13px] whitespace-nowrap"
           >
             <span>Get a Free Quote</span>
@@ -252,6 +259,9 @@ export function Navbar() {
                 <p className="text-xs">
                   <a
                     href={phoneHref}
+                    onClick={() =>
+                      trackIntent("click_phone", { placement: "mobile_drawer" })
+                    }
                     className="font-medium text-[var(--text-primary)] hover:text-[#FF6B00]"
                   >
                     {BUSINESS_PHONE}
@@ -261,7 +271,12 @@ export function Navbar() {
               <CopyableEmail compact />
               <Link
                 href="/#quote-form"
-                onClick={() => setMobileOpen(false)}
+                onClick={() => {
+                  trackIntent("cta_request_quote", {
+                    placement: "mobile_drawer",
+                  });
+                  setMobileOpen(false);
+                }}
                 className="om-btn-primary mt-2 w-full"
               >
                 <span>Request a Quote</span>

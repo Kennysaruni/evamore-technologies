@@ -11,6 +11,7 @@ import {
 } from "@/lib/site-data";
 import { CircledArrow } from "./Navbar";
 import { ScrollReveal } from "./ScrollReveal";
+import { trackIntent } from "@/lib/trackIntent";
 
 /**
  * Seamless concave SVG corner fillet for inverted border-radius cutouts.
@@ -261,7 +262,12 @@ export function HeroWalkthroughTrigger() {
           </p>
           <Link
             href="/#quote-form"
-            onClick={() => setOpen(false)}
+            onClick={() => {
+              trackIntent("cta_request_quote", {
+                placement: "walkthrough_modal",
+              });
+              setOpen(false);
+            }}
             className="om-btn-primary"
           >
             <span>Get a Free Quote</span>
@@ -718,7 +724,13 @@ export function ClientQuestionsAndFaqSection() {
             <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
               Plain answers on timeline, pricing, and site ownership.
             </p>
-            <Link href="/#quote-form" className="om-btn-primary mt-5">
+            <Link
+              href="/#quote-form"
+              onClick={() =>
+                trackIntent("cta_request_quote", { placement: "faq" })
+              }
+              className="om-btn-primary mt-5"
+            >
               <span>Request a Quote</span>
               <CircledArrow className="h-4 w-4" />
             </Link>
