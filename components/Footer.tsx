@@ -12,7 +12,7 @@ export function Footer() {
   const phoneHref = BUSINESS_PHONE ? `tel:${formatTelHref(BUSINESS_PHONE)}` : "";
 
   return (
-    <footer className="mx-auto w-full max-w-[1180px] px-4 pb-8 pt-8 sm:px-6 lg:px-8">
+    <footer className="mx-auto w-full max-w-[1180px] px-5 pb-8 pt-8 sm:px-6 lg:px-8">
       <ScrollReveal variant="zoom" duration={850}>
         <div className="relative overflow-hidden rounded-[30px] bg-[#121214] px-6 py-12 text-white sm:px-12 sm:py-16">
           {/* Top Eyebrow + Large Display Headline */}

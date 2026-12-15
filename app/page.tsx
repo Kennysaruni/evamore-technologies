@@ -146,16 +146,16 @@ export default function HomePage() {
       {/* =====================================================================
           1. HERO SECTION (Above-the-Fold Value, Transparent Price Anchor, Direct Quote CTA & Real Client Showcase)
          ===================================================================== */}
-      <section className="relative mx-auto max-w-[1180px] px-4 pb-16 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+      <section className="relative mx-auto max-w-[1180px] px-5 pb-20 pt-10 sm:px-6 sm:pb-16 sm:pt-12 lg:px-8">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-28 -top-16 -z-10 h-96 w-96 rounded-full bg-[#FFE4DE]/55 blur-3xl dark:bg-[#FF6B00]/10"
         />
 
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-12">
           {/* Left Column */}
           <ScrollReveal variant="left" className="lg:col-span-6">
-            <h1 className="om-h1 text-[42px] text-[var(--text-primary)] sm:text-[54px] lg:text-[60px]">
+            <h1 className="om-h1 text-[48px] leading-[1.05] text-[var(--text-primary)] sm:text-[62px] lg:text-[72px]">
               Websites That Win{" "}
               <span className="relative inline-block">
                 More Jobs.
@@ -163,7 +163,7 @@ export default function HomePage() {
               </span>
             </h1>
 
-            <p className="mt-5 max-w-[490px] text-[15px] leading-[1.6] text-[var(--text-secondary)]">
+            <p className="mt-6 max-w-[490px] text-[15px] leading-[1.6] text-[var(--text-secondary)]">
               Fast, mobile-first websites and instant quote capture for roofers
               and local service contractors across the US &amp; Canada.{" "}
               <strong className="font-medium text-[var(--text-primary)]">
@@ -177,7 +177,7 @@ export default function HomePage() {
               one-time — with a live working preview before you pay a dime.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 flex flex-wrap items-center gap-4 sm:gap-3.5">
               <TrackedLink
                 href="#quote-form"
                 intentAction="cta_request_quote"
@@ -310,7 +310,7 @@ export default function HomePage() {
         <ScrollReveal
           variant="fade"
           delay={180}
-          className="om-marquee-mask relative mt-14 w-full overflow-hidden py-4"
+          className="om-marquee-mask relative mt-16 w-full overflow-hidden py-4 sm:mt-14"
         >
           <div className="om-marquee-track flex flex-row flex-nowrap items-center whitespace-nowrap gap-14 pr-14 w-max">
             {carouselCategories.map((ind, idx) => (
@@ -332,7 +332,7 @@ export default function HomePage() {
           2. ABOUT / TRUST SECTION (Warm Human Editorial Collage + Founder Note)
          ===================================================================== */}
       <section className="bg-[var(--bg-peach)] py-20 sm:py-24">
-        <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             {/* Left Column: Warm Human Editorial Collage */}
             <ScrollReveal variant="left" className="lg:col-span-5">
@@ -464,7 +464,7 @@ export default function HomePage() {
           3. REAL CLIENT WORK SECTION (5 Real Screenshots from public/)
          ===================================================================== */}
       <section className="bg-[#121214] py-20 text-white sm:py-24">
-        <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-6 lg:px-8">
           <div className="mb-12 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
             <ScrollReveal variant="left">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">
@@ -483,7 +483,7 @@ export default function HomePage() {
             </ScrollReveal>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-7 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {CLIENT_PROJECTS.map((project, idx) => (
               <ScrollReveal
                 key={project.slug}
@@ -552,7 +552,7 @@ export default function HomePage() {
          ===================================================================== */}
       <section
         id="pricing"
-        className="mx-auto max-w-[1180px] px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
+        className="mx-auto max-w-[1180px] px-5 py-20 sm:px-6 sm:py-24 lg:px-8"
       >
         <PricingSection mode="home" />
       </section>
@@ -561,7 +561,7 @@ export default function HomePage() {
           5. SERVICES ACCORDION
          ===================================================================== */}
       <section className="bg-[var(--bg-peach)] py-20 sm:py-24">
-        <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
             <ScrollReveal variant="left" className="lg:col-span-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">
@@ -599,7 +599,7 @@ export default function HomePage() {
           6. PROCESS SHOWCASE
          ===================================================================== */}
       <section className="py-20 sm:py-24">
-        <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-6 lg:px-8">
           <div className="mb-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
             <ScrollReveal variant="left" className="lg:col-span-7">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">
@@ -624,7 +624,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="px-2 sm:px-4">
+        <div className="px-5 sm:px-6">
           <ProcessShowcaseSection />
         </div>
       </section>
@@ -633,7 +633,7 @@ export default function HomePage() {
           7. FAST 4-FIELD QUOTE FORM SECTION
          ===================================================================== */}
       <section id="quote-form" className="bg-[var(--bg-peach)] py-20 sm:py-24">
-        <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
             <ScrollReveal variant="left" className="lg:col-span-5 space-y-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">
@@ -690,7 +690,7 @@ export default function HomePage() {
           8. TESTIMONIALS (Clean Typographic Monograms, Zero Stock URLs)
          ===================================================================== */}
       <section className="bg-[#121214] py-20 text-white sm:py-24">
-        <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-6 lg:px-8">
           <ScrollReveal variant="zoom" className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">
               Client Feedback
@@ -741,7 +741,7 @@ export default function HomePage() {
       {/* =====================================================================
           9. ARTICLES & FAQ SECTION
          ===================================================================== */}
-      <section className="mx-auto max-w-[1180px] px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+      <section className="mx-auto max-w-[1180px] px-5 py-20 sm:px-6 sm:py-24 lg:px-8">
         <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <ScrollReveal variant="left">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B00]">

@@ -111,14 +111,14 @@ export function Navbar() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-5 py-4 sm:px-6 lg:px-8">
         {/* Left: Evamore Logo */}
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2 focus:outline-none"
           aria-label="Evamore Technologies Home"
         >
-          <Logo className="h-10 w-auto sm:h-11" uid="header" />
+          <Logo className="h-9 w-auto sm:h-11" uid="header" />
         </Link>
 
         {/* Center: Clean Minimalist Nav Links */}
@@ -190,17 +190,17 @@ export function Navbar() {
             onClick={() =>
               trackIntent("cta_request_quote", { placement: "header_desktop" })
             }
-            className="om-btn-primary !px-4 !py-2.5 !text-xs sm:!px-5 sm:!text-[13px] whitespace-nowrap"
+            className="hidden sm:inline-flex om-btn-primary !px-5 !py-2.5 !text-[13px] whitespace-nowrap"
           >
             <span>Get a Free Quote</span>
-            <CircledArrow className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            <CircledArrow className="h-4 w-4" />
           </Link>
 
           {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg-soft-btn)] lg:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--bg-soft-btn)] text-[var(--text-primary)] lg:hidden cursor-pointer"
             aria-label="Toggle Menu"
             aria-expanded={mobileOpen}
           >
@@ -231,7 +231,7 @@ export function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[var(--glass-border)] bg-[var(--bg-canvas)] px-4 py-4 ev-fade">
+        <div className="lg:hidden border-t border-[var(--glass-border)] bg-[var(--bg-canvas)] px-5 py-5 ev-fade">
           <nav className="flex flex-col gap-1.5" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link) => {
               const isActive =

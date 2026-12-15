@@ -656,9 +656,9 @@ export function ProcessShowcaseSection() {
           type="button"
           onClick={prevStep}
           aria-label="Previous process step"
-          className="absolute -left-3 top-[46%] -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--bg-peach)] p-1.5"
+          className="absolute left-2 top-[46%] -translate-y-1/2 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--bg-peach)] p-1.5 cursor-pointer"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#121214] shadow-sm">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#121214] shadow-sm">
             ‹
           </span>
         </button>
@@ -666,9 +666,9 @@ export function ProcessShowcaseSection() {
           type="button"
           onClick={nextStep}
           aria-label="Next process step"
-          className="absolute -right-3 top-[46%] -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--bg-peach)] p-1.5"
+          className="absolute right-2 top-[46%] -translate-y-1/2 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--bg-peach)] p-1.5 cursor-pointer"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6B00] text-white shadow-md">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FF6B00] text-white shadow-md">
             ›
           </span>
         </button>
